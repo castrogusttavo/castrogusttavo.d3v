@@ -15,6 +15,29 @@ const formatHour = () =>
     hour12: true,
   });
 
+const STACK = [
+  "TypeScript",
+  "Node.js",
+  "Next.js",
+  "Elysia.js",
+  "BullMQ",
+  "PostgreSQL",
+  "pgvector",
+  "Redis",
+  "AWS S3",
+  "Docker",
+  "WebSockets",
+  "RAG",
+  "MCP",
+  "OpenAI",
+  "Anthropic",
+];
+
+const STACK_COLUMNS = Array.from(
+  { length: Math.ceil(STACK.length / 5) },
+  (_, index) => STACK.slice(index * 5, index * 5 + 5),
+);
+
 export function HomeContent({ nexoLink }: { nexoLink: ReactNode }) {
   const [formatedHour, setFormatedHour] = useState("");
 
@@ -152,13 +175,16 @@ export function HomeContent({ nexoLink }: { nexoLink: ReactNode }) {
         <span className="text-xs uppercase tracking-[0.03em] font-medium text-foreground">
           MINHA STACK
         </span>
-        <div className="flex flex-col gap-1 text-[14px]">
-          <span className="text-muted-foreground">TypeScript</span>
-          <span className="text-muted-foreground">PostgreSQL</span>
-          <span className="text-muted-foreground">Redis</span>
-          <span className="text-muted-foreground">AWS S3</span>
-          <span className="text-muted-foreground">Docker</span>
-          <span className="text-muted-foreground">BullMq</span>
+        <div className="grid grid-cols-3 gap-x-6 text-[14px]">
+          {STACK_COLUMNS.map((column) => (
+            <div key={column[0]} className="flex flex-col gap-1">
+              {column.map((item) => (
+                <span key={item} className="text-muted-foreground">
+                  {item}
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
       <div className="flex flex-col gap-2">
