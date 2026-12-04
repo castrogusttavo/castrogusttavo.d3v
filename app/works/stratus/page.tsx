@@ -9,7 +9,7 @@ import { WorkPage, WorkSection } from "@/components/work-page";
 export const metadata: Metadata = {
   title: "Stratus",
   description:
-    "Como construí, como único engenheiro, uma plataforma SaaS multi-tenant de ServiceDesk, CRM e WhatsApp Business com IA, usada por 600+ usuários em 12 empresas.",
+    "Como construí, como único engenheiro, uma plataforma SaaS multi-tenant de ServiceDesk, CRM e WhatsApp Business com IA, usada por 1000+ usuários em 12 empresas.",
   alternates: { canonical: "/works/stratus" },
 };
 
@@ -21,6 +21,7 @@ export default function StratusPage() {
       meta={[
         { label: "Empresa", value: "Stratus" },
         { label: "Cargo", value: "Engenheiro Backend" },
+        { label: "Período", value: "Fev 2025 – atual" },
         { label: "Escala", value: "1000+ usuários em 12 empresas" },
         {
           label: "Stack",
