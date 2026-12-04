@@ -13,6 +13,7 @@ export async function getOgImage(url: string): Promise<string | null> {
 
   try {
     const page = await fetch(url);
+    if (!page.ok) return null;
     const html = await page.text();
     const image =
       metaContent(html, "og:image") ?? metaContent(html, "twitter:image");

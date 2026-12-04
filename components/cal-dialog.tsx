@@ -33,6 +33,7 @@ export function CalDialog({ label = "Agende um horário" }: { label?: string }) 
           <iframe
             src={CAL_URL}
             title="Agenda de Gusttavo Castro"
+            sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
             className="size-full rounded-lg border-0"
           />
         ) : null}

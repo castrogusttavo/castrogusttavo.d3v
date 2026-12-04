@@ -1,27 +1,27 @@
 "use client";
 
+import { m, useReducedMotion } from "motion/react";
 import * as React from "react";
-import { motion, useReducedMotion } from "motion/react";
 
 import { GraphArrow } from "@/components/ui/graph-arrow";
 import {
   childItems,
+  childNodes,
   defineItem,
   Graph,
   GraphBody,
+  type GraphFrame,
   isHost,
-  childNodes,
   listItems,
   paragraphsOf,
   textOf,
-  type GraphFrame,
 } from "@/components/ui/graph-frame";
 import {
   fadeUp,
-  staggerList,
-  toneClass as paletteTone,
   type GraphPalette,
   graphViewport,
+  toneClass as paletteTone,
+  staggerList,
 } from "@/lib/graph-motion";
 import { cn } from "@/lib/utils";
 
@@ -161,7 +161,7 @@ function GraphFlow({
   return (
     <Graph title={title} className={className} corner={corner} frame={frame}>
       <GraphBody className="flex flex-col gap-7">
-        <motion.div
+        <m.div
           className="flex flex-col gap-7"
           initial={reduce ? false : "hidden"}
           variants={list}
@@ -169,7 +169,7 @@ function GraphFlow({
           whileInView="show"
         >
           {rows.map((row, rowIndex) => (
-            <motion.div
+            <m.div
               key={rowIndex}
               className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 sm:flex-nowrap"
               variants={item}
@@ -197,9 +197,9 @@ function GraphFlow({
                   </div>
                 );
               })}
-            </motion.div>
+            </m.div>
           ))}
-        </motion.div>
+        </m.div>
       </GraphBody>
     </Graph>
   );

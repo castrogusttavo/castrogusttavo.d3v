@@ -1,5 +1,6 @@
 "use client";
 
+import { domAnimation, LazyMotion } from "motion/react";
 import * as React from "react";
 
 import { childItems, defineItem, textOf, words } from "@/lib/graph-markdown";
@@ -281,43 +282,51 @@ function Graph({
   const frame = frameProp ?? inherited ?? "box";
 
   return (
-    <GraphFrameContext.Provider value={frame}>
-      <figure
-        aria-labelledby={title ? captionId : undefined}
-        className={cn(
-          "relative w-full min-w-0 font-mono text-sm text-foreground",
-          frame === "box" && "graph-frame",
-          className,
-        )}
-        data-frame={frame}
-        {...props}
-      >
-        {title ? (
-          <GraphTitle
-            id={captionId}
-            placement={frame === "none" ? "inline" : "edge"}
-          >
-            {title}
-          </GraphTitle>
-        ) : null}
-        {frame === "box" || frame === "corners" ? (
-          <GraphCorners mark={corner} />
-        ) : null}
-        {frame === "rule" ? (
-          <>
-            <GraphRule className="absolute inset-x-0 top-0" />
-            <GraphRule className="absolute inset-x-0 bottom-0" />
-          </>
-        ) : null}
-        {children}
-      </figure>
-    </GraphFrameContext.Provider>
+    <LazyMotion features={domAnimation}>
+      <GraphFrameContext.Provider value={frame}>
+        <figure
+          aria-labelledby={title ? captionId : undefined}
+          className={cn(
+            "relative w-full min-w-0 font-mono text-sm text-foreground",
+            frame === "box" && "graph-frame",
+            className,
+          )}
+          data-frame={frame}
+          {...props}
+        >
+          {title ? (
+            <GraphTitle
+              id={captionId}
+              placement={frame === "none" ? "inline" : "edge"}
+            >
+              {title}
+            </GraphTitle>
+          ) : null}
+          {frame === "box" || frame === "corners" ? (
+            <GraphCorners mark={corner} />
+          ) : null}
+          {frame === "rule" ? (
+            <>
+              <GraphRule className="absolute inset-x-0 top-0" />
+              <GraphRule className="absolute inset-x-0 bottom-0" />
+            </>
+          ) : null}
+          {children}
+        </figure>
+      </GraphFrameContext.Provider>
+    </LazyMotion>
   );
 }
 
+export type {
+  GraphItemComponent,
+  MdAlign,
+  MdTable,
+} from "@/lib/graph-markdown";
 export {
   childElements,
   childItems,
+  childNodes,
   childrenOf,
   defineItem,
   dropLead,
@@ -336,7 +345,6 @@ export {
   linesOf,
   listItems,
   nestedList,
-  childNodes,
   numberOf,
   numbers,
   paragraphsOf,
@@ -351,11 +359,6 @@ export {
   typeName,
   unlazy,
   words,
-} from "@/lib/graph-markdown";
-export type {
-  GraphItemComponent,
-  MdAlign,
-  MdTable,
 } from "@/lib/graph-markdown";
 export {
   alignsOf,

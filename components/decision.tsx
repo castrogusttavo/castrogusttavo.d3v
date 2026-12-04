@@ -1,12 +1,13 @@
 "use client";
 
+import { m, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
 
 import {
   elementsOf,
   Graph,
   GraphBody,
+  type GraphFrame,
   GraphProse,
   GraphRule,
   hasHost,
@@ -14,14 +15,13 @@ import {
   itemText,
   listItems,
   splitDash,
-  type GraphFrame,
 } from "@/components/ui/graph-frame";
 import {
   fadeUp,
-  staggerList,
-  toneClass,
   type GraphPalette,
   graphViewport,
+  staggerList,
+  toneClass,
 } from "@/lib/graph-motion";
 import { cn } from "@/lib/utils";
 
@@ -123,7 +123,7 @@ function Decision({
             <GraphRule />
           </>
         ) : null}
-        <motion.ul
+        <m.ul
           className="flex flex-col gap-2"
           initial={reduce ? false : "hidden"}
           role="list"
@@ -141,7 +141,7 @@ function Decision({
                   : "text-foreground";
 
             return (
-              <motion.li
+              <m.li
                 className="grid grid-cols-[1.25rem_minmax(0,11rem)_minmax(0,1fr)] items-baseline gap-x-3 max-sm:grid-cols-[1.25rem_minmax(0,1fr)]"
                 key={`${option.label}-${index}`}
                 variants={item}
@@ -161,21 +161,21 @@ function Decision({
                     {option.reason}
                   </span>
                 ) : null}
-              </motion.li>
+              </m.li>
             );
           })}
-        </motion.ul>
+        </m.ul>
         {after.length > 0 ? (
           <>
             <GraphRule />
-            <motion.div
+            <m.div
               initial={reduce ? false : "hidden"}
               variants={item}
               viewport={graphViewport}
               whileInView="show"
             >
               <GraphProse className="text-foreground/80">{after}</GraphProse>
-            </motion.div>
+            </m.div>
           </>
         ) : null}
         {chosen ? (

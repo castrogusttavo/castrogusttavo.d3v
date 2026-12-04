@@ -1,7 +1,7 @@
 "use client";
 
+import { m, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
 
 import {
   childItems,
@@ -9,15 +9,15 @@ import {
   dropLead,
   Graph,
   GraphBody,
+  type GraphFrame,
   GraphProse,
   hasHost,
   itemParts,
   listItems,
   splitLabel,
   textOf,
-  type GraphFrame,
 } from "@/components/ui/graph-frame";
-import { fadeUp, staggerList, graphViewport } from "@/lib/graph-motion";
+import { fadeUp, graphViewport, staggerList } from "@/lib/graph-motion";
 import { cn } from "@/lib/utils";
 
 type SpecRow = {
@@ -85,7 +85,7 @@ function GraphSpec({
   return (
     <Graph title={title} className={className} corner={corner} frame={frame}>
       <GraphBody>
-        <motion.dl
+        <m.dl
           className="flex flex-col gap-3"
           initial={reduce ? false : "hidden"}
           variants={list}
@@ -93,7 +93,7 @@ function GraphSpec({
           whileInView="show"
         >
           {rows.map((row) => (
-            <motion.div
+            <m.div
               className="grid grid-cols-[minmax(0,11rem)_minmax(0,1fr)] items-baseline gap-x-3 sm:gap-x-6"
               key={row.label}
               variants={item}
@@ -125,9 +125,9 @@ function GraphSpec({
                   </GraphProse>
                 ) : null}
               </dd>
-            </motion.div>
+            </m.div>
           ))}
-        </motion.dl>
+        </m.dl>
       </GraphBody>
     </Graph>
   );

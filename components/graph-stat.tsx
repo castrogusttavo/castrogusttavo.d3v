@@ -1,7 +1,7 @@
 "use client";
 
+import { m, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
 
 import {
   childItems,
@@ -9,14 +9,14 @@ import {
   firstToken,
   Graph,
   GraphBody,
+  type GraphFrame,
   hasHost,
   itemText,
   listItems,
   splitDash,
   textOf,
-  type GraphFrame,
 } from "@/components/ui/graph-frame";
-import { fadeUp, staggerList, graphViewport } from "@/lib/graph-motion";
+import { fadeUp, graphViewport, staggerList } from "@/lib/graph-motion";
 import { cn } from "@/lib/utils";
 
 const columnClass: Record<number, string> = {
@@ -81,7 +81,7 @@ function GraphStat({
   return (
     <Graph title={title} className={className} corner={corner} frame={frame}>
       <GraphBody>
-        <motion.ul
+        <m.ul
           className={cn("grid gap-8", columnClass[columns])}
           initial={reduce ? false : "hidden"}
           role="list"
@@ -90,7 +90,7 @@ function GraphStat({
           whileInView="show"
         >
           {items.map((entry) => (
-            <motion.li
+            <m.li
               className="flex flex-col gap-2"
               key={entry.label}
               variants={item}
@@ -107,9 +107,9 @@ function GraphStat({
               {entry.hint ? (
                 <p className="text-graph-muted">{entry.hint}</p>
               ) : null}
-            </motion.li>
+            </m.li>
           ))}
-        </motion.ul>
+        </m.ul>
       </GraphBody>
     </Graph>
   );
