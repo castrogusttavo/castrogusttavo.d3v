@@ -23,6 +23,18 @@ const nextConfig: NextConfig = {
         hostname: "avatars.githubusercontent.com",
         pathname: "/**",
       },
+      { protocol: "https", hostname: "nexopm.com", pathname: "/**" },
+      { protocol: "https", hostname: "adapt.works", pathname: "/**" },
+      {
+        protocol: "https",
+        hostname: "www.stratustelecom.com.br",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "homologacao.stratustelecom.com.br",
+        pathname: "/**",
+      },
     ],
   },
 };
