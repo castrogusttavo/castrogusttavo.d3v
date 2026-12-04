@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# castrogusttavo.com.br
 
-## Getting Started
+Site pessoal de **Gusttavo Castro**, engenheiro backend: quem sou, no que estou trabalhando e dois cases de produto (Stratus e Adaptworks).
 
-First, run the development server:
+**Online:** [castrogusttavo.com.br](https://castrogusttavo.com.br)
+
+## O que tem aqui
+
+- **Home** com apresentação, empresas, projetos e contatos. O botão "Agende um horário" abre a agenda do Cal.com dentro de um diálogo, sem sair do site.
+- **Cases** em `/works/stratus` e `/works/adaptworks`, com métricas, decisões de arquitetura, gráficos e um carrossel de imagens que abre em tela grande.
+- **Prévia ao passar o mouse** nos links externos, usando o `og:image` da página de destino, buscado no servidor e guardado em cache.
+- **SEO, AEO e GEO:** `metadataBase`, sitemap, `robots.txt`, JSON-LD (`Person` e `WebSite`), imagem Open Graph gerada, favicon redondo e `llms.txt` para buscadores de IA.
+
+## Stack
+
+| Camada | Tecnologia |
+| --- | --- |
+| Framework | Next.js 16 (App Router, Cache Components) e React 19 |
+| Estilo | Tailwind CSS 4 |
+| Componentes | `@ui-sdk/react` (carrossel, diálogo, botão), `@base-ui/react` (prévia de links) |
+| Gráficos dos cases | componentes do [mdxcn](https://www.mdxcn.dev/), com `motion` |
+| Qualidade | Biome (lint e formatação) |
+| Hospedagem | Vercel, com o Cloudflare na frente (DNS e proxy) |
+| Pacotes | Bun |
+
+## Como rodar
+
+Requer [Bun](https://bun.sh).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
+bun install
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Comando | O que faz |
+| --- | --- |
+| `bun dev` | servidor de desenvolvimento |
+| `bun run build` | build de produção |
+| `bun start` | serve o build de produção |
+| `bun run lint` | checa o código com o Biome |
+| `bun run format` | formata o código com o Biome |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Não há variáveis de ambiente: o site não usa banco de dados nem chaves.
 
-## Learn More
+## Estrutura
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/
+  page.tsx                  home (servidor)
+  works/<empresa>/page.tsx  um case por empresa
+  layout.tsx, json-ld.tsx   metadados e dados estruturados
+  sitemap.ts, robots.ts     indexação
+  opengraph-image.tsx       imagem de compartilhamento
+components/
+  home-content.tsx          conteúdo da home
+  work-page.tsx             layout dos cases (cabeçalho, metadados, seções)
+  work-carousel.tsx         carrossel com diálogo de imagem ampliada
+  cal-dialog.tsx            agenda do Cal.com em diálogo
+  meta-link.tsx, link-preview.tsx   links com prévia ao passar o mouse
+  graph-*.tsx, decision.tsx gráficos e cartões de decisão (mdxcn)
+lib/
+  site.ts                   nome, URL e descrição do site
+  og-image.ts               busca e cache do og:image
+public/
+  works/<empresa>/          imagens dos cases (webp, 1600x1000)
+  llms.txt                  resumo do site para IAs
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Como adicionar um case
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Crie `app/works/<empresa>/page.tsx` com `WorkPage` e `WorkSection`. Use a página da Adaptworks como modelo.
+2. Coloque as imagens em `public/works/<empresa>/`, em webp 1600x1000, e liste-as em `WorkCarousel`.
+3. Se uma imagem for de outro domínio, libere o host em `images.remotePatterns` no `next.config.ts`.
+4. Inclua a rota em `app/sitemap.ts`.
 
-## Deploy on Vercel
+## Deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Cada push na `main` publica sozinho na Vercel. Pull requests ganham um link de prévia.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+O domínio é gerenciado no registro.br, com o DNS no Cloudflare e a Vercel como origem. Se uma mudança publicada não aparecer, é quase sempre cache do navegador: recarregue com `Ctrl+Shift+R`.
+
+## Licença
+
+O código está público para consulta e inspiração, mas **não tem licença de reutilização**: todos os direitos são reservados ao autor. Se quiser usar algo, abra uma issue ou fale comigo.
+
+Os textos, as fotos e a identidade do site são do autor. As imagens dos cases (`public/works/`) mostram produtos e sites de terceiros, a Stratus e a Adaptworks, e pertencem às respectivas empresas. Elas aparecem aqui só para ilustrar o trabalho e não podem ser reutilizadas.
