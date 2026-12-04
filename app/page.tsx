@@ -8,6 +8,7 @@ export default function Home() {
         <MetaLink
           href="https://nexopm.com"
           label="Nexo"
+          previewImage="/nexo-preview.webp"
           className="font-medium text-foreground no-underline hover:underline"
         />
       }

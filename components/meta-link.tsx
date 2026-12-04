@@ -6,14 +6,16 @@ export async function MetaLink({
   href,
   label,
   previewFrom = href,
+  previewImage,
   className,
 }: {
   href: string;
   label: string;
   previewFrom?: string;
+  previewImage?: string;
   className?: string;
 }) {
-  const image = await getOgImage(previewFrom);
+  const image = previewImage ?? (await getOgImage(previewFrom));
 
   if (image)
     return (

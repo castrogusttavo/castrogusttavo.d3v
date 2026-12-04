@@ -32,11 +32,11 @@ export function LinkPreview({
             <Image
               src={image}
               alt={`Prévia de ${label}`}
-              width={640}
-              height={360}
-              className="aspect-video w-full object-cover"
+              width={1920}
+              height={1080}
+              quality={100}
+              className="aspect-video w-full object-cover object-top"
             />
-            <p className="px-3 py-2 text-xs text-muted-foreground">{label}</p>
           </PreviewCard.Popup>
         </PreviewCard.Positioner>
       </PreviewCard.Portal>
