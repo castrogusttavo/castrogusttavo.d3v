@@ -75,6 +75,17 @@ public/
 3. Se uma imagem for de outro domínio, libere o host em `images.remotePatterns` no `next.config.ts`.
 4. Inclua a rota em `app/sitemap.ts`.
 
+## Desempenho
+
+Medido no [PageSpeed Insights](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fcastrogusttavo.com.br) em 04/12/2026:
+
+| | Mobile | Desktop |
+| --- | --- | --- |
+| Desempenho | 99 | 100 |
+| Acessibilidade | 100 | 100 |
+| Práticas recomendadas | 100 | 100 |
+| SEO | 100 | 100 |
+
 ## Deploy
 
 Cada push na `main` publica sozinho na Vercel. Pull requests ganham um link de prévia.
