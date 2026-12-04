@@ -222,17 +222,16 @@ export function HomeContent({ nexoLink }: { nexoLink: ReactNode }) {
           </Link>
         </div>
       </div>
-      <div className="flex flex-col gap-1 text-xs font-normal text-muted-foreground">
+      <div className="flex items-center justify-between text-xs font-normal text-muted-foreground">
+        <pre>© 2026 Gusttavo Castro</pre>
         <Link
           href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fcastrogusttavo.com.br"
           target="_blank"
           rel="noopener noreferrer"
-          className="w-fit text-muted-foreground no-underline hover:text-foreground"
+          className="text-muted-foreground no-underline hover:text-foreground"
         >
-          PageSpeed: 99 mobile e 100 desktop · 100 em acessibilidade, boas
-          práticas e SEO
+          PageSpeed: 100
         </Link>
-        <pre>© 2026 Gusttavo Castro</pre>
       </div>
     </main>
   );
