@@ -62,7 +62,8 @@ export function WorkCarousel({ label, slides, priority }: WorkCarouselProps) {
                     alt={slide.alt}
                     width={slide.width}
                     height={slide.height}
-                    priority={priority && index === 0}
+                    preload={priority && index === 0}
+                    fetchPriority={priority && index === 0 ? "high" : undefined}
                     sizes="(min-width: 640px) 560px, 100vw"
                     className="h-auto w-full rounded-xl border border-border"
                   />

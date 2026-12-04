@@ -26,7 +26,7 @@ export function WorkPage({ title, lead, meta, children }: WorkPageProps) {
           className="flex w-fit items-center gap-2 text-sm font-medium text-foreground no-underline"
         >
           <Image
-            src="/_me@2x.png"
+            src="/me.webp"
             alt="Gusttavo Castro"
             width={96}
             height={96}

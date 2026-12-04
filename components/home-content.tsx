@@ -52,10 +52,10 @@ export function HomeContent({ nexoLink }: { nexoLink: ReactNode }) {
       <div className="flex flex-col gap-9">
         <div className="flex items-center gap-2">
           <Image
-            src="/_me@2x.png"
+            src="/me.webp"
             alt=""
-            width={256}
-            height={256}
+            width={384}
+            height={384}
             quality={100}
             className="size-12 rounded-full"
           />
@@ -106,13 +106,13 @@ export function HomeContent({ nexoLink }: { nexoLink: ReactNode }) {
         <div className="flex flex-col gap-2">
           <Button
             className="hover:px-6 justify-between font-normal"
-            onClick={() => window.location.replace("works/stratus")}
+            render={<Link href="/works/stratus" />}
           >
             Stratus <ArrowRight />
           </Button>
           <Button
             className="hover:px-6 justify-between font-normal"
-            onClick={() => window.location.replace("works/adaptworks")}
+            render={<Link href="/works/adaptworks" />}
           >
             Adaptworks <ArrowRight />
           </Button>
@@ -125,8 +125,12 @@ export function HomeContent({ nexoLink }: { nexoLink: ReactNode }) {
         <div className="flex flex-col gap-2">
           <Button
             className="hover:px-6 justify-between font-normal"
-            onClick={() =>
-              window.open("https://nexopm.com", "_blank", "noopener,noreferrer")
+            render={
+              <Link
+                href="https://nexopm.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              />
             }
           >
             Nexo
@@ -134,12 +138,12 @@ export function HomeContent({ nexoLink }: { nexoLink: ReactNode }) {
           </Button>
           <Button
             className="hover:px-6 justify-between font-normal"
-            onClick={() =>
-              window.open(
-                "https://github.com/castrogusttavo/lpa2v-appsec",
-                "_blank",
-                "noopener,noreferrer",
-              )
+            render={
+              <Link
+                href="https://github.com/castrogusttavo/lpa2v-appsec"
+                target="_blank"
+                rel="noopener noreferrer"
+              />
             }
           >
             AppSec - LPA2v
