@@ -1,0 +1,28 @@
+# Gusttavo Castro
+
+> Engenheiro backend brasileiro que constrói produtos SaaS, do banco de dados à camada de IA. Cuida do backend inteiro: dados, APIs, filas, deploy e a IA que roda em cima disso. Atualmente na Stratus; antes, Adaptworks. Aberto a vagas de backend.
+
+## Site
+
+- [Página inicial](https://castrogusttavo.com.br): apresentação, empresas, projetos, stack e contato.
+
+## Empresas
+
+- [Stratus](https://stratustelecom.com.br): empresa atual.
+- [Adaptworks](https://adapt.works): empresa anterior.
+
+## Projetos
+
+- [Nexo](https://nexopm.com): produto em construção em público.
+- [AppSec - LPA2v](https://github.com/castrogusttavo/lpa2v-appsec): projeto de segurança de aplicações.
+
+## Stack
+
+TypeScript, PostgreSQL, Redis, AWS S3, Docker, BullMQ.
+
+## Contato
+
+- [Agendar uma conversa de 15 minutos](https://cal.com/castrogusttavo/15min)
+- [GitHub](https://github.com/castrogusttavo)
+- [LinkedIn](https://linkedin.com/in/castrogusttavo)
+- [X (Twitter)](https://x.com/gustad3v)
