@@ -17,7 +17,7 @@ export default function AdaptworksPage() {
   return (
     <WorkPage
       title="Adaptworks"
-      lead="Na página de detalhes do curso, o usuário desistia: não achava nem entendia as informações."
+      lead="Na página de detalhes da certificação, o usuário desistia: não achava nem entendia as informações."
       meta={[
         { label: "Empresa", value: "Adaptworks" },
         { label: "Cargo", value: "Programador Frontend" },
@@ -100,7 +100,7 @@ export default function AdaptworksPage() {
 
       <WorkSection title="A página onde o usuário desistia">
         <p>
-          Quem chegava na página de detalhes do curso desistia ali. As
+          Quem chegava na página de detalhes da certificação desistia ali. As
           informações eram confusas de achar e de entender.
         </p>
         <p>
