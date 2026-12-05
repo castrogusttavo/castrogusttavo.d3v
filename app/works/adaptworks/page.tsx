@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Callout } from "@/components/callout";
 import { GraphSpec } from "@/components/graph-spec";
 import { GraphStat } from "@/components/graph-stat";
 import { WorkCarousel } from "@/components/work-carousel";
@@ -164,12 +163,6 @@ export default function AdaptworksPage() {
           O site institucional ganhou posicionamento orgânico com HTML semântico
           e ajustes de runtime, além de otimizações de SEO e performance.
         </p>
-        <Callout type="warning" title="MEDIÇÃO DE HOJE">
-          Feita em 04/12/2026, depois da minha saída. Mostra o estado atual da
-          plataforma, não o resultado isolado do meu trabalho. O relatório
-          avisou que o carregamento foi lento e os resultados podem estar
-          incompletos.
-        </Callout>
         <GraphStat
           title="LIGHTHOUSE · DESKTOP"
           items={[
