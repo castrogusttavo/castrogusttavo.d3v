@@ -68,10 +68,12 @@ function Verdict({
   label,
   value,
   strong,
+  note,
 }: {
   label: string;
   value: ParaClass;
   strong: boolean;
+  note?: string;
 }) {
   return (
     <div className="flex flex-col gap-1">
@@ -84,6 +86,7 @@ function Verdict({
       >
         {CLASS_LABEL[value]}
       </span>
+      {note ? <span className="text-xs text-graph-accent">{note}</span> : null}
     </div>
   );
 }
@@ -190,6 +193,7 @@ export function LpaPlayground() {
           />
           <Verdict
             label="cluster LPA2v"
+            note={differs ? "a média não viu" : undefined}
             strong={result.cluster === "inconsistente"}
             value={result.cluster}
           />
@@ -208,16 +212,9 @@ export function LpaPlayground() {
           </dd>
         </dl>
 
-        <p className="text-graph-muted">
-          {differs
-            ? "A média esconde o conflito. O cluster olha os extremos entre os detectores e acusa o que a média apagou."
-            : "Aqui a média e o cluster concordam. Mexa nos controles até um detector discordar do outro."}
-        </p>
         <p className="text-xs text-graph-muted">
-          Usa a mesma agregação, os mesmos pesos e os mesmos limiares do
-          simulador, mas sem a janela de persistência de 3 scans e sem os
-          detalhes de cada ativo. Os presets aproximam os cenários, não os
-          reproduzem.
+          Sem a janela de persistência de 3 scans: os presets aproximam os
+          cenários, não os reproduzem.
         </p>
       </GraphBody>
     </Graph>
