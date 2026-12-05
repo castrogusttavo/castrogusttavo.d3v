@@ -113,8 +113,9 @@ export default function Lpa2vAppsecPage() {
           ]}
         />
         <p>
-          Por fim, uma janela de persistência de 3 scans impede que um pico
-          isolado ou um scanner instável dispare um alerta crítico sozinho.
+          Por fim, uma janela de persistência de 3 scans segura o alarme: um
+          pico isolado ou um scanner instável não dispara um alerta crítico
+          sozinho.
         </p>
       </WorkSection>
 

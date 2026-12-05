@@ -118,7 +118,7 @@ export default function AdaptworksPage() {
             },
           ]}
         />
-        <p>Contribuí para esse número.</p>
+        <p>Contribuí pra esse número.</p>
       </WorkSection>
 
       <WorkSection title="O desconto que o pagamento nem sempre aceitava">
@@ -126,8 +126,8 @@ export default function AdaptworksPage() {
         <p>
           Por dentro, o problema era maior que o pagamento. Algumas APIs
           internas não seguiam um padrão nas respostas e tinham regras de
-          negócio inconsistentes. Elas não conversavam entre si do jeito
-          esperado, e isso virava conflito direto.
+          negócio inconsistentes. Elas não se entendiam, e isso virava conflito
+          direto.
         </p>
         <GraphSpec
           title="QUEM CUIDOU DE QUÊ"
@@ -157,8 +157,9 @@ export default function AdaptworksPage() {
 
       <WorkSection title="SEO e performance">
         <p>
-          O site institucional ganhou posicionamento orgânico com HTML semântico
-          e ajustes de runtime, além de otimizações de SEO e performance.
+          No site institucional, usei HTML semântico, ajustes de runtime e
+          otimizações de SEO e performance. O resultado foi mais posicionamento
+          orgânico.
         </p>
       </WorkSection>
 

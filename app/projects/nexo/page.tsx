@@ -178,15 +178,15 @@ export default function NexoPage() {
         />
         <p>
           Antes da correção, uma URL privada respondia 200 para um visitante
-          anônimo, em vez de mandar pro login. A tela em si tinha uma segunda
+          anônimo, em vez de mandar pro login. A página em si tinha uma segunda
           proteção, então não sei dizer quanto ele chegava a ler. Nenhum teste
-          ou log meu mede isso.
+          nem log meu mede isso.
         </p>
         <p>
           Só que colocar o arquivo de volta não bastava. A política que ele
-          carregava bloqueava os scripts da página pré-renderizada: no Chromium
-          contra o build final, 27 scripts bloqueados e nada interativo. O
-          primeiro defeito escondia o segundo.
+          carregava bloqueava os scripts da página pré-renderizada. Testei no
+          Chromium, contra o build final: 27 scripts bloqueados e nada
+          interativo. Um defeito escondia o outro.
         </p>
         <GraphStat
           items={[
@@ -228,10 +228,10 @@ export default function NexoPage() {
           vazou conteúdo nem outros dados.
         </Callout>
         <p>
-          A correção foi mover a checagem para onde o dado é lido. Hoje toda
-          página que lê dados de usuário ou de workspace passa por uma camada de
-          acesso a dados, que confere sessão, termos e vínculo ali, do lado do
-          dado. Ela não depende mais do enquadramento da página.
+          Mudei a checagem pra onde o dado é lido. Agora toda página que lê dado
+          de usuário ou de workspace passa por uma camada de acesso, que confere
+          sessão, termos e vínculo ali, do lado do dado. Não importa mais como a
+          página é montada.
         </p>
         <p>
           Dois detalhes que valem mais que a correção. O teste novo acessa cada
@@ -249,22 +249,21 @@ export default function NexoPage() {
             O IP que o cliente escolhia.
           </strong>{" "}
           Atrás do nginx, a biblioteca de login lia o cabeçalho{" "}
-          <code>X-Forwarded-For</code>. O nginx acrescenta o endereço do cliente
-          ao que o cliente já mandou. Resultado: quem mandava o cabeçalho caía
-          num balde único de limite de tentativas, que aceitava só 3 logins a
-          cada 10 segundos para todo mundo. E o cliente também podia escolher o
-          endereço que ficava gravado nos registros de consentimento, que são
-          prova de LGPD. Agora leio o endereço pela direita, até o primeiro
-          salto em que não confio.
+          <code>X-Forwarded-For</code>. Só que o nginx acrescenta o endereço do
+          cliente ao que o cliente já mandou. Quem mandava o cabeçalho caía num
+          balde único de limite, que aceitava só 3 logins a cada 10 segundos pra
+          todo mundo. Pior: o cliente também escolhia o endereço gravado nos
+          registros de consentimento, que são prova de LGPD. Agora eu leio o
+          endereço pela direita, até o primeiro salto em que não confio.
         </p>
         <p>
           <strong className="text-foreground">A imagem que sumiu.</strong> Um
           dia o CI quebrou sem eu mudar nada. A MinIO tinha arquivado o
-          repositório e retirado as imagens públicas. A produção só continuava
-          de pé porque tinha a imagem antiga no cache local, e qualquer
-          recriação daquele contêiner teria falhado. Troquei por um fork
-          mantido, fixado numa versão, e migrei a produção um dia depois. Essa
-          história aparece também no case da{" "}
+          repositório e retirado as imagens públicas. A produção só seguia de pé
+          porque tinha a imagem antiga no cache local: recriar aquele contêiner
+          teria falhado. Troquei por um fork mantido, fixado numa versão, e
+          migrei a produção um dia depois. Essa história aparece também no case
+          da{" "}
           <Link className={link} href="/works/stratus">
             Stratus
           </Link>

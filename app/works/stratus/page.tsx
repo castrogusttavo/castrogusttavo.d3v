@@ -205,20 +205,20 @@ export default function StratusPage() {
 
       <WorkSection title="A IA que bloqueava na segunda pergunta">
         <p>
-          O workspace gastava a cota inteira em uma ou duas perguntas. Depois
-          disso, ficava bloqueado.
+          Você fazia uma ou duas perguntas e a cota do mês acabava. O workspace
+          inteiro ficava bloqueado.
         </p>
         <p>
-          O problema tinha duas causas. A primeira: as ~95 ferramentas da IA iam
-          em toda chamada, e cada pergunta levava de 12 mil a 23 mil tokens só
-          de entrada. A segunda: a regra de custo cobrava milhares de vezes o
-          preço do provedor. O gpt-4o-mini custa US$ 0,15 por 1 milhão de
-          tokens.
+          Eram dois problemas. O primeiro: as ~95 ferramentas da IA iam em toda
+          chamada, então cada pergunta levava de 12 mil a 23 mil tokens só de
+          entrada. O segundo: a regra de custo cobrava milhares de vezes o preço
+          do provedor. Pra você ter ideia, o gpt-4o-mini custa US$ 0,15 por 1
+          milhão de tokens.
         </p>
         <p>
-          A primeira correção foi mandar só as ferramentas que a pergunta
-          precisa, em vez de todas. A segunda foi cobrar o preço oficial do
-          modelo vezes a margem da plataforma, registrado na hora da chamada.
+          Pro primeiro, mandei só as ferramentas que a pergunta precisa, em vez
+          de todas. Pro segundo, passei a cobrar o preço oficial do modelo vezes
+          a margem da plataforma, registrado na hora da chamada.
         </p>
         <GraphStat
           title="O RESULTADO"
@@ -232,11 +232,10 @@ export default function StratusPage() {
           ]}
         />
         <p>
-          Aí apareceu outro problema. Quando o provedor caía, a resposta
-          automática deixava o cliente sem resposta e a triagem parava de
-          classificar. A saída foi um failover entre OpenAI e Anthropic, com um
-          circuit breaker em Redis que troca de provedor quando o principal
-          degrada.
+          Aí veio outro problema. Quando o provedor caía, a resposta automática
+          deixava o cliente sem resposta e a triagem parava de classificar.
+          Montei um failover entre OpenAI e Anthropic: um circuit breaker em
+          Redis troca de provedor quando o principal degrada.
         </p>
         <GraphFlow
           title="FAILOVER"
@@ -260,11 +259,11 @@ export default function StratusPage() {
 
       <WorkSection title="Até onde a IA pode ir">
         <p>
-          Uma IA que responde por você precisa de limite. Dados pessoais como
-          CPF, CNPJ e telefone são mascarados antes de chegar ao provedor, e
-          texto de terceiros entra no prompt como dado, nunca como instrução. As
-          respostas recebem avaliação dos usuários e rodam em conjuntos de teste
-          com juiz automático.
+          Uma IA que responde por você precisa de limite. CPF, CNPJ e telefone
+          são mascarados antes de chegar ao provedor. Texto de terceiros entra
+          no prompt como dado, nunca como instrução. E as respostas recebem
+          avaliação dos usuários e rodam em conjuntos de teste com juiz
+          automático.
         </p>
         <Decision
           title="ESCRITA DA IA"
@@ -310,12 +309,13 @@ export default function StratusPage() {
 
       <WorkSection title="Soltar versão sem ninguém revisar">
         <p>
-          Aqui ninguém revisa PR antes de ir pra produção. O CI é o único
-          portão: o deploy só dispara depois de um CI verde na main.
+          Aqui ninguém revisa PR antes de ir pra produção, porque sou o único
+          engenheiro. O CI é o único portão: o deploy só dispara depois de um CI
+          verde na main.
         </p>
         <p>
-          Isso só se sustenta se a suíte for confiável. Por isso ela é dividida
-          em unit, integração e e2e, e a cobertura abaixo de 95% reprova o
+          Isso só funciona se dá pra confiar na suíte. Por isso ela é dividida
+          em unit, integração e e2e, e cobertura abaixo de 95% reprova o
           pipeline. Cobertura sem piso vira enfeite.
         </p>
         <GraphBullet
@@ -331,13 +331,13 @@ export default function StratusPage() {
           ]}
         />
         <p>
-          Um dia o e2e quebrou do nada, sem nenhuma mudança nossa. A MinIO tinha
-          arquivado o projeto e a imagem passou a responder 401. Trocamos pelo
+          Um dia o e2e quebrou do nada, sem nenhuma mudança minha. A MinIO tinha
+          arquivado o projeto e a imagem passou a responder 401. Troquei pelo
           Silo, um fork mantido.
         </p>
         <p>
-          Em 14 semanas foram 133 releases. Cada tag é um release, e esse é o
-          ritmo dia a dia:
+          Em 14 semanas foram 133 releases. Cada tag conta como um release, e
+          esse é o ritmo, dia a dia:
         </p>
         <GraphActivity
           title="RELEASES POR DIA"
@@ -357,8 +357,8 @@ export default function StratusPage() {
           pra todos.
         </p>
         <p>
-          O app novo nasceu em PostgreSQL. Com índices redesenhados e full-text
-          search nativo, a busca caiu para cerca de 700 ms.
+          O app novo já nasceu em PostgreSQL. Com índices redesenhados e
+          full-text search nativo, a busca caiu pra cerca de 700 ms.
         </p>
         <GraphStat
           title="O RESULTADO"
@@ -372,18 +372,18 @@ export default function StratusPage() {
           ]}
         />
         <Callout type="note" title="EM ANDAMENTO">
-          A migração dos clientes para o PostgreSQL ainda não terminou: está
-          validada em homologação com clientes beta.
+          A migração dos clientes pro PostgreSQL ainda não terminou. Por
+          enquanto, está validada em homologação com clientes beta.
         </Callout>
       </WorkSection>
 
       <WorkSection title="Por baixo do capô">
         <p>
-          Toda requisição segue rota, service e repository. A rota só valida a
-          entrada; regras de negócio e autorização ficam no service; o
-          repository só acessa dados. Nenhuma camada lança exceção: todas
-          devolvem um tipo Result, e o erro de domínio vira resposta HTTP em um
-          único lugar.
+          Toda requisição passa por rota, service e repository, e cada um tem
+          uma tarefa só. A rota valida a entrada. O service cuida da regra de
+          negócio e da autorização. O repository só acessa dados. Nenhuma camada
+          lança exceção: todas devolvem um tipo Result, e o erro de domínio vira
+          resposta HTTP num lugar só.
         </p>
         <GraphTree
           title="CAMADAS"
@@ -415,9 +415,10 @@ export default function StratusPage() {
           ]}
         />
         <p>
-          O app roda em réplicas idênticas e sem estado local: sessão no
-          PostgreSQL, rate limit e filas no Redis. Jobs em segundo plano rodam
-          em um processo worker separado, da mesma imagem.
+          O app roda em réplicas idênticas, sem estado local: a sessão fica no
+          PostgreSQL, o rate limit e as filas no Redis. Assim, qualquer réplica
+          atende qualquer pessoa. Os jobs em segundo plano rodam num worker
+          separado, da mesma imagem.
         </p>
         <GraphFlow
           title="PROCESSOS"
@@ -435,8 +436,8 @@ export default function StratusPage() {
 
       <WorkSection title="Permissões e risco de SLA">
         <p>
-          Duas decisões de produto que o cliente enxerga: quem pode fazer o quê
-          e quando um chamado corre risco de estourar o SLA.
+          Duas decisões que o cliente enxerga: quem pode fazer o quê, e quando
+          um chamado corre risco de estourar o SLA.
         </p>
         <Decision
           title="PERMISSÕES"
@@ -475,9 +476,9 @@ export default function StratusPage() {
 
       <WorkSection title="Backup e conformidade">
         <p>
-          Três contratos de backup dedicado só foram possíveis com backups
-          diários criptografados, cópia off-site e retenção de 90 dias em
-          conformidade com a LGPD, sobre PostgreSQL, BullMQ e S3.
+          Três contratos de backup dedicado só foram possíveis por causa disto:
+          backup diário e criptografado, cópia off-site e retenção de 90 dias,
+          em conformidade com a LGPD. Ele cobre PostgreSQL, BullMQ e S3.
         </p>
         <GraphSpec
           title="BACKUP DEDICADO"
@@ -491,8 +492,8 @@ export default function StratusPage() {
 
       <WorkSection title="Conectado ao Claude, ChatGPT e Cursor">
         <p>
-          Um servidor MCP com OAuth 2.1 e PKCE leva o produto para dentro dessas
-          ferramentas, herdando o RBAC de cada usuário: quem não pode ver algo
+          Um servidor MCP com OAuth 2.1 e PKCE leva o produto pra dentro dessas
+          ferramentas. Cada pessoa herda o próprio RBAC: quem não pode ver algo
           no produto também não vê pela IA.
         </p>
         <GraphFlow
@@ -532,9 +533,10 @@ export default function StratusPage() {
 
       <WorkSection title="O que eu tirei">
         <p>
-          O roadmap de novembro previa 48 funcionalidades. Removemos por
-          completo Push/PWA, Instagram e Messenger no zap, e-commerce (Tray,
-          Nuvemshop e VTEX), agendamento público, extensão do Chrome e outras.
+          O roadmap de novembro previa 48 funcionalidades, e eu cortei o que não
+          valia a manutenção. Saíram por completo Push/PWA, Instagram e
+          Messenger no zap, e-commerce (Tray, Nuvemshop e VTEX), agendamento
+          público, extensão do Chrome e outras.
         </p>
         <p>
           Código sem uso e sem manual é dívida. Se você quer conversar sobre
