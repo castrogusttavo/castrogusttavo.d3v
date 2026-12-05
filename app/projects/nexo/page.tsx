@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Callout } from "@/components/callout";
 import { GraphCheck } from "@/components/graph-check";
@@ -6,7 +7,6 @@ import { GraphCompare } from "@/components/graph-compare";
 import { GraphStat } from "@/components/graph-stat";
 import { GraphTimeline } from "@/components/graph-timeline";
 import { Terminal } from "@/components/terminal";
-import { WorkCarousel } from "@/components/work-carousel";
 import { WorkPage, WorkSection } from "@/components/work-page";
 import { WorkToc } from "@/components/work-toc";
 
@@ -71,24 +71,13 @@ export default function NexoPage() {
           importa aqui: o que quebrou, por quê, e o que eu mudei pra não
           acontecer de novo.
         </p>
-        <WorkCarousel
-          label="Telas do Nexo"
-          slides={[
-            {
-              src: "/projects/nexo/home.webp",
-              title: "Página inicial",
-              alt: "Página inicial do Nexo, com o título Gestão de projetos e conhecimento para equipes humanas e agentes de IA",
-              width: 1600,
-              height: 1000,
-            },
-            {
-              src: "/projects/nexo/quadro-de-issues.webp",
-              title: "Quadro de issues",
-              alt: "Quadro de issues do Nexo com colunas Backlog, To do, Em progresso e Em revisão",
-              width: 1600,
-              height: 800,
-            },
-          ]}
+        <Image
+          src="/projects/nexo/home.webp"
+          alt="Página inicial do Nexo, com o título Gestão de projetos e conhecimento para equipes humanas e agentes de IA"
+          width={1600}
+          height={1000}
+          className="w-full rounded-lg border"
+          priority
         />
       </WorkSection>
 
