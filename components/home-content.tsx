@@ -69,38 +69,24 @@ export function HomeContent({ nexoLink }: { nexoLink: ReactNode }) {
         <div className="flex flex-col gap-9">
           <div className="flex flex-col gap-5 text-sm font-normal text-balance text-muted-foreground">
             <p>
-              Você já fez um site que travou o seu próprio computador? Eu já.
+              Sou o Gusttavo, engenheiro backend - construo produtos SaaS, do
+              banco de dados à camada de IA.
             </p>
             <p>
-              Era uma plataforma de ícones em Next.js. Sem paginação, ela trazia
-              tudo de uma vez: uns 5 segundos, às vezes mais, e o PC parava. Eu
-              era frontend e mal sabia fazer uma API. Apaguei o projeto.
+              Normalmente eu cuido do backend inteiro: dados, APIs, filas,
+              deploy e, ultimamente, a IA que roda em cima disso tudo.
             </p>
             <p>
-              Ainda no front, decidi aprender backend pra construir software de
-              verdade. Um ano depois, migrei de vez.
+              Hoje estou na Stratus, antes passei pela Adaptworks, e por fora
+              estou construindo o {nexoLink} e mais algumas coisas em público.
             </p>
             <p>
-              Hoje sou o único engenheiro no produto da Stratus. O sistema
-              antigo não tinha nada e era uma bagunça. Eu escrevi o que faltava:
-              ADRs, a documentação de todas as APIs em OpenAPI e duas
-              documentações na web, uma pra quem usa e outra pra quem
-              desenvolve.
-            </p>
-            <p>
-              Porque, pra mim, software sem documentação é software inútil e mal
-              feito. E tem outra coisa que eu não aguento: visual feito 100% por
-              IA, sem ninguém tratar pra ficar decente.
-            </p>
-            <p>
-              Fora do trabalho, construo o {nexoLink} e mais algumas coisas em
-              público. Nos meus side-projects eu sigo uma filosofia:
-              local-first.{" "}
+              Veja{" "}
               <Link
                 href="https://github.com/castrogusttavo"
                 className="text-foreground font-medium no-underline hover:underline"
               >
-                Veja no que estou mexendo
+                no que estou mexendo
               </Link>
               .
             </p>
