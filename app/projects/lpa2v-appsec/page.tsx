@@ -21,7 +21,7 @@ export default function Lpa2vAppsecPage() {
       title="LPA2v-AppSec"
       lead="Rodei três scanners em cinco aplicações e juntei 559 achados. Um limiar simples tratou todos como alerta, e 382 eram falsos."
       meta={[
-        { label: "Tipo", value: "Artigo e simulador open-source" },
+        { label: "Tipo", value: "Simulador open-source" },
         { label: "Ano", value: "2026" },
         {
           label: "Escala",
