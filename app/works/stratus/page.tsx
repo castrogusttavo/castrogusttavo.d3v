@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Callout } from "@/components/callout";
 import { Decision } from "@/components/decision";
 import { GraphBullet } from "@/components/graph-bullet";
+import { GraphCells } from "@/components/graph-cells";
 import { GraphCheck } from "@/components/graph-check";
 import { GraphFlow } from "@/components/graph-flow";
 import { GraphSpec } from "@/components/graph-spec";
@@ -16,6 +17,8 @@ export const metadata: Metadata = {
     "Como construí, como único engenheiro, uma plataforma SaaS multi-tenant de ServiceDesk, CRM e WhatsApp Business com IA, usada por 1000+ usuários em 12 empresas.",
   alternates: { canonical: "/works/stratus" },
 };
+
+const releasesPerWeek = [5, 17, 0, 13, 4, 16, 21, 1, 0, 16, 0, 9, 9, 22];
 
 export default function StratusPage() {
   return (
@@ -128,6 +131,18 @@ export default function StratusPage() {
             target: 95,
             max: 100,
             display: "0% para 98%",
+          },
+        ]}
+      />
+
+      <GraphCells
+        title="RELEASES POR SEMANA"
+        items={[
+          {
+            label: "uma marca por release, uma linha por semana, desde 13/07",
+            cells: releasesPerWeek.map((count) =>
+              count === 0 ? [0] : Array.from({ length: count }, () => 1),
+            ),
           },
         ]}
       />
