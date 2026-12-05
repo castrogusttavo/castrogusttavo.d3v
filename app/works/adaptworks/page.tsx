@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Callout } from "@/components/callout";
 import { GraphSpec } from "@/components/graph-spec";
 import { GraphStat } from "@/components/graph-stat";
 import { WorkCarousel } from "@/components/work-carousel";
@@ -15,7 +17,7 @@ export default function AdaptworksPage() {
   return (
     <WorkPage
       title="Adaptworks"
-      lead="Plataforma de uma consultoria de treinamentos e transformação Lean-Agile (SAFe), com 7.000+ usuários diários, durante o rebranding e a transformação digital da empresa."
+      lead="Na página de detalhes do curso, o usuário desistia: não achava nem entendia as informações."
       meta={[
         { label: "Empresa", value: "Adaptworks" },
         { label: "Cargo", value: "Programador Frontend" },
@@ -96,34 +98,64 @@ export default function AdaptworksPage() {
         ]}
       />
 
-      <GraphStat
-        title="RESULTADOS"
-        items={[
-          {
-            value: "+19%",
-            label: "nas vendas",
-            hint: "com fluxos de conversão reformulados",
-            accent: true,
-          },
-          {
-            value: "7.000+",
-            label: "usuários diários",
-            hint: "na plataforma",
-          },
-        ]}
-      />
-
-      <WorkSection title="Conversão">
+      <WorkSection title="A página onde o usuário desistia">
         <p>
-          Reformulei os fluxos críticos de conversão do site e da plataforma e
-          contribuí para um aumento de 19% nas vendas.
+          Quem chegava na página de detalhes do curso desistia ali. As
+          informações eram confusas de achar e de entender.
         </p>
+        <p>
+          Eu mexi na plataforma inteira: as páginas web, o checkout, o contato e
+          o que mais aparecia no caminho. Junto do QA, mapeamos os erros visuais
+          e de processo.
+        </p>
+        <GraphStat
+          title="O RESULTADO"
+          items={[
+            {
+              value: "+19%",
+              label: "nas vendas",
+              hint: "nos últimos 3 meses, contra o mesmo período do ano anterior",
+              accent: true,
+            },
+          ]}
+        />
+        <p>Contribuí para esse número.</p>
       </WorkSection>
 
-      <WorkSection title="Experiência">
+      <WorkSection title="O desconto que o pagamento nem sempre aceitava">
+        <p>O pagamento nem sempre aceitava os descontos.</p>
         <p>
-          Apliquei práticas de UI/UX e otimizei os fluxos principais, reduzindo
-          o atrito nas jornadas mais usadas da plataforma.
+          Por dentro, o problema era maior que o pagamento. Algumas APIs
+          internas não seguiam um padrão nas respostas e tinham regras de
+          negócio inconsistentes. Elas não conversavam entre si do jeito
+          esperado, e isso virava conflito direto.
+        </p>
+        <GraphSpec
+          title="QUEM CUIDOU DE QUÊ"
+          rows={[
+            { label: "QA", value: "erros visuais e de processo" },
+            { label: "Sênior", value: "erros internos de código" },
+            {
+              label: "Eu",
+              value: "componentes em .NET Framework, Razor e MVVM",
+              accent: true,
+            },
+          ]}
+        />
+        <p>Reconstruí os componentes e as inconsistências acabaram.</p>
+      </WorkSection>
+
+      <WorkSection title="De frontend pra backend, ali dentro">
+        <p>
+          Entrei no Adaptworks como frontend. A migração pro backend começou ali
+          dentro mesmo. Hoje eu cuido do backend inteiro no{" "}
+          <Link
+            href="/works/stratus"
+            className="text-foreground font-medium no-underline hover:underline"
+          >
+            Stratus
+          </Link>
+          .
         </p>
       </WorkSection>
 
@@ -132,6 +164,12 @@ export default function AdaptworksPage() {
           O site institucional ganhou posicionamento orgânico com HTML semântico
           e ajustes de runtime, além de otimizações de SEO e performance.
         </p>
+        <Callout type="warning" title="MEDIÇÃO DE HOJE">
+          Feita em 04/12/2026, depois da minha saída. Mostra o estado atual da
+          plataforma, não o resultado isolado do meu trabalho. O relatório
+          avisou que o carregamento foi lento e os resultados podem estar
+          incompletos.
+        </Callout>
         <GraphStat
           title="LIGHTHOUSE · DESKTOP"
           items={[
@@ -145,30 +183,20 @@ export default function AdaptworksPage() {
             { value: "62", label: "desempenho" },
           ]}
         />
-        <p>
-          Medição do site de hoje, feita em 04/12/2026, depois da minha saída.
-          Mostra o estado atual da plataforma, não o resultado isolado do meu
-          trabalho. O relatório avisou que o carregamento foi lento e os
-          resultados podem estar incompletos.
-        </p>
       </WorkSection>
 
-      <WorkSection title="Integrações">
+      <WorkSection title="Vamos conversar">
         <p>
-          Integrações com APIs de terceiros se comportavam de forma
-          inconsistente. Reconstruí os componentes em .NET Framework, Razor e
-          MVVM e eliminei essas inconsistências.
+          Se você quer falar sobre como eu penso backend, é só chamar:{" "}
+          <a
+            href="mailto:castrogusttavo.dev@gmail.com"
+            className="text-foreground font-medium no-underline hover:underline"
+          >
+            castrogusttavo.dev@gmail.com
+          </a>
+          .
         </p>
       </WorkSection>
-
-      <GraphSpec
-        title="STACK"
-        rows={[
-          { label: "Front-end", value: "JavaScript" },
-          { label: "Back-end", value: ".NET Framework" },
-          { label: "Views", value: "ASP.NET Razor, MVVM" },
-        ]}
-      />
     </WorkPage>
   );
 }
