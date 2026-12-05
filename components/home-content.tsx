@@ -69,24 +69,25 @@ export function HomeContent({ nexoLink }: { nexoLink: ReactNode }) {
         <div className="flex flex-col gap-9">
           <div className="flex flex-col gap-5 text-sm font-normal text-balance text-muted-foreground">
             <p>
-              Sou o Gusttavo, engenheiro backend - construo produtos SaaS, do
-              banco de dados à camada de IA.
+              Sou engenheiro backend e construo produtos SaaS, do banco de dados
+              à camada de IA.
             </p>
             <p>
               Normalmente eu cuido do backend inteiro: dados, APIs, filas,
               deploy e, ultimamente, a IA que roda em cima disso tudo.
             </p>
             <p>
-              Hoje estou na Stratus, antes passei pela Adaptworks, e por fora
+              Hoje sou o único engenheiro no produto da Stratus, usado por 1000+
+              pessoas em 12 empresas. Antes passei pela Adaptworks, e por fora
               estou construindo o {nexoLink} e mais algumas coisas em público.
             </p>
             <p>
-              Veja{" "}
+              Os detalhes estão nos cases abaixo, e o código,{" "}
               <Link
                 href="https://github.com/castrogusttavo"
                 className="text-foreground font-medium no-underline hover:underline"
               >
-                no que estou mexendo
+                no meu GitHub
               </Link>
               .
             </p>
