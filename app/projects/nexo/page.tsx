@@ -324,8 +324,7 @@ export default function NexoPage() {
         <p>
           O Nexo é o projeto em que mais estou aprendendo backend,
           infraestrutura, observabilidade, arquitetura e engenharia. Não é um
-          projeto de escola. É um software completo, com os problemas de um
-          software completo.
+          projeto de escola. É um peixe grande, com os seus problemas.
         </p>
         <p>
           Se você quer conversar sobre isso, ou sobre como eu transformo um
