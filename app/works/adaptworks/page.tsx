@@ -164,7 +164,7 @@ export default function AdaptworksPage() {
           e ajustes de runtime, além de otimizações de SEO e performance.
         </p>
         <GraphStat
-          title="LIGHTHOUSE · DESKTOP"
+          title="LIGHTHOUSE · DESKTOP · 04/12/2026"
           items={[
             {
               value: "92",
