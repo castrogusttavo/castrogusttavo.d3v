@@ -74,6 +74,15 @@ Os componentes do [mdxcn](https://www.mdxcn.dev/docs) vivem em `components/` e `
 
 ## Estado atual
 
-- `app/works/stratus/page.tsx` foi montado **por tema**, antes desta estrutura. Precisa ser reorganizado em 3 histórias, e os textos de abertura de seção que o agente escreveu devem ser reescritos pelo Gusttavo.
-- `app/works/adaptworks/page.tsx` tem seções de uma frase genérica ("Conversão", "Experiência", "Integrações"). Faltam fatos reais dele (qual fluxo, qual número).
-- O LPA2v (`projects/lpa2v-appsec`) é o próximo case, com MDX, e tem material pronto: 12 cenários, 559 achados reais, 9 figuras em `plots/figures/`, e os pontos fracos que ele reportou (recall caiu de 86,8% para 65,6%; o cluster ficou ~4 ticks atrás no `secret-sprawl`).
+Os três cases estão reorganizados em histórias (gancho com fato, três histórias, fechamento com call-to-action):
+
+- `app/works/stratus/page.tsx`: IA que custava mais que a cota, soltar versão sem revisão, painel PHP que travava 15 s. Dados vêm das ADRs e das tags de `projects/steel/steel`.
+- `app/works/adaptworks/page.tsx`: usuário que desistia na página da certificação, desconto que o pagamento nem sempre aceitava, a migração de frontend pra backend. Não há repositório (é privado, nos servidores da empresa): os fatos vêm do Gusttavo.
+- `app/projects/lpa2v-appsec/page.tsx`: projetos ficam em `/projects/`, empregos em `/works/`. Tem o playground interativo (`components/lpa-playground.tsx`, lógica em `lib/lpa.ts`, cópia fiel de `src/core/paraconsistent.ts` e `src/cluster/masterNeuron.ts` do repo). Se a lógica do repo mudar, atualize `lib/lpa.ts` junto.
+
+Pendências que dependem dele:
+
+- Os parágrafos dos três cases são rascunho do agente, só com fatos. Ganchos e opiniões na voz do Gusttavo ainda precisam ser reescritos por ele.
+- Adaptworks: falta o antes e depois visual da página da certificação.
+- Stratus: os pontos menores (camadas, permissões, backup, MCP) ainda têm o tom técnico antigo.
+- LPA2v: quando o artigo sair, entra o link e, se ele quiser, as figuras (hoje fora do site de propósito).
