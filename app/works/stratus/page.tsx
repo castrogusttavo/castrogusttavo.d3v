@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Callout } from "@/components/callout";
 import { Decision } from "@/components/decision";
+import { GraphActivity } from "@/components/graph-activity";
 import { GraphBullet } from "@/components/graph-bullet";
-import { GraphCells } from "@/components/graph-cells";
 import { GraphCheck } from "@/components/graph-check";
 import { GraphFlow } from "@/components/graph-flow";
 import { GraphSpec } from "@/components/graph-spec";
@@ -18,7 +18,106 @@ export const metadata: Metadata = {
   alternates: { canonical: "/works/stratus" },
 };
 
-const releasesPerWeek = [5, 17, 0, 13, 4, 16, 21, 1, 0, 16, 0, 9, 9, 22];
+const releasesPerDay = [
+  { date: "2026-07-13", count: 5 },
+  { date: "2026-07-14", count: 0 },
+  { date: "2026-07-15", count: 0 },
+  { date: "2026-07-16", count: 0 },
+  { date: "2026-07-17", count: 0 },
+  { date: "2026-07-18", count: 0 },
+  { date: "2026-07-19", count: 0 },
+  { date: "2026-07-20", count: 12 },
+  { date: "2026-07-21", count: 0 },
+  { date: "2026-07-22", count: 3 },
+  { date: "2026-07-23", count: 2 },
+  { date: "2026-07-24", count: 0 },
+  { date: "2026-07-25", count: 0 },
+  { date: "2026-07-26", count: 0 },
+  { date: "2026-07-27", count: 0 },
+  { date: "2026-07-28", count: 0 },
+  { date: "2026-07-29", count: 0 },
+  { date: "2026-07-30", count: 0 },
+  { date: "2026-07-31", count: 0 },
+  { date: "2026-08-01", count: 0 },
+  { date: "2026-08-02", count: 0 },
+  { date: "2026-08-03", count: 10 },
+  { date: "2026-08-04", count: 1 },
+  { date: "2026-08-05", count: 2 },
+  { date: "2026-08-06", count: 0 },
+  { date: "2026-08-07", count: 0 },
+  { date: "2026-08-08", count: 0 },
+  { date: "2026-08-09", count: 0 },
+  { date: "2026-08-10", count: 0 },
+  { date: "2026-08-11", count: 1 },
+  { date: "2026-08-12", count: 2 },
+  { date: "2026-08-13", count: 0 },
+  { date: "2026-08-14", count: 1 },
+  { date: "2026-08-15", count: 0 },
+  { date: "2026-08-16", count: 0 },
+  { date: "2026-08-17", count: 2 },
+  { date: "2026-08-18", count: 2 },
+  { date: "2026-08-19", count: 5 },
+  { date: "2026-08-20", count: 0 },
+  { date: "2026-08-21", count: 7 },
+  { date: "2026-08-22", count: 0 },
+  { date: "2026-08-23", count: 0 },
+  { date: "2026-08-24", count: 6 },
+  { date: "2026-08-25", count: 3 },
+  { date: "2026-08-26", count: 2 },
+  { date: "2026-08-27", count: 5 },
+  { date: "2026-08-28", count: 5 },
+  { date: "2026-08-29", count: 0 },
+  { date: "2026-08-30", count: 0 },
+  { date: "2026-08-31", count: 1 },
+  { date: "2026-09-01", count: 0 },
+  { date: "2026-09-02", count: 0 },
+  { date: "2026-09-03", count: 0 },
+  { date: "2026-09-04", count: 0 },
+  { date: "2026-09-05", count: 0 },
+  { date: "2026-09-06", count: 0 },
+  { date: "2026-09-07", count: 0 },
+  { date: "2026-09-08", count: 0 },
+  { date: "2026-09-09", count: 0 },
+  { date: "2026-09-10", count: 0 },
+  { date: "2026-09-11", count: 0 },
+  { date: "2026-09-12", count: 0 },
+  { date: "2026-09-13", count: 0 },
+  { date: "2026-09-14", count: 0 },
+  { date: "2026-09-15", count: 0 },
+  { date: "2026-09-16", count: 0 },
+  { date: "2026-09-17", count: 0 },
+  { date: "2026-09-18", count: 11 },
+  { date: "2026-09-19", count: 5 },
+  { date: "2026-09-20", count: 0 },
+  { date: "2026-09-21", count: 0 },
+  { date: "2026-09-22", count: 0 },
+  { date: "2026-09-23", count: 0 },
+  { date: "2026-09-24", count: 0 },
+  { date: "2026-09-25", count: 0 },
+  { date: "2026-09-26", count: 0 },
+  { date: "2026-09-27", count: 0 },
+  { date: "2026-09-28", count: 0 },
+  { date: "2026-09-29", count: 0 },
+  { date: "2026-09-30", count: 0 },
+  { date: "2026-10-01", count: 5 },
+  { date: "2026-10-02", count: 4 },
+  { date: "2026-10-03", count: 0 },
+  { date: "2026-10-04", count: 0 },
+  { date: "2026-10-05", count: 2 },
+  { date: "2026-10-06", count: 1 },
+  { date: "2026-10-07", count: 1 },
+  { date: "2026-10-08", count: 3 },
+  { date: "2026-10-09", count: 2 },
+  { date: "2026-10-10", count: 0 },
+  { date: "2026-10-11", count: 0 },
+  { date: "2026-10-12", count: 0 },
+  { date: "2026-10-13", count: 2 },
+  { date: "2026-10-14", count: 4 },
+  { date: "2026-10-15", count: 10 },
+  { date: "2026-10-16", count: 0 },
+  { date: "2026-10-17", count: 1 },
+  { date: "2026-10-18", count: 5 },
+];
 
 export default function StratusPage() {
   return (
@@ -135,16 +234,10 @@ export default function StratusPage() {
         ]}
       />
 
-      <GraphCells
-        title="RELEASES POR SEMANA"
-        items={[
-          {
-            label: "uma marca por release, uma linha por semana, desde 13/07",
-            cells: releasesPerWeek.map((count) =>
-              count === 0 ? [0] : Array.from({ length: count }, () => 1),
-            ),
-          },
-        ]}
+      <GraphActivity
+        title="RELEASES POR DIA"
+        days={releasesPerDay}
+        weekStartsOn={1}
       />
 
       <WorkSection title="Arquitetura em camadas">
