@@ -91,13 +91,15 @@ export function WorkPage({
 
 export function WorkSection({
   title,
+  id,
   children,
 }: {
   title: string;
+  id?: string;
   children: ReactNode;
 }) {
   return (
-    <section className="flex flex-col gap-5">
+    <section id={id} className="flex scroll-mt-24 flex-col gap-5">
       <h2 className="text-sm font-medium text-foreground">{title}</h2>
       <div className="flex flex-col gap-5 text-sm text-balance text-muted-foreground">
         {children}

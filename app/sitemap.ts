@@ -19,5 +19,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.8,
     },
+    {
+      url: `${SITE_URL}/projects/nexo`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
   ];
 }

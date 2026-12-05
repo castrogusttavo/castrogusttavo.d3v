@@ -78,6 +78,7 @@ Os três cases estão reorganizados em histórias (gancho com fato, três histó
 
 - `app/works/stratus/page.tsx`: IA que custava mais que a cota, soltar versão sem revisão, painel PHP que travava 15 s. Dados vêm das ADRs e das tags de `projects/steel/steel`.
 - `app/works/adaptworks/page.tsx`: usuário que desistia na página da certificação, desconto que o pagamento nem sempre aceitava, a migração de frontend pra backend. Não há repositório (é privado, nos servidores da empresa): os fatos vêm do Gusttavo.
+- `app/projects/nexo/page.tsx`: cinco incidentes dos postmortems de `projects/nexo/docs/postmortems` (exclusão de conta, CSP e proxy ausente, STR-61, X-Forwarded-For, MinIO). Índice em `components/work-toc.tsx` (`WorkSection` aceita `id`). O Nexo não tem clientes: nunca diga que afetou usuários. Capturas em `public/projects/nexo/`; a da página de status foi tirada de propósito.
 - `app/projects/lpa2v-appsec/page.tsx`: projetos ficam em `/projects/`, empregos em `/works/`. Tem o playground interativo (`components/lpa-playground.tsx`, lógica em `lib/lpa.ts`, cópia fiel de `src/core/paraconsistent.ts` e `src/cluster/masterNeuron.ts` do repo). Se a lógica do repo mudar, atualize `lib/lpa.ts` junto.
 
 Pendências que dependem dele:

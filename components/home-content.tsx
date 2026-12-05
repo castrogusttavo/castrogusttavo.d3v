@@ -125,13 +125,7 @@ export function HomeContent({ nexoLink }: { nexoLink: ReactNode }) {
         <div className="flex flex-col gap-2">
           <Button
             className="hover:px-6 justify-between font-normal"
-            render={
-              <Link
-                href="https://nexopm.com"
-                target="_blank"
-                rel="noopener noreferrer"
-              />
-            }
+            render={<Link href="/projects/nexo" />}
           >
             Nexo
             <ArrowRight />
