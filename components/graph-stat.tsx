@@ -39,6 +39,7 @@ type GraphStatProps = {
   /** Data form. Or write `<Stat />` children. */
   items?: StatItem[];
   children?: ReactNode;
+  layout?: "row" | "column";
   corner?: string;
   frame?: GraphFrame;
   className?: string;
@@ -51,6 +52,7 @@ function GraphStat({
   title,
   items: itemsProp,
   children,
+  layout = "row",
   corner,
   frame,
   className,
@@ -82,7 +84,10 @@ function GraphStat({
     <Graph title={title} className={className} corner={corner} frame={frame}>
       <GraphBody>
         <m.ul
-          className={cn("grid gap-8", columnClass[columns])}
+          className={cn(
+            "grid gap-8",
+            layout === "column" ? "grid-cols-1" : columnClass[columns],
+          )}
           initial={reduce ? false : "hidden"}
           role="list"
           variants={list}

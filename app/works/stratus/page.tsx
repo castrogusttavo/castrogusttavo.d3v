@@ -104,6 +104,7 @@ export default function StratusPage() {
 
       <GraphStat
         title="RESULTADOS"
+        layout="column"
         items={[
           {
             value: "−92%",
@@ -132,7 +133,7 @@ export default function StratusPage() {
             value: 98,
             target: 95,
             max: 100,
-            display: "98%, de 0% · mínimo 95%",
+            display: "0% para 98%",
           },
         ]}
       />
