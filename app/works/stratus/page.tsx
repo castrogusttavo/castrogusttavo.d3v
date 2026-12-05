@@ -123,7 +123,6 @@ export default function StratusPage() {
     <WorkPage
       title="Stratus"
       lead="Uma pergunta à IA do Stratus consumia de US$ 49 a US$ 94, numa cota de US$ 50 por mês."
-      metaPosition="end"
       meta={[
         { label: "Empresa", value: "Stratus" },
         { label: "Cargo", value: "Engenheiro Backend" },
