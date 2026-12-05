@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Callout } from "@/components/callout";
 import { Decision } from "@/components/decision";
-import { GraphBullet } from "@/components/graph-bullet";
 import { GraphCheck } from "@/components/graph-check";
 import { GraphFlow } from "@/components/graph-flow";
 import { GraphSpec } from "@/components/graph-spec";
@@ -104,7 +103,7 @@ export default function StratusPage() {
 
       <GraphStat
         title="RESULTADOS"
-        layout="column"
+        columns={2}
         items={[
           {
             value: "−92%",
@@ -118,22 +117,14 @@ export default function StratusPage() {
             hint: "de 5–7 s para ~700 ms",
           },
           {
+            value: "98%",
+            label: "cobertura de testes",
+            hint: "de 0% para 98%",
+          },
+          {
             value: "133",
             label: "releases automatizados",
             hint: "em 14 semanas",
-          },
-        ]}
-      />
-
-      <GraphBullet
-        title="COBERTURA DE TESTES"
-        items={[
-          {
-            label: "cobertura",
-            value: 98,
-            target: 95,
-            max: 100,
-            display: "0% para 98%",
           },
         ]}
       />
