@@ -142,12 +142,9 @@ export default function AdaptworksPage() {
           ]}
         />
         <p>Reconstruí os componentes e as inconsistências acabaram.</p>
-      </WorkSection>
-
-      <WorkSection title="De frontend pra backend, ali dentro">
         <p>
-          Entrei no Adaptworks como frontend. A migração pro backend começou ali
-          dentro mesmo. Hoje eu cuido do backend inteiro no{" "}
+          Entrei no Adaptworks como frontend, e a migração pro backend começou
+          ali dentro mesmo. Hoje eu cuido do backend inteiro no{" "}
           <Link
             href="/works/stratus"
             className="text-foreground font-medium no-underline hover:underline"
@@ -163,19 +160,6 @@ export default function AdaptworksPage() {
           O site institucional ganhou posicionamento orgânico com HTML semântico
           e ajustes de runtime, além de otimizações de SEO e performance.
         </p>
-        <GraphStat
-          title="LIGHTHOUSE · DESKTOP · 04/12/2026"
-          items={[
-            {
-              value: "92",
-              label: "SEO",
-              accent: true,
-            },
-            { value: "93", label: "acessibilidade" },
-            { value: "73", label: "boas práticas" },
-            { value: "62", label: "desempenho" },
-          ]}
-        />
       </WorkSection>
 
       <WorkSection title="Vamos conversar">

@@ -83,6 +83,6 @@ Os três cases estão reorganizados em histórias (gancho com fato, três histó
 Pendências que dependem dele:
 
 - Os parágrafos dos três cases são rascunho do agente, só com fatos. Ganchos e opiniões na voz do Gusttavo ainda precisam ser reescritos por ele.
-- Adaptworks: falta o antes e depois visual da página da certificação.
+- Adaptworks: não há antes e depois (o print e o Lighthouse antigos não foram achados; o Internet Archive tem cópias de 06/12/2023 e 12/12/2024, mas o Gusttavo não conseguiu usá-las). A página só afirma o que ele sustenta. Não reconstrua um "antes" de memória.
 - Stratus: os pontos menores (camadas, permissões, backup, MCP) ainda têm o tom técnico antigo.
 - LPA2v: quando o artigo sair, entra o link e, se ele quiser, as figuras (hoje fora do site de propósito).
