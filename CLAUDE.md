@@ -57,7 +57,7 @@ Na explicação:
 
 ## Sobre mim
 
-Estrutura **Ponto A → Virada → Ponto B**, mais o "molho": a voz própria. Não abre com "Sou o Gusttavo, engenheiro backend". A virada só ele escreve. O fim leva ao call-to-action (vagas de backend).
+O texto da home é o original, com ajustes leves. O Gusttavo testou uma reescrita em forma de história (Ponto A → Virada → Ponto B) e preferiu voltar: o foco do trabalho de escrita são os **cases**. Não reescreva o sobre sem ele pedir. Ajustes de revisão (erro de digitação, vírgula) podem ser feitos.
 
 ## Componentes (mdxcn)
 
