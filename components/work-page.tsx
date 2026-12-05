@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import { MetaLink } from "@/components/meta-link";
+import { GraphFrameProvider } from "@/components/ui/graph-frame";
 
 type WorkMeta = {
   label: string;
@@ -64,7 +65,7 @@ export function WorkPage({ title, lead, meta, children }: WorkPageProps) {
           ))}
         </dl>
       </header>
-      {children}
+      <GraphFrameProvider frame="none">{children}</GraphFrameProvider>
     </main>
   );
 }
