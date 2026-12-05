@@ -14,5 +14,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.8,
     },
+    {
+      url: `${SITE_URL}/projects/lpa2v-appsec`,
+      changeFrequency: "yearly",
+      priority: 0.8,
+    },
   ];
 }

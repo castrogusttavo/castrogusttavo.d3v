@@ -138,13 +138,7 @@ export function HomeContent({ nexoLink }: { nexoLink: ReactNode }) {
           </Button>
           <Button
             className="hover:px-6 justify-between font-normal"
-            render={
-              <Link
-                href="https://github.com/castrogusttavo/lpa2v-appsec"
-                target="_blank"
-                rel="noopener noreferrer"
-              />
-            }
+            render={<Link href="/projects/lpa2v-appsec" />}
           >
             AppSec - LPA2v
             <ArrowRight />
