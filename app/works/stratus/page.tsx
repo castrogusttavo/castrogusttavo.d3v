@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import { Callout } from "@/components/callout";
 import { Decision } from "@/components/decision";
+import { GraphBullet } from "@/components/graph-bullet";
+import { GraphCheck } from "@/components/graph-check";
 import { GraphFlow } from "@/components/graph-flow";
 import { GraphSpec } from "@/components/graph-spec";
 import { GraphStat } from "@/components/graph-stat";
+import { GraphTree } from "@/components/graph-tree";
 import { WorkCarousel } from "@/components/work-carousel";
 import { WorkPage, WorkSection } from "@/components/work-page";
 
@@ -113,14 +117,22 @@ export default function StratusPage() {
             hint: "de 5–7 s para ~700 ms",
           },
           {
-            value: "98%",
-            label: "cobertura de testes",
-            hint: "de 0%",
-          },
-          {
             value: "133",
             label: "releases automatizados",
             hint: "em 14 semanas",
+          },
+        ]}
+      />
+
+      <GraphBullet
+        title="COBERTURA DE TESTES"
+        items={[
+          {
+            label: "cobertura",
+            value: 98,
+            target: 95,
+            max: 100,
+            display: "98%, de 0% · mínimo 95%",
           },
         ]}
       />
@@ -133,20 +145,31 @@ export default function StratusPage() {
           devolvem um tipo Result, e o erro de domínio vira resposta HTTP em um
           único lugar.
         </p>
-        <GraphFlow
+        <GraphTree
           title="CAMADAS"
-          rows={[
+          nodes={[
             {
-              nodes: [
-                { label: "Rota" },
-                { label: "Service", tone: "accent" },
-                { label: "Repository" },
-              ],
-            },
-            {
-              nodes: [
-                { label: "Result, sem exceções", tone: "muted" },
-                { label: "PostgreSQL" },
+              label: "Requisição",
+              meta: "Result em todas as camadas, sem exceções",
+              children: [
+                {
+                  label: "Rota",
+                  meta: "valida a entrada",
+                  children: [
+                    {
+                      label: "Service",
+                      meta: "regras de negócio e autorização",
+                      accent: true,
+                      children: [
+                        {
+                          label: "Repository",
+                          meta: "só acessa dados",
+                          children: [{ label: "PostgreSQL" }],
+                        },
+                      ],
+                    },
+                  ],
+                },
               ],
             },
           ]}
@@ -170,6 +193,46 @@ export default function StratusPage() {
         />
       </WorkSection>
 
+      <WorkSection title="Permissões e risco de SLA">
+        <p>
+          Duas decisões de produto que o cliente enxerga: quem pode fazer o quê
+          e quando um chamado corre risco de estourar o SLA.
+        </p>
+        <Decision
+          title="PERMISSÕES"
+          status="adotado"
+          options={[
+            {
+              label: "Perfil recurso × ação",
+              reason: "nega por padrão; a checagem fica no service",
+              state: "chosen",
+            },
+            {
+              label: "Só papéis fixos",
+              reason: "grosso demais para o que cada cliente pede",
+              state: "rejected",
+            },
+          ]}
+        />
+        <Decision
+          title="RISCO DE SLA"
+          status="adotado"
+          options={[
+            {
+              label: "Heurística explicável",
+              reason: "todo selo mostra o motivo e funciona no primeiro dia",
+              state: "chosen",
+            },
+            {
+              label: "Modelo treinado",
+              reason:
+                "tiraria dados de clientes do banco e daria nota sem motivo",
+              state: "rejected",
+            },
+          ]}
+        />
+      </WorkSection>
+
       <WorkSection title="IA que cabe na cota">
         <p>
           Clientes esgotavam a cota mensal de IA em uma ou duas perguntas. Com
@@ -177,19 +240,39 @@ export default function StratusPage() {
           Anthropic, o consumo caiu em até 92% por pergunta e o recurso voltou a
           ser utilizável.
         </p>
+        <GraphSpec
+          title="CONTROLES DA IA"
+          rows={[
+            {
+              label: "Modelo",
+              value:
+                "um por tipo de tarefa: classificação, atendimento, assistente, agentes",
+            },
+            {
+              label: "Custo",
+              value: "preço oficial do modelo × margem, registrado na chamada",
+            },
+            {
+              label: "Dados pessoais",
+              value:
+                "CPF, CNPJ e telefone mascarados nas respostas automáticas",
+            },
+            {
+              label: "Texto de terceiros",
+              value: "entra no prompt como dado, nunca como instrução",
+              accent: true,
+            },
+            {
+              label: "Qualidade",
+              value:
+                "avaliação dos usuários e juiz automático em conjuntos de teste",
+            },
+          ]}
+        />
         <p>
           O provedor de IA deixou de ser ponto único de falha: um failover
           OpenAI ↔ Anthropic, controlado por um circuit breaker em Redis, troca
           de provedor quando o principal degrada.
-        </p>
-        <p>
-          Cada tipo de tarefa (classificação, atendimento, assistente, agentes)
-          tem o seu modelo. O custo de cada chamada é o preço oficial do modelo
-          vezes a margem da plataforma, registrado no momento da chamada. Nas
-          respostas automáticas, dados pessoais como CPF, CNPJ e telefone são
-          mascarados antes de chegar ao provedor, e texto de terceiros entra no
-          prompt como dado, nunca como instrução. As respostas recebem avaliação
-          dos usuários e rodam em conjuntos de teste com juiz automático.
         </p>
         <GraphFlow
           title="FAILOVER"
@@ -211,13 +294,63 @@ export default function StratusPage() {
         />
       </WorkSection>
 
+      <WorkSection title="Limites da IA">
+        <p>
+          A IA propõe e busca, mas dentro de limites: o que ela pode escrever e
+          o que ela pode achar.
+        </p>
+        <Decision
+          title="ESCRITA DA IA"
+          status="adotado"
+          options={[
+            {
+              label: "Confirmação no servidor",
+              reason: "a IA só propõe; executar é um clique do usuário",
+              state: "chosen",
+            },
+            {
+              label: "Confirmação pelo modelo",
+              reason: "um prompt injetado bastaria para gravar",
+              state: "rejected",
+            },
+            {
+              label: "Autopilot",
+              reason: "opt-in do admin, tudo registrado",
+            },
+            {
+              label: "Modo Teste",
+              reason: "o servidor simula as escritas sem gravar",
+            },
+          ]}
+        />
+        <Decision
+          title="BUSCA DA IA"
+          status="adotado"
+          options={[
+            {
+              label: "Híbrida: texto + pgvector",
+              reason: "acha por significado e respeita as permissões",
+              state: "chosen",
+            },
+            {
+              label: "Só texto por ferramenta",
+              reason: "não acha o que usa outras palavras",
+              state: "rejected",
+            },
+          ]}
+        />
+      </WorkSection>
+
       <WorkSection title="Busca e dados">
         <p>
           A plataforma anterior era um painel em PHP com MariaDB. O novo app
-          nasceu em PostgreSQL, e a migração dos clientes está em andamento,
-          validada em homologação com clientes beta. Com índices redesenhados e
-          full-text search nativo, a busca passou de 5–7 s para cerca de 700 ms.
+          nasceu em PostgreSQL. Com índices redesenhados e full-text search
+          nativo, a busca passou de 5–7 s para cerca de 700 ms.
         </p>
+        <Callout type="note" title="EM ANDAMENTO">
+          A migração dos clientes para o PostgreSQL ainda não terminou: está
+          validada em homologação com clientes beta.
+        </Callout>
         <Decision
           title="BANCO PRINCIPAL"
           status="adotado"
@@ -243,19 +376,20 @@ export default function StratusPage() {
           de segurança no pipeline. O CI é o portão: o deploy só dispara depois
           de um CI verde, e a cobertura abaixo de 95% reprova o pipeline.
         </p>
+        <GraphCheck
+          title="PORTÃO DE CI"
+          items={[
+            { label: "lint", done: true },
+            { label: "typecheck", done: true },
+            { label: "testes", done: true },
+            { label: "cobertura ≥ 95%", done: true, note: "hoje 98%" },
+          ]}
+        />
         <GraphSpec
           title="PIPELINE"
           rows={[
             { label: "Build e deploy", value: "Docker, GitHub Actions" },
-            {
-              label: "Portão de CI",
-              value: "lint, typecheck, testes, cobertura",
-              accent: true,
-            },
-            {
-              label: "Testes",
-              value: "Vitest: unit, integração, e2e",
-            },
+            { label: "Testes", value: "Vitest: unit, integração, e2e" },
             { label: "Rollout", value: "rolling, uma réplica por vez" },
             { label: "Versões", value: "CalVer, uma tag por release" },
             {
@@ -305,66 +439,6 @@ export default function StratusPage() {
             },
           ]}
         />
-      </WorkSection>
-
-      <WorkSection title="Decisões de arquitetura">
-        <Decision
-          title="PERMISSÕES"
-          status="adotado"
-          options={[
-            {
-              label: "Perfil recurso × ação",
-              reason: "nega por padrão; a checagem fica no service",
-              state: "chosen",
-            },
-            {
-              label: "Só papéis fixos",
-              reason: "grosso demais para o que cada cliente pede",
-              state: "rejected",
-            },
-          ]}
-        />
-        <Decision
-          title="RISCO DE SLA"
-          status="adotado"
-          options={[
-            {
-              label: "Heurística explicável",
-              reason: "todo selo mostra o motivo e funciona no primeiro dia",
-              state: "chosen",
-            },
-            {
-              label: "Modelo treinado",
-              reason:
-                "tiraria dados de clientes do banco e daria nota sem motivo",
-              state: "rejected",
-            },
-          ]}
-        />
-        <Decision
-          title="ESCRITA DA IA"
-          status="adotado"
-          options={[
-            {
-              label: "Confirmação no servidor",
-              reason: "a IA só propõe; executar é um clique do usuário",
-              state: "chosen",
-            },
-            {
-              label: "Confirmação pelo modelo",
-              reason: "um prompt injetado bastaria para gravar",
-              state: "rejected",
-            },
-            {
-              label: "Autopilot",
-              reason: "opt-in do admin, tudo registrado",
-            },
-            {
-              label: "Modo Teste",
-              reason: "o servidor simula as escritas sem gravar",
-            },
-          ]}
-        />
         <Decision
           title="SERVIDOR MCP"
           status="adotado"
@@ -381,34 +455,7 @@ export default function StratusPage() {
             },
           ]}
         />
-        <Decision
-          title="BUSCA DA IA"
-          status="adotado"
-          options={[
-            {
-              label: "Híbrida: texto + pgvector",
-              reason: "acha por significado e respeita as permissões",
-              state: "chosen",
-            },
-            {
-              label: "Só texto por ferramenta",
-              reason: "não acha o que usa outras palavras",
-              state: "rejected",
-            },
-          ]}
-        />
       </WorkSection>
-
-      <GraphSpec
-        title="STACK"
-        rows={[
-          { label: "Linguagem", value: "TypeScript, Node.js" },
-          { label: "Front-end", value: "Next.js" },
-          { label: "Dados", value: "PostgreSQL, Redis, AWS S3" },
-          { label: "Filas", value: "BullMQ" },
-          { label: "IA", value: "OpenAI, Anthropic, MCP" },
-        ]}
-      />
     </WorkPage>
   );
 }
