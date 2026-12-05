@@ -1,0 +1,78 @@
+@AGENTS.md
+
+# Cases e textos do site
+
+Guia para escrever e montar os cases (`app/works/*`), o sobre mim e qualquer outro texto do site. O leitor é quem avalia o Gusttavo: recrutador técnico, engenheiro, banca. A ideia central: se uma IA escreveu, ninguém lê. Por isso a prosa é dele.
+
+## Quem faz o quê
+
+- **Gusttavo escreve** o gancho, o conflito, as opiniões, as viradas e o fechamento. Só ele sabe o que aconteceu e o que pensa.
+- **O agente monta** a estrutura, os blocos visuais, as perguntas-guia, a folha de material (fatos e números reais, sem prosa) e confere números contra o código e os dados.
+- Nunca invente fato, número, história ou opinião dele. Se faltar um dado, pergunte ou deixe um espaço marcado. Dado fictício só em rascunho local, com o título dizendo "DADOS FICTÍCIOS", e nunca vai para commit nem push.
+- Todo número da página precisa de origem. Exemplo: os 133 releases do Stratus saem das tags CalVer de `steel-so/steel` (`projects/steel/steel`), nas 14 primeiras semanas a partir de 2026-07-13, contando cada tag como um release, inclusive as de sufixo.
+
+## Estrutura de um case
+
+Cada case conta uma história, não lista tópicos. O esqueleto:
+
+1. **Gancho** (primeiros 5 segundos): uma pergunta ou uma situação que o leitor reconhece. Sem apresentação pessoal.
+2. **Conflito**: o auge, com detalhe específico (o número, o cliente, a hora).
+3. **Jornada**: o caminho até a solução, incluindo o que deu errado.
+4. **Resolução**: o valor entregue, com dado concreto. A linha de resultado segue o XYZ do Google: *realizei X, medido por Y, fazendo Z*.
+5. **Fechamento**: uma lição ou próximo passo honesto, que leva a um call-to-action.
+
+Regras de montagem:
+
+- **3 pontos principais**, cada um com sua mini-história, e pontos menores entre eles. Se nem tudo cabe, corta.
+- Organize por **conflito**, não por tema técnico.
+- Todo projeto tem: uma frase que explica o problema, um **antes x depois** prático e screenshots.
+- O bloco de metadados (empresa, cargo, período) não abre a página. Começa direto na história.
+- O XYZ é a frase de resolução. Não substitui a história, e o STAR é raso demais para isso.
+
+## Aberturas
+
+Os dois primeiros parágrafos decidem se o leitor fica. Quatro formatos:
+
+1. **História pessoal**: "Semana passada eu passei 4 horas debugando uma vírgula fora do lugar…". Gera identificação.
+2. **Dado surpreendente com fonte**: dado mais origem dá autoridade e curiosidade.
+3. **Opinião controversa**: "Você não precisa de microsserviços." Gera reação.
+4. **Pergunta direta**: o leitor responde de cabeça.
+
+Os exemplos acima são ilustrativos. Na página só entra o que aconteceu de verdade. Não cite o número de Stanford sobre "22 vezes mais lembrado": a origem não foi confirmada.
+
+## Tom
+
+- Frases curtas e diretas. "Você" e "eu". Perguntas retóricas.
+- Opinião, não neutralidade. Diga o que acha, inclusive do que deu errado.
+- O mínimo de jargão. Se o termo não é necessário, troque.
+- Escreva como se fala em pt-BR: "pra", "a gente", "tava". Referência: "lembra do login que sempre caía? resolvi de vez", e não "refatorei o login com strategy". Nada mais solto que isso ("tá", "né", "cê") sem ele pedir.
+- Parágrafos de 2 a 4 frases, no máximo 5.
+
+Na explicação:
+
+- O **porquê antes do como**.
+- **Analogia do dia a dia** para o que for abstrato.
+- **Um exemplo concreto** para cada conceito.
+- Código curto, em blocos de **até 50 linhas**.
+
+## Sobre mim
+
+Estrutura **Ponto A → Virada → Ponto B**, mais o "molho": a voz própria. Não abre com "Sou o Gusttavo, engenheiro backend". A virada só ele escreve. O fim leva ao call-to-action (vagas de backend).
+
+## Componentes (mdxcn)
+
+Os componentes do [mdxcn](https://www.mdxcn.dev/docs) vivem em `components/` e `lib/`, instalados do registry `@mdxcn` (configurado em `components.json`). São desenhos em texto e glifos, não SVG.
+
+- `WorkPage` envolve o conteúdo em `<GraphFrameProvider frame="none">`: as figuras não têm caixa e o título fica acima. Uma figura pode passar `frame` para mudar.
+- No máximo **duas figuras por seção**. Prefira o componente que casa com o formato do dado (a lista completa está em <https://mdxcn.dev/llms.txt>).
+- Animação usa `m` com `LazyMotion` (`domAnimation`), nunca `motion`, para o bundle ficar leve. Ao instalar do registry, converta `motion.` para `m.`.
+- Seis arquivos têm versão local e **não podem ser sobrescritos** pelo registry: `components/ui/graph-frame.tsx`, `components/ui/graph-arrow.tsx`, `components/decision.tsx`, `components/graph-flow.tsx`, `components/graph-stat.tsx`, `components/graph-spec.tsx`. Se o CLI sobrescrever, restaure com `git checkout`.
+- Os adaptadores de Comark e Knap (`graph-comark`, `graph-knap`, `lib/index.ts`, `lib/filters.ts`) foram removidos porque assumem o layout `registry/default`. Instale só se for usar.
+- Gráfico só com número exato. `GraphSlope` e `GraphBullet` exigem valor numérico: não use ponto médio de uma faixa.
+- Antes de commitar, rode `bunx --bun tsc --noEmit` e `bunx --bun biome check` nos arquivos que mudou. O Biome reclama de `noArrayIndexKey` nos arquivos do registry: é ruído conhecido.
+
+## Estado atual
+
+- `app/works/stratus/page.tsx` foi montado **por tema**, antes desta estrutura. Precisa ser reorganizado em 3 histórias, e os textos de abertura de seção que o agente escreveu devem ser reescritos pelo Gusttavo.
+- `app/works/adaptworks/page.tsx` tem seções de uma frase genérica ("Conversão", "Experiência", "Integrações"). Faltam fatos reais dele (qual fluxo, qual número).
+- O LPA2v (`projects/lpa2v-appsec`) é o próximo case, com MDX, e tem material pronto: 12 cenários, 559 achados reais, 9 figuras em `plots/figures/`, e os pontos fracos que ele reportou (recall caiu de 86,8% para 65,6%; o cluster ficou ~4 ticks atrás no `secret-sprawl`).
