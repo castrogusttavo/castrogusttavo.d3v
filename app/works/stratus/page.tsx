@@ -3,7 +3,6 @@ import { Callout } from "@/components/callout";
 import { Decision } from "@/components/decision";
 import { GraphActivity } from "@/components/graph-activity";
 import { GraphBullet } from "@/components/graph-bullet";
-import { GraphCheck } from "@/components/graph-check";
 import { GraphFlow } from "@/components/graph-flow";
 import { GraphSpec } from "@/components/graph-spec";
 import { GraphStat } from "@/components/graph-stat";
@@ -123,7 +122,8 @@ export default function StratusPage() {
   return (
     <WorkPage
       title="Stratus"
-      lead="Plataforma SaaS multi-tenant de ServiceDesk, CRM e WhatsApp Business com IA, usada por 1000+ usuários em 12 empresas, com um único engenheiro no produto."
+      lead="Uma pergunta à IA do Stratus consumia de US$ 49 a US$ 94, numa cota de US$ 50 por mês."
+      metaPosition="end"
       meta={[
         { label: "Empresa", value: "Stratus" },
         { label: "Cargo", value: "Engenheiro Backend" },
@@ -204,43 +204,181 @@ export default function StratusPage() {
         ]}
       />
 
-      <GraphStat
-        title="RESULTADOS"
-        items={[
-          {
-            value: "−92%",
-            label: "tokens por pergunta da IA",
-            hint: "de ~14,7 mil para 1,1–3,6 mil",
-            accent: true,
-          },
-          {
-            value: "−88%",
-            label: "tempo médio de busca",
-            hint: "de 5–7 s para ~700 ms",
-          },
-        ]}
-      />
+      <WorkSection title="A IA que bloqueava na segunda pergunta">
+        <p>
+          O workspace gastava a cota inteira em uma ou duas perguntas. Depois
+          disso, ficava bloqueado.
+        </p>
+        <p>
+          O problema tinha duas causas. A primeira: as ~95 ferramentas da IA iam
+          em toda chamada, e cada pergunta levava de 12 mil a 23 mil tokens só
+          de entrada. A segunda: a regra de custo cobrava milhares de vezes o
+          preço do provedor. O gpt-4o-mini custa US$ 0,15 por 1 milhão de
+          tokens.
+        </p>
+        <p>
+          A primeira correção foi mandar só as ferramentas que a pergunta
+          precisa, em vez de todas. A segunda foi cobrar o preço oficial do
+          modelo vezes a margem da plataforma, registrado na hora da chamada.
+        </p>
+        <GraphStat
+          title="O RESULTADO"
+          items={[
+            {
+              value: "−92%",
+              label: "tokens por pergunta da IA",
+              hint: "de ~14,7 mil para 1,1–3,6 mil",
+              accent: true,
+            },
+          ]}
+        />
+        <p>
+          Aí apareceu outro problema. Quando o provedor caía, a resposta
+          automática deixava o cliente sem resposta e a triagem parava de
+          classificar. A saída foi um failover entre OpenAI e Anthropic, com um
+          circuit breaker em Redis que troca de provedor quando o principal
+          degrada.
+        </p>
+        <GraphFlow
+          title="FAILOVER"
+          rows={[
+            {
+              nodes: [
+                { label: "Pergunta" },
+                { label: "Circuit breaker (Redis)", tone: "accent" },
+                { label: "OpenAI" },
+              ],
+            },
+            {
+              nodes: [
+                { label: "Falha ou degradação", tone: "muted" },
+                { label: "Anthropic" },
+              ],
+            },
+          ]}
+        />
+      </WorkSection>
 
-      <GraphBullet
-        title="COBERTURA DE TESTES"
-        items={[
-          {
-            label: "cobertura",
-            value: 98,
-            target: 95,
-            max: 100,
-            display: "0% para 98%",
-          },
-        ]}
-      />
+      <WorkSection title="Até onde a IA pode ir">
+        <p>
+          Uma IA que responde por você precisa de limite. Dados pessoais como
+          CPF, CNPJ e telefone são mascarados antes de chegar ao provedor, e
+          texto de terceiros entra no prompt como dado, nunca como instrução. As
+          respostas recebem avaliação dos usuários e rodam em conjuntos de teste
+          com juiz automático.
+        </p>
+        <Decision
+          title="ESCRITA DA IA"
+          status="adotado"
+          options={[
+            {
+              label: "Confirmação no servidor",
+              reason: "a IA só propõe; executar é um clique do usuário",
+              state: "chosen",
+            },
+            {
+              label: "Confirmação pelo modelo",
+              reason: "um prompt injetado bastaria para gravar",
+              state: "rejected",
+            },
+            {
+              label: "Autopilot",
+              reason: "opt-in do admin, tudo registrado",
+            },
+            {
+              label: "Modo Teste",
+              reason: "o servidor simula as escritas sem gravar",
+            },
+          ]}
+        />
+        <Decision
+          title="BUSCA DA IA"
+          status="adotado"
+          options={[
+            {
+              label: "Híbrida: texto + pgvector",
+              reason: "acha por significado e respeita as permissões",
+              state: "chosen",
+            },
+            {
+              label: "Só texto por ferramenta",
+              reason: "não acha o que usa outras palavras",
+              state: "rejected",
+            },
+          ]}
+        />
+      </WorkSection>
 
-      <GraphActivity
-        title="RELEASES POR DIA"
-        days={releasesPerDay}
-        weekStartsOn={1}
-      />
+      <WorkSection title="Soltar versão sem ninguém revisar">
+        <p>
+          Aqui ninguém revisa PR antes de ir pra produção. O CI é o único
+          portão: o deploy só dispara depois de um CI verde na main.
+        </p>
+        <p>
+          Isso só se sustenta se a suíte for confiável. Por isso ela é dividida
+          em unit, integração e e2e, e a cobertura abaixo de 95% reprova o
+          pipeline. Cobertura sem piso vira enfeite.
+        </p>
+        <GraphBullet
+          title="COBERTURA DE TESTES"
+          items={[
+            {
+              label: "cobertura",
+              value: 98,
+              target: 95,
+              max: 100,
+              display: "0% para 98%",
+            },
+          ]}
+        />
+        <p>
+          Um dia o e2e quebrou do nada, sem nenhuma mudança nossa. A MinIO tinha
+          arquivado o projeto e a imagem passou a responder 401. Trocamos pelo
+          Silo, um fork mantido.
+        </p>
+        <p>
+          Em 14 semanas foram 133 releases. Cada tag é um release, e esse é o
+          ritmo dia a dia:
+        </p>
+        <GraphActivity
+          title="RELEASES POR DIA"
+          days={releasesPerDay}
+          weekStartsOn={1}
+        />
+      </WorkSection>
 
-      <WorkSection title="Arquitetura em camadas">
+      <WorkSection title="O painel que travava por 15 segundos">
+        <p>
+          O painel antigo era em PHP com MariaDB. A busca levava de 5 a 7
+          segundos, e a tela levava uns 15 pra renderizar. Todo mundo reclamava.
+        </p>
+        <p>
+          O pior era que o PHP não largava a ação até ela terminar. Enquanto uma
+          busca rodava, o software inteiro ficava travado por esses 15 segundos,
+          pra todos.
+        </p>
+        <p>
+          O app novo nasceu em PostgreSQL. Com índices redesenhados e full-text
+          search nativo, a busca caiu para cerca de 700 ms.
+        </p>
+        <GraphStat
+          title="O RESULTADO"
+          items={[
+            {
+              value: "−88%",
+              label: "tempo médio de busca",
+              hint: "de 5–7 s para ~700 ms",
+              accent: true,
+            },
+          ]}
+        />
+        <Callout type="note" title="EM ANDAMENTO">
+          A migração dos clientes para o PostgreSQL ainda não terminou: está
+          validada em homologação com clientes beta.
+        </Callout>
+      </WorkSection>
+
+      <WorkSection title="Por baixo do capô">
         <p>
           Toda requisição segue rota, service e repository. A rota só valida a
           entrada; regras de negócio e autorização ficam no service; o
@@ -336,173 +474,6 @@ export default function StratusPage() {
         />
       </WorkSection>
 
-      <WorkSection title="IA que cabe na cota">
-        <p>
-          Clientes esgotavam a cota mensal de IA em uma ou duas perguntas. Com
-          seleção dinâmica de ferramentas sobre as APIs da OpenAI e da
-          Anthropic, o consumo caiu em até 92% por pergunta e o recurso voltou a
-          ser utilizável.
-        </p>
-        <GraphSpec
-          title="CONTROLES DA IA"
-          rows={[
-            {
-              label: "Modelo",
-              value:
-                "um por tipo de tarefa: classificação, atendimento, assistente, agentes",
-            },
-            {
-              label: "Custo",
-              value: "preço oficial do modelo × margem, registrado na chamada",
-            },
-            {
-              label: "Dados pessoais",
-              value:
-                "CPF, CNPJ e telefone mascarados nas respostas automáticas",
-            },
-            {
-              label: "Texto de terceiros",
-              value: "entra no prompt como dado, nunca como instrução",
-              accent: true,
-            },
-            {
-              label: "Qualidade",
-              value:
-                "avaliação dos usuários e juiz automático em conjuntos de teste",
-            },
-          ]}
-        />
-        <p>
-          O provedor de IA deixou de ser ponto único de falha: um failover
-          OpenAI ↔ Anthropic, controlado por um circuit breaker em Redis, troca
-          de provedor quando o principal degrada.
-        </p>
-        <GraphFlow
-          title="FAILOVER"
-          rows={[
-            {
-              nodes: [
-                { label: "Pergunta" },
-                { label: "Circuit breaker (Redis)", tone: "accent" },
-                { label: "OpenAI" },
-              ],
-            },
-            {
-              nodes: [
-                { label: "Falha ou degradação", tone: "muted" },
-                { label: "Anthropic" },
-              ],
-            },
-          ]}
-        />
-      </WorkSection>
-
-      <WorkSection title="Limites da IA">
-        <p>
-          A IA propõe e busca, mas dentro de limites: o que ela pode escrever e
-          o que ela pode achar.
-        </p>
-        <Decision
-          title="ESCRITA DA IA"
-          status="adotado"
-          options={[
-            {
-              label: "Confirmação no servidor",
-              reason: "a IA só propõe; executar é um clique do usuário",
-              state: "chosen",
-            },
-            {
-              label: "Confirmação pelo modelo",
-              reason: "um prompt injetado bastaria para gravar",
-              state: "rejected",
-            },
-            {
-              label: "Autopilot",
-              reason: "opt-in do admin, tudo registrado",
-            },
-            {
-              label: "Modo Teste",
-              reason: "o servidor simula as escritas sem gravar",
-            },
-          ]}
-        />
-        <Decision
-          title="BUSCA DA IA"
-          status="adotado"
-          options={[
-            {
-              label: "Híbrida: texto + pgvector",
-              reason: "acha por significado e respeita as permissões",
-              state: "chosen",
-            },
-            {
-              label: "Só texto por ferramenta",
-              reason: "não acha o que usa outras palavras",
-              state: "rejected",
-            },
-          ]}
-        />
-      </WorkSection>
-
-      <WorkSection title="Busca e dados">
-        <p>
-          A plataforma anterior era um painel em PHP com MariaDB. O novo app
-          nasceu em PostgreSQL. Com índices redesenhados e full-text search
-          nativo, a busca passou de 5–7 s para cerca de 700 ms.
-        </p>
-        <Callout type="note" title="EM ANDAMENTO">
-          A migração dos clientes para o PostgreSQL ainda não terminou: está
-          validada em homologação com clientes beta.
-        </Callout>
-        <Decision
-          title="BANCO PRINCIPAL"
-          status="adotado"
-          options={[
-            {
-              label: "PostgreSQL",
-              reason: "busca em ~700 ms com full-text nativo e índices novos",
-              state: "chosen",
-            },
-            {
-              label: "MariaDB (painel anterior)",
-              reason: "busca em 5–7 s",
-              state: "rejected",
-            },
-          ]}
-        />
-      </WorkSection>
-
-      <WorkSection title="Entrega contínua">
-        <p>
-          Os deploys manuais deram lugar a releases automatizados: 133 em 14
-          semanas, com a cobertura de testes saindo de 0% para 98% e varredura
-          de segurança no pipeline. O CI é o portão: o deploy só dispara depois
-          de um CI verde, e a cobertura abaixo de 95% reprova o pipeline.
-        </p>
-        <GraphCheck
-          title="PORTÃO DE CI"
-          items={[
-            { label: "lint", done: true },
-            { label: "typecheck", done: true },
-            { label: "testes", done: true },
-            { label: "cobertura ≥ 95%", done: true, note: "hoje 98%" },
-          ]}
-        />
-        <GraphSpec
-          title="PIPELINE"
-          rows={[
-            { label: "Build e deploy", value: "Docker, GitHub Actions" },
-            { label: "Testes", value: "Vitest: unit, integração, e2e" },
-            { label: "Rollout", value: "rolling, uma réplica por vez" },
-            { label: "Versões", value: "CalVer, uma tag por release" },
-            {
-              label: "Segurança",
-              value: "Snyk, Semgrep, Gitleaks, Trivy",
-            },
-          ]}
-        />
-      </WorkSection>
-
       <WorkSection title="Backup e conformidade">
         <p>
           Três contratos de backup dedicado só foram possíveis com backups
@@ -558,6 +529,25 @@ export default function StratusPage() {
             },
           ]}
         />
+      </WorkSection>
+
+      <WorkSection title="O que eu tirei">
+        <p>
+          O roadmap de novembro previa 48 funcionalidades. Removemos por
+          completo Push/PWA, Instagram e Messenger no zap, e-commerce (Tray,
+          Nuvemshop e VTEX), agendamento público, extensão do Chrome e outras.
+        </p>
+        <p>
+          Código sem uso e sem manual é dívida. Se você quer conversar sobre
+          como eu penso backend, é só chamar:{" "}
+          <a
+            href="mailto:castrogusttavo.dev@gmail.com"
+            className="text-foreground font-medium no-underline hover:underline"
+          >
+            castrogusttavo.dev@gmail.com
+          </a>
+          .
+        </p>
       </WorkSection>
     </WorkPage>
   );
