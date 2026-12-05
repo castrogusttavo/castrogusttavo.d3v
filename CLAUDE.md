@@ -26,7 +26,7 @@ Regras de montagem:
 - **3 pontos principais**, cada um com sua mini-história, e pontos menores entre eles. Se nem tudo cabe, corta.
 - Organize por **conflito**, não por tema técnico.
 - Todo projeto tem: uma frase que explica o problema, um **antes x depois** prático e screenshots.
-- O bloco de metadados (empresa, cargo, período) não abre a página. Começa direto na história.
+- A apresentação pessoal não abre a página: começa direto na história. A ficha com empresa, cargo, período e link continua no topo, porque dá o contexto mínimo (o `WorkPage` aceita `metaPosition="end"`, mas o Gusttavo preferiu o topo).
 - O XYZ é a frase de resolução. Não substitui a história, e o STAR é raso demais para isso.
 
 ## Aberturas
@@ -67,6 +67,7 @@ Os componentes do [mdxcn](https://www.mdxcn.dev/docs) vivem em `components/` e `
 - No máximo **duas figuras por seção**. Prefira o componente que casa com o formato do dado (a lista completa está em <https://mdxcn.dev/llms.txt>).
 - Animação usa `m` com `LazyMotion` (`domAnimation`), nunca `motion`, para o bundle ficar leve. Ao instalar do registry, converta `motion.` para `m.`.
 - Seis arquivos têm versão local e **não podem ser sobrescritos** pelo registry: `components/ui/graph-frame.tsx`, `components/ui/graph-arrow.tsx`, `components/decision.tsx`, `components/graph-flow.tsx`, `components/graph-stat.tsx`, `components/graph-spec.tsx`. Se o CLI sobrescrever, restaure com `git checkout`.
+- `components/graph-tree.tsx` tem um ajuste local: o ramo (`└─`) usa `whitespace-pre`. Sem isso o `nowrap` colapsa o recuo e uma árvore aninhada sai toda no mesmo nível. Preserve ao reinstalar.
 - Os adaptadores de Comark e Knap (`graph-comark`, `graph-knap`, `lib/index.ts`, `lib/filters.ts`) foram removidos porque assumem o layout `registry/default`. Instale só se for usar.
 - Gráfico só com número exato. `GraphSlope` e `GraphBullet` exigem valor numérico: não use ponto médio de uma faixa.
 - Antes de commitar, rode `bunx --bun tsc --noEmit` e `bunx --bun biome check` nos arquivos que mudou. O Biome reclama de `noArrayIndexKey` nos arquivos do registry: é ruído conhecido.

@@ -161,7 +161,7 @@ function GraphTree({
                 <span className="whitespace-nowrap">
                   <span
                     aria-hidden="true"
-                    className="text-graph-frame select-none"
+                    className="text-graph-frame whitespace-pre select-none"
                   >
                     {row.branch}
                   </span>
