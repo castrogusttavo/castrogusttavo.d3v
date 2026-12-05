@@ -29,6 +29,7 @@ export default function AdaptworksPage() {
           label: "Link",
           value: "adapt.works",
           href: "https://adapt.works",
+          previewImage: "/adaptworks-preview.webp",
         },
       ]}
     >

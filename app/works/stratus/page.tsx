@@ -31,7 +31,7 @@ export default function StratusPage() {
           label: "Link",
           value: "stratustelecom.com.br",
           href: "https://stratustelecom.com.br",
-          previewFrom: "https://homologacao.stratustelecom.com.br",
+          previewImage: "/stratus-preview.webp",
         },
       ]}
     >

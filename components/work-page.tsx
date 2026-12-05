@@ -8,6 +8,7 @@ type WorkMeta = {
   value: string;
   href?: string;
   previewFrom?: string;
+  previewImage?: string;
 };
 
 type WorkPageProps = {
@@ -42,7 +43,7 @@ export function WorkPage({ title, lead, meta, children }: WorkPageProps) {
         </div>
         <p className="text-sm text-balance text-foreground">{lead}</p>
         <dl className="grid grid-cols-[7rem_1fr] gap-x-4 gap-y-3.5">
-          {meta.map(({ label, value, href, previewFrom }) => (
+          {meta.map(({ label, value, href, previewFrom, previewImage }) => (
             <Fragment key={label}>
               <dt className="text-xs font-medium uppercase tracking-[0.03em] text-foreground">
                 {label}
@@ -53,6 +54,7 @@ export function WorkPage({ title, lead, meta, children }: WorkPageProps) {
                     href={href}
                     label={value}
                     previewFrom={previewFrom}
+                    previewImage={previewImage}
                   />
                 ) : (
                   value
