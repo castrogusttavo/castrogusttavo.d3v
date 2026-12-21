@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { type ReactNode, useEffect, useState } from "react";
 import { CalDialog } from "@/components/cal-dialog";
+import { ContactDialog } from "@/components/contact-dialog";
 
 const formatHour = () =>
   new Date().toLocaleString("pt-BR", {
@@ -57,7 +58,7 @@ export function HomeContent({ nexoLink }: { nexoLink: ReactNode }) {
             width={384}
             height={384}
             quality={100}
-            className="size-12 rounded-full"
+            className="size-12 rounded-full grayscale"
           />
           <div className="flex flex-col gap-0.5 text-foreground">
             <h1 className="w-fit text-sm font-medium">Gusttavo Castro</h1>
@@ -96,7 +97,10 @@ export function HomeContent({ nexoLink }: { nexoLink: ReactNode }) {
               encaixo, estou aberto. Vamos conversar.
             </p>
           </div>
-          <CalDialog />
+          <div className="flex flex-wrap gap-2">
+            <CalDialog />
+            <ContactDialog />
+          </div>
         </div>
       </div>
       <div className="flex flex-col gap-2">
@@ -184,27 +188,25 @@ export function HomeContent({ nexoLink }: { nexoLink: ReactNode }) {
           CONTATO
         </span>
         <div className="flex flex-col gap-1 text-[14px]">
-          <Link
-            href="mailto:castrogusttavo.dev@gmail.com"
-            className="text-muted-foreground no-underline hover:text-foreground"
-          >
-            Email
-          </Link>
+          <ContactDialog
+            label="Email"
+            linkClassName="text-muted-foreground no-underline hover:text-foreground w-fit font-normal"
+          />
           <Link
             href="https://x.com/gustad3v"
-            className="text-muted-foreground no-underline hover:text-foreground"
+            className="text-muted-foreground no-underline hover:text-foreground w-fit"
           >
             Twitter
           </Link>
           <Link
             href="https://linkedin.com/in/castrogusttavo"
-            className="text-muted-foreground no-underline hover:text-foreground"
+            className="text-muted-foreground no-underline hover:text-foreground w-fit"
           >
             LinkedIn
           </Link>
           <Link
             href="https://github.com/castrogusttavo"
-            className="text-muted-foreground no-underline hover:text-foreground"
+            className="text-muted-foreground no-underline hover:text-foreground w-fit"
           >
             GitHub
           </Link>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Callout } from "@/components/callout";
+import { ContactDialog } from "@/components/contact-dialog";
 import { Decision } from "@/components/decision";
 import { GraphActivity } from "@/components/graph-activity";
 import { GraphBullet } from "@/components/graph-bullet";
@@ -541,12 +542,10 @@ export default function StratusPage() {
         <p>
           Código sem uso e sem manual é dívida. Se você quer conversar sobre
           como eu penso backend, é só chamar:{" "}
-          <a
-            href="mailto:castrogusttavo.dev@gmail.com"
-            className="text-foreground font-medium no-underline hover:underline"
-          >
-            castrogusttavo.dev@gmail.com
-          </a>
+          <ContactDialog
+            label="contato@castrogusttavo.com.br"
+            linkClassName="text-foreground font-medium no-underline hover:underline"
+          />
           .
         </p>
       </WorkSection>

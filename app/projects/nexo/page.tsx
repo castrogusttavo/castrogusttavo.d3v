@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Callout } from "@/components/callout";
+import { ContactDialog } from "@/components/contact-dialog";
 import { GraphCheck } from "@/components/graph-check";
 import { GraphCompare } from "@/components/graph-compare";
 import { GraphStat } from "@/components/graph-stat";
@@ -328,9 +329,10 @@ export default function NexoPage() {
         <p>
           Se você quer conversar sobre isso, ou sobre como eu transformo um
           incidente em trava, é só chamar:{" "}
-          <a className={link} href="mailto:castrogusttavo.dev@gmail.com">
-            castrogusttavo.dev@gmail.com
-          </a>
+          <ContactDialog
+            label="contato@castrogusttavo.com.br"
+            linkClassName={link}
+          />
           . O código e todos os postmortems estão no{" "}
           <a
             className={link}

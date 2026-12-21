@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ContactDialog } from "@/components/contact-dialog";
 import { GraphSpec } from "@/components/graph-spec";
 import { GraphStat } from "@/components/graph-stat";
 import { WorkCarousel } from "@/components/work-carousel";
@@ -166,12 +167,10 @@ export default function AdaptworksPage() {
       <WorkSection title="Vamos conversar">
         <p>
           Se você quer falar sobre como eu penso backend, é só chamar:{" "}
-          <a
-            href="mailto:castrogusttavo.dev@gmail.com"
-            className="text-foreground font-medium no-underline hover:underline"
-          >
-            castrogusttavo.dev@gmail.com
-          </a>
+          <ContactDialog
+            label="contato@castrogusttavo.com.br"
+            linkClassName="text-foreground font-medium no-underline hover:underline"
+          />
           .
         </p>
       </WorkSection>

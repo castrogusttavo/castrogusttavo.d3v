@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Callout } from "@/components/callout";
+import { ContactDialog } from "@/components/contact-dialog";
 import { Decision } from "@/components/decision";
 import { GraphSlope } from "@/components/graph-slope";
 import { GraphSpec } from "@/components/graph-spec";
@@ -261,12 +262,10 @@ $ pnpm test`}
             no GitHub
           </a>
           . Se você quer conversar sobre isso, é só chamar:{" "}
-          <a
-            href="mailto:castrogusttavo.dev@gmail.com"
-            className="text-foreground font-medium no-underline hover:underline"
-          >
-            castrogusttavo.dev@gmail.com
-          </a>
+          <ContactDialog
+            label="contato@castrogusttavo.com.br"
+            linkClassName="text-foreground font-medium no-underline hover:underline"
+          />
           .
         </p>
       </WorkSection>
