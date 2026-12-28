@@ -1,0 +1,49 @@
+# DESIGN.md
+
+## Product
+
+Site pessoal de Gusttavo Castro (castrogusttavo.com.br): apresentação, projetos e cases.
+Peça atual: um componente de tabela com ordenação por coluna.
+
+## Audience and voice
+
+Recrutador técnico, engenheiro e banca. pt-BR, frases curtas e diretas. A prosa é do Gusttavo (ver `CLAUDE.md`).
+
+## Mood
+
+(assumido) Sóbrio e técnico: tema escuro, tons neutros, Geist e Geist Mono, pouco enfeite.
+
+## Brand
+
+- Design system source: `app/globals.css` (tokens) e `@ui-sdk/core/web.css` (visual padrão dos componentes).
+- Rótulos pequenos em maiúsculas: `text-xs font-medium uppercase tracking-[0.03em]`.
+- Ícones: (assumido) Hugeicons, como em `components.json`.
+
+## References
+
+- **UI SDK, visual padrão.** Usar: bordas, raios, hover e foco dos componentes dele. Evitar: (em aberto).
+
+## Constraints
+
+- Next.js 16, React 19, Tailwind CSS 4 e `@ui-sdk/react`.
+- Acessibilidade: `<table>` nativa, ordenação por teclado e `aria-sort`.
+- Funcionar em tela de celular sem quebrar a página.
+- Só tokens, sem cores soltas.
+
+## Decisions log
+
+- 2026-12-25: a tabela fica neste site, sem criar uma lib nova.
+- 2026-12-25: a primeira versão tem ordenação por coluna, sem seleção de linhas.
+
+- 2026-12-27: bloco de código em `components/code-block.tsx`, cantos retos e borda `--ui-input` como o `Button` do ui-sdk, botão de copiar no canto superior direito; usado em `app/works/stratus`.
+
+- 2026-12-27: as peças da página do Stratus viraram componentes de composição em `components/project-page.tsx`, para reuso em outras páginas.
+
+- 2026-12-27: os labels das páginas de projeto ficam em português (Atividade, Visão geral, Destaques, Feitos, Ficha, Links).
+
+- 2026-12-27: sem mdxcn nas páginas de projeto; Destaques e Feitos são texto, no formato XYZ.
+
+## Open questions
+
+- Em qual página a tabela vai aparecer, e com quais dados?
+- O `web.css` não estiliza tabelas. Os estilos serão derivados dos tokens e dos componentes existentes.

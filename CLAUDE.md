@@ -66,7 +66,7 @@ Os componentes do [mdxcn](https://www.mdxcn.dev/docs) vivem em `components/` e `
 - `WorkPage` envolve o conteúdo em `<GraphFrameProvider frame="none">`: as figuras não têm caixa e o título fica acima. Uma figura pode passar `frame` para mudar.
 - No máximo **duas figuras por seção**. Prefira o componente que casa com o formato do dado (a lista completa está em <https://mdxcn.dev/llms.txt>).
 - Animação usa `m` com `LazyMotion` (`domAnimation`), nunca `motion`, para o bundle ficar leve. Ao instalar do registry, converta `motion.` para `m.`.
-- Seis arquivos têm versão local e **não podem ser sobrescritos** pelo registry: `components/ui/graph-frame.tsx`, `components/ui/graph-arrow.tsx`, `components/decision.tsx`, `components/graph-flow.tsx`, `components/graph-stat.tsx`, `components/graph-spec.tsx`. Se o CLI sobrescrever, restaure com `git checkout`.
+- Quatro arquivos têm versão local e **não podem ser sobrescritos** pelo registry: `components/ui/graph-frame.tsx`, `components/decision.tsx`, `components/graph-stat.tsx`, `components/graph-spec.tsx`. Se o CLI sobrescrever, restaure com `git checkout`.
 - `components/graph-tree.tsx` tem um ajuste local: o ramo (`└─`) usa `whitespace-pre`. Sem isso o `nowrap` colapsa o recuo e uma árvore aninhada sai toda no mesmo nível. Preserve ao reinstalar.
 - Os adaptadores de Comark e Knap (`graph-comark`, `graph-knap`, `lib/index.ts`, `lib/filters.ts`) foram removidos porque assumem o layout `registry/default`. Instale só se for usar.
 - Gráfico só com número exato. `GraphSlope` e `GraphBullet` exigem valor numérico: não use ponto médio de uma faixa.
