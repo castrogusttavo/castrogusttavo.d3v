@@ -75,23 +75,7 @@ export function HomeContent({
               construo produtos SaaS, do banco de dados à camada de IA.
             </p>
             <p>
-              Normalmente eu cuido do backend inteiro: dados, APIs, filas,
-              deploy e, ultimamente, a IA que roda em cima disso tudo.
-            </p>
-            <p>
-              Hoje sou o único engenheiro no produto da Stratus, usado por 1000+
-              pessoas em 12 empresas. Antes passei pela Adaptworks, e por fora
-              estou construindo o {nexoLink} e mais algumas coisas em público.
-            </p>
-            <p>
-              Os detalhes estão nos cases abaixo, e o código,{" "}
-              <Link
-                href="https://github.com/castrogusttavo"
-                className="text-foreground font-medium no-underline hover:underline"
-              >
-                no meu GitHub
-              </Link>
-              .
+              Hoje estou na Stratus e, por fora, construo o {nexoLink}.
               {hasPosts ? (
                 <>
                   {" "}
