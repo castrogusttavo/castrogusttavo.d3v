@@ -44,6 +44,7 @@ export default async function BlogPage() {
           </AvatarFallback>
         </Avatar>
       </Link>
+      <h1 className="sr-only">Blog</h1>
       <ul className="w-full flex-1 space-y-6">
         {posts.length === 0 ? (
           <li className="text-sm text-muted-foreground">
@@ -57,7 +58,7 @@ export default async function BlogPage() {
               className="group w-full flex justify-between no-underline"
             >
               <div className="flex flex-col gap-1">
-                <h3 className="flex items-center gap-1 font-medium group-hover:text-primary/80">
+                <h2 className="flex items-center gap-1 font-medium group-hover:text-primary/80">
                   {post.title}
                   <HugeiconsIcon
                     icon={ArrowRight02Icon}
@@ -65,7 +66,7 @@ export default async function BlogPage() {
                     aria-hidden="true"
                     className="size-4 -translate-x-1 opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 motion-reduce:transition-none"
                   />
-                </h3>
+                </h2>
                 <p className="text-sm text-muted-foreground">
                   {post.description}
                 </p>

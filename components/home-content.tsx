@@ -99,9 +99,9 @@ export function HomeContent({ nexoLink }: { nexoLink: ReactNode }) {
         </div>
       </div>
       <div className="flex flex-col gap-2">
-        <span className="text-xs uppercase font-medium tracking-[0.03em] text-foreground">
+        <h2 className="text-xs uppercase font-medium tracking-[0.03em] text-foreground">
           EXPERIÊNCIA
-        </span>
+        </h2>
         <div className="flex flex-col gap-2">
           <Button
             className="justify-between font-normal hover:bg-background"
@@ -118,9 +118,9 @@ export function HomeContent({ nexoLink }: { nexoLink: ReactNode }) {
         </div>
       </div>
       <div className="flex flex-col gap-2">
-        <span className="text-xs uppercase tracking-[0.03em] font-medium text-foreground">
+        <h2 className="text-xs uppercase tracking-[0.03em] font-medium text-foreground">
           EXPERIMENTOS
-        </span>
+        </h2>
         <div className="flex flex-col gap-2">
           <Button
             className="justify-between font-normal hover:bg-background"
@@ -164,9 +164,9 @@ export function HomeContent({ nexoLink }: { nexoLink: ReactNode }) {
         </div>
       </div>
       <div className="flex flex-col gap-2">
-        <span className="text-xs uppercase tracking-[0.03em] font-medium text-foreground">
+        <h2 className="text-xs uppercase tracking-[0.03em] font-medium text-foreground">
           PROJETOS
-        </span>
+        </h2>
         <div className="flex flex-col gap-2">
           <Button
             className="justify-between font-normal hover:bg-background"
