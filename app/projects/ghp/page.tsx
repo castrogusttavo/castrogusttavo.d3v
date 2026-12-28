@@ -28,7 +28,7 @@ import { getRepoCommits } from "@/lib/get-repo-commits";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "GHP",
+  title: "GHP: templates no estilo PHP compilados para Go",
   description:
     "Framework em Go que compila templates no estilo PHP em handlers HTTP.",
   path: "/projects/ghp",

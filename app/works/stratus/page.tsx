@@ -27,9 +27,9 @@ import { getRepoCommits } from "@/lib/get-repo-commits";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Stratus",
+  title: "Steel: ServiceDesk, CRM e WhatsApp com IA (Stratus)",
   description:
-    "Steel: plataforma multi-tenant de ServiceDesk, CRM, WhatsApp Business e IA.",
+    "Steel, da Stratus Telecom: chamados, CRM e WhatsApp num só lugar, com IA. Sou o único engenheiro no produto, usado por 1000+ pessoas em 12 empresas.",
   path: "/works/stratus",
 });
 

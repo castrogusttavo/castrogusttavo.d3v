@@ -29,7 +29,7 @@ import { getRepoCommits } from "@/lib/get-repo-commits";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "LPA2v-AppSec",
+  title: "LPA2v-AppSec: triagem de achados de SAST, SCA e DAST",
   description:
     "Um cluster de neurônios paraconsistentes para triar achados de SAST, SCA e DAST: de 559 achados reais, o limiar simples tratou todos como alerta e 382 eram falsos.",
   path: "/projects/lpa2v-appsec",
