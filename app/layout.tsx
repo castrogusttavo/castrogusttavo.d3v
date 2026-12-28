@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { CommandDialog } from "@/components/command-dialog";
+import { SiteFooter } from "@/components/site-footer";
+import { Toaster } from "@/components/toaster";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { JsonLd } from "./json-ld";
@@ -59,7 +62,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <JsonLd />
+        <CommandDialog />
         {children}
+        <SiteFooter />
+        <Toaster />
       </body>
     </html>
   );
