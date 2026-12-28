@@ -1,6 +1,5 @@
-import Image from "next/image";
-import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
+import { HomeLink } from "@/components/home-link";
 import { MetaLink } from "@/components/meta-link";
 import { GraphFrameProvider } from "@/components/ui/graph-frame";
 
@@ -52,21 +51,9 @@ export function WorkPage({
   );
 
   return (
-    <main className="mx-auto mt-25 flex w-full max-w-160 flex-col gap-14 px-4 pb-16 font-sans">
+    <main className="mx-auto mt-25 flex w-full max-w-160 flex-col gap-14 px-4 font-sans">
       <header className="flex flex-col gap-8">
-        <Link
-          href="/"
-          className="flex w-fit items-center gap-2 text-sm font-medium text-foreground no-underline"
-        >
-          <Image
-            src="/me.webp"
-            alt="Gusttavo Castro"
-            width={96}
-            height={96}
-            className="size-6 rounded-full"
-          />
-          Gusttavo Castro
-        </Link>
+        <HomeLink />
         <div className="flex flex-col gap-4">
           <span className="text-xs font-medium uppercase tracking-[0.03em] text-muted-foreground">
             Case

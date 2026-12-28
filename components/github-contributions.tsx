@@ -7,6 +7,7 @@ import {
   TooltipTrigger,
 } from "@ui-sdk/react/tooltip";
 import { format, parseISO } from "date-fns";
+import { ptBR } from "date-fns/locale";
 import { LoaderCircle } from "lucide-react";
 import { use, useState } from "react";
 import type { Activity } from "@/components/contribution-graph";
@@ -20,25 +21,43 @@ import {
 } from "@/components/contribution-graph";
 import { cn } from "@/lib/utils";
 
-// Mesmo texto do GitHub: "3 contributions on December 20th."
+// Ex.: "3 commits em 20 de dezembro."
 function describe({ count, date }: Activity) {
-  const day = format(parseISO(date), "MMMM do");
-  if (count === 0) return `No contributions on ${day}.`;
-  return `${count} contribution${count > 1 ? "s" : ""} on ${day}.`;
+  const day = format(parseISO(date), "d 'de' MMMM", { locale: ptBR });
+  if (count === 0) return `Nenhum commit em ${day}.`;
+  return `${count} commit${count > 1 ? "s" : ""} em ${day}.`;
 }
+
+const labels = {
+  months: "Jan Fev Mar Abr Mai Jun Jul Ago Set Out Nov Dez".split(" "),
+  legend: { less: "Menos", more: "Mais" },
+};
 
 export function GitHubContributions({
   contributions,
-  githubProfileUrl,
+  githubUrl,
   className,
 }: {
   contributions: Promise<Activity[]>;
-  githubProfileUrl: string;
+  githubUrl?: string;
   className?: string;
 }) {
   const data = use(contributions);
   // Um tooltip só, fora do <svg>: um <div> dentro de SVG não é desenhado.
   const [tooltip] = useState(() => createTooltipController<string>());
+
+  if (data.length === 0) {
+    return (
+      <p className="text-sm text-muted-foreground">
+        Commits indisponíveis.{" "}
+        {githubUrl && (
+          <a href={githubUrl} target="_blank" rel="noopener noreferrer">
+            Ver no GitHub
+          </a>
+        )}
+      </p>
+    );
+  }
 
   return (
     <>
@@ -48,10 +67,11 @@ export function GitHubContributions({
         blockSize={11}
         blockMargin={3}
         blockRadius={2}
+        labels={labels}
       >
         <ContributionGraphCalendar
           className="no-scrollbar px-2"
-          title="GitHub Contributions"
+          title="Commits no GitHub"
         >
           {({ activity, dayIndex, weekIndex }) => (
             <TooltipTrigger
@@ -71,18 +91,25 @@ export function GitHubContributions({
 
         <ContributionGraphFooter className="px-2">
           <ContributionGraphTotalCount>
-            {({ totalCount, year }) => (
+            {({ totalCount }) => (
               <div className="text-muted-foreground">
-                {totalCount.toLocaleString("en")} contributions in {year} on{" "}
-                <a
-                  className="text-foreground link-underline"
-                  href={githubProfileUrl}
-                  target="_blank"
-                  rel="noopener"
-                >
-                  GitHub
-                </a>
-                .
+                {totalCount.toLocaleString("pt-BR")}{" "}
+                {totalCount === 1 ? "commit" : "commits"} no último ano
+                {githubUrl && (
+                  <>
+                    {" "}
+                    no{" "}
+                    <a
+                      className="text-foreground link-underline"
+                      href={githubUrl}
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      GitHub
+                    </a>
+                    .
+                  </>
+                )}
               </div>
             )}
           </ContributionGraphTotalCount>
@@ -102,7 +129,7 @@ export function GitHubContributionsFallback() {
     <div className="flex h-40.5 w-full items-center justify-center">
       <LoaderCircle
         role="status"
-        aria-label="Carregando contribuições"
+        aria-label="Carregando commits"
         className="size-4 animate-spin text-muted-foreground"
       />
     </div>
