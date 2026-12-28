@@ -26,6 +26,7 @@ import {
 } from "@/components/project-page";
 import { getRepoCommits } from "@/lib/get-repo-commits";
 import { pageMetadata } from "@/lib/metadata";
+import { PageJsonLd, PERSON_ID } from "../../json-ld";
 
 export const metadata: Metadata = pageMetadata({
   title: "Nexo: gestão de projetos para times e agentes de IA",
@@ -68,6 +69,23 @@ const highlights = [
 export default function NexoPage() {
   return (
     <ProjectPage>
+      <PageJsonLd
+        name="Nexo"
+        path="/projects/nexo"
+        entity={{
+          "@type": "SoftwareApplication",
+          name: "Nexo",
+          description:
+            "Plataforma de gestão de projetos e conhecimento para times e agentes de IA.",
+          applicationCategory: "BusinessApplication",
+          operatingSystem: "Web",
+          sameAs: [
+            "https://nexopm.com",
+            "https://github.com/castrogusttavo/nexo",
+          ],
+          author: { "@id": PERSON_ID },
+        }}
+      />
       <ProjectHeader>
         <div>
           <ProjectTitle>Nexo</ProjectTitle>

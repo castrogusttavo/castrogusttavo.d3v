@@ -25,6 +25,7 @@ import {
 } from "@/components/project-page";
 import { getRepoCommits } from "@/lib/get-repo-commits";
 import { pageMetadata } from "@/lib/metadata";
+import { PageJsonLd, PERSON_ID } from "../../json-ld";
 
 export const metadata: Metadata = pageMetadata({
   title: "Steel: ServiceDesk, CRM e WhatsApp com IA (Stratus)",
@@ -70,6 +71,20 @@ const highlights = [
 export default function StratusPage() {
   return (
     <ProjectPage>
+      <PageJsonLd
+        name="Stratus"
+        path="/works/stratus"
+        entity={{
+          "@type": "WebPage",
+          name: "Stratus",
+          author: { "@id": PERSON_ID },
+          about: {
+            "@type": "Organization",
+            name: "Stratus Telecom",
+            url: "https://stratustelecom.com.br",
+          },
+        }}
+      />
       <ProjectHeader>
         <div>
           <ProjectTitle>Stratus - Steel</ProjectTitle>

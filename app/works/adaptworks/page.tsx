@@ -24,6 +24,7 @@ import {
   StepList,
 } from "@/components/project-page";
 import { pageMetadata } from "@/lib/metadata";
+import { PageJsonLd, PERSON_ID } from "../../json-ld";
 
 export const metadata: Metadata = pageMetadata({
   title: "Adaptworks: plataforma de treinamentos SAFe",
@@ -64,6 +65,20 @@ const highlights = [
 export default function AdaptworksPage() {
   return (
     <ProjectPage>
+      <PageJsonLd
+        name="Adaptworks"
+        path="/works/adaptworks"
+        entity={{
+          "@type": "WebPage",
+          name: "Adaptworks",
+          author: { "@id": PERSON_ID },
+          about: {
+            "@type": "Organization",
+            name: "Adaptworks",
+            url: "https://adapt.works",
+          },
+        }}
+      />
       <ProjectHeader>
         <div>
           <ProjectTitle>Adaptworks</ProjectTitle>

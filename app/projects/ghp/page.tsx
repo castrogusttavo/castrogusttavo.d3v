@@ -26,6 +26,7 @@ import {
 } from "@/components/project-page";
 import { getRepoCommits } from "@/lib/get-repo-commits";
 import { pageMetadata } from "@/lib/metadata";
+import { PageJsonLd, PERSON_ID } from "../../json-ld";
 
 export const metadata: Metadata = pageMetadata({
   title: "GHP: templates no estilo PHP compilados para Go",
@@ -77,6 +78,19 @@ make build`;
 export default function GhpPage() {
   return (
     <ProjectPage>
+      <PageJsonLd
+        name="GHP"
+        path="/projects/ghp"
+        entity={{
+          "@type": "SoftwareSourceCode",
+          name: "GHP",
+          description:
+            "Framework que compila arquivos .ghp em handlers HTTP escritos em Go.",
+          codeRepository: "https://github.com/GHP-GoLang-Framework/ghp",
+          programmingLanguage: "Go",
+          contributor: { "@id": PERSON_ID },
+        }}
+      />
       <ProjectHeader>
         <div>
           <ProjectTitle>GHP</ProjectTitle>

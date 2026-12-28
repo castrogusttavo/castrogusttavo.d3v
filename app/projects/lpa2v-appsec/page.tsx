@@ -27,6 +27,7 @@ import {
 } from "@/components/project-page";
 import { getRepoCommits } from "@/lib/get-repo-commits";
 import { pageMetadata } from "@/lib/metadata";
+import { PageJsonLd, PERSON_ID } from "../../json-ld";
 
 export const metadata: Metadata = pageMetadata({
   title: "LPA2v-AppSec: triagem de achados de SAST, SCA e DAST",
@@ -77,6 +78,19 @@ pnpm test`;
 export default function Lpa2vAppsecPage() {
   return (
     <ProjectPage>
+      <PageJsonLd
+        name="LPA2v-AppSec"
+        path="/projects/lpa2v-appsec"
+        entity={{
+          "@type": "SoftwareSourceCode",
+          name: "LPA2v-AppSec",
+          description:
+            "Simulador open-source que tria achados de SAST, SCA e DAST com lógica paraconsistente.",
+          codeRepository: "https://github.com/castrogusttavo/lpa2v-appsec",
+          programmingLanguage: "TypeScript",
+          author: { "@id": PERSON_ID },
+        }}
+      />
       <ProjectHeader>
         <div>
           <ProjectTitle>LPA2v-AppSec</ProjectTitle>

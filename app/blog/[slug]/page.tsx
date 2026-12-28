@@ -6,6 +6,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPost, getPosts, longDateOf } from "@/lib/blog";
 import { pageMetadata } from "@/lib/metadata";
+import { PageJsonLd, PERSON_ID } from "../../json-ld";
 
 export const instant = false;
 
@@ -38,6 +39,17 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
 
   return (
     <main className="mx-auto mt-25 flex w-full max-w-160 flex-col gap-8 px-4 font-sans md:flex-row md:gap-12">
+      <PageJsonLd
+        name={post.title}
+        path={`/blog/${post.slug}`}
+        entity={{
+          "@type": "BlogPosting",
+          headline: post.title,
+          description: post.description,
+          datePublished: post.date,
+          author: { "@id": PERSON_ID },
+        }}
+      />
       <Link
         href="/blog"
         aria-label="Voltar para o blog"
