@@ -20,7 +20,13 @@ const formatHour = () =>
     hour12: true,
   });
 
-export function HomeContent({ nexoLink }: { nexoLink: ReactNode }) {
+export function HomeContent({
+  nexoLink,
+  hasPosts,
+}: {
+  nexoLink: ReactNode;
+  hasPosts: boolean;
+}) {
   const [formatedHour, setFormatedHour] = useState("");
 
   useEffect(() => {
@@ -86,6 +92,19 @@ export function HomeContent({ nexoLink }: { nexoLink: ReactNode }) {
                 no meu GitHub
               </Link>
               .
+              {hasPosts ? (
+                <>
+                  {" "}
+                  Também escrevo{" "}
+                  <Link
+                    href="/blog"
+                    className="text-foreground font-medium no-underline hover:underline"
+                  >
+                    no blog
+                  </Link>
+                  .
+                </>
+              ) : null}
             </p>
             <p>
               Se você está contratando para uma vaga de backend e acha que eu me
