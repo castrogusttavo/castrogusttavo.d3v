@@ -10,7 +10,11 @@ import { pageMetadata } from "@/lib/metadata";
 export const instant = false;
 
 export async function generateStaticParams() {
-  return (await getPosts()).map(({ slug }) => ({ slug }));
+  const posts = await getPosts();
+  // Com cacheComponents a lista não pode ser vazia. Sem posts, o slug abaixo
+  // não existe e a página responde 404.
+  if (posts.length === 0) return [{ slug: "_vazio" }];
+  return posts.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({

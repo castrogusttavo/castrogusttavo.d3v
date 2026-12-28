@@ -9,11 +9,18 @@ import Link from "next/link";
 import { getPosts, monthOf } from "@/lib/blog";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Blog",
-  description: "Textos de Gusttavo Castro, engenheiro backend.",
-  path: "/blog",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const posts = await getPosts();
+  return {
+    ...pageMetadata({
+      title: "Blog",
+      description: "Textos de Gusttavo Castro, engenheiro backend.",
+      path: "/blog",
+    }),
+    // Página vazia não vai pro índice de busca.
+    ...(posts.length === 0 && { robots: { index: false, follow: true } }),
+  };
+}
 
 export default async function BlogPage() {
   const posts = await getPosts();
@@ -38,6 +45,11 @@ export default async function BlogPage() {
         </Avatar>
       </Link>
       <ul className="w-full flex-1 space-y-6">
+        {posts.length === 0 ? (
+          <li className="text-sm text-muted-foreground">
+            Nenhum post publicado ainda.
+          </li>
+        ) : null}
         {posts.map((post) => (
           <li key={post.slug}>
             <Link
