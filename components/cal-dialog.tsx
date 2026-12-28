@@ -2,6 +2,18 @@
 
 import { Button } from "@ui-sdk/react/button";
 import {
+  Calendar,
+  CalendarDay,
+  CalendarGrid,
+  CalendarHeading,
+  CalendarNext,
+  CalendarPrevious,
+  CalendarWeekday,
+  CalendarWeekdays,
+  CalendarWeeks,
+} from "@ui-sdk/react/calendar";
+import {
+  createDialogController,
   Dialog,
   DialogBackdrop,
   DialogClose,
@@ -13,26 +25,28 @@ import {
 import { Field, FieldLabel } from "@ui-sdk/react/field";
 import { Input } from "@ui-sdk/react/input";
 import { Textarea } from "@ui-sdk/react/textarea";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { toast } from "@ui-sdk/react/toast";
+import { ChevronLeft, X } from "lucide-react";
+import { useEffect, useState } from "react";
 
 type Slots = Record<string, { start: string }[]>;
-type Step = "pick" | "form" | "done";
-type Result = { start: string; meetingUrl: string | null };
-
-const WEEKDAYS = ["D", "S", "T", "Q", "Q", "S", "S"];
+type Step = "pick" | "form";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const dayKey = (d: Date) =>
   `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const timeOf = (iso: string) => iso.slice(11, 16);
 
-function monthLabel(d: Date) {
-  const label = d.toLocaleDateString("pt-BR", {
+/** A API devolve em UTC: converte para o fuso de quem agendou. */
+function whenLabel(iso: string, timeZone: string) {
+  return new Date(iso).toLocaleString("pt-BR", {
+    timeZone,
+    weekday: "long",
+    day: "numeric",
     month: "long",
-    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
   });
-  return label.charAt(0).toUpperCase() + label.slice(1);
 }
 
 function dayLabel(key: string) {
@@ -44,21 +58,37 @@ function dayLabel(key: string) {
   });
 }
 
-export function CalDialog({ label = "Agende um horário" }: { label?: string }) {
+export function CalDialog({
+  label = "Agende um horário",
+  controller,
+}: {
+  label?: string;
+  /** Com `controller` não há gatilho: quem abre é o código. */
+  controller?: ReturnType<typeof createDialogController<unknown, string>>;
+}) {
   const [opened, setOpened] = useState(false);
+  const [ownController] = useState(() =>
+    createDialogController<unknown, string>(),
+  );
+  const dialog = controller ?? ownController;
 
   return (
-    <Dialog onOpenChange={(open) => open && setOpened(true)}>
-      <DialogTrigger render={<Button className="w-fit font-normal" />}>
-        {label}
-      </DialogTrigger>
+    <Dialog
+      controller={dialog}
+      onOpenChange={(open) => open && setOpened(true)}
+    >
+      {controller ? null : (
+        <DialogTrigger render={<Button className="w-fit font-normal" />}>
+          {label}
+        </DialogTrigger>
+      )}
       <DialogBackdrop />
       <DialogContent className="max-h-[92dvh] w-[min(96vw,720px)] max-w-none gap-0 overflow-y-auto p-0">
         <DialogTitle className="sr-only">Agendar conversa</DialogTitle>
         <DialogDescription className="sr-only">
           Escolha um horário de 15 minutos. A reunião acontece por vídeo.
         </DialogDescription>
-        {opened ? <Booking /> : null}
+        {opened ? <Booking onBooked={() => dialog.close()} /> : null}
         <DialogClose
           aria-label="Fechar"
           className="absolute top-3 right-3 size-9 rounded-full bg-background/80 p-0 backdrop-blur"
@@ -70,7 +100,7 @@ export function CalDialog({ label = "Agende um horário" }: { label?: string }) 
   );
 }
 
-function Booking() {
+function Booking({ onBooked }: { onBooked: () => void }) {
   const [timeZone, setTimeZone] = useState("America/Sao_Paulo");
   const [month, setMonth] = useState(() => {
     const now = new Date();
@@ -84,7 +114,6 @@ function Booking() {
   const [step, setStep] = useState<Step>("pick");
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
-  const [result, setResult] = useState<Result | null>(null);
 
   useEffect(() => {
     setTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone);
@@ -118,34 +147,22 @@ function Booking() {
     return () => controller.abort();
   }, [month, timeZone]);
 
-  const cells = useMemo(() => {
-    const offset = month.getDay();
-    const total = new Date(
-      month.getFullYear(),
-      month.getMonth() + 1,
-      0,
-    ).getDate();
-    return [
-      ...Array.from({ length: offset }, () => null),
-      ...Array.from(
-        { length: total },
-        (_, i) => new Date(month.getFullYear(), month.getMonth(), i + 1),
-      ),
-    ];
-  }, [month]);
-
-  const isCurrentMonth = useMemo(() => {
-    const now = new Date();
-    return (
-      month.getFullYear() === now.getFullYear() &&
-      month.getMonth() === now.getMonth()
-    );
-  }, [month]);
-
   async function submit(form: FormData) {
     if (!slot) return;
     setSubmitting(true);
     setFormError(null);
+    const toastId = toast.loading("Agendando…", {
+      description: "Pode levar alguns segundos.",
+    });
+    const fail = (message: string) => {
+      setFormError(message);
+      toast.update(toastId, {
+        title: "Não agendei",
+        description: message,
+        type: "error",
+        duration: 6000,
+      });
+    };
     try {
       const res = await fetch("/api/agenda/book", {
         method: "POST",
@@ -161,7 +178,7 @@ function Booking() {
       });
       const json = await res.json();
       if (!res.ok) {
-        setFormError(json.error ?? "Não consegui agendar. Tente de novo.");
+        fail(json.error ?? "Não consegui agendar. Tente de novo.");
         if (res.status === 409) {
           setStep("pick");
           setSlot(null);
@@ -169,42 +186,28 @@ function Booking() {
         }
         return;
       }
-      setResult({
-        start: json.booking?.start ?? slot,
-        meetingUrl: json.booking?.meetingUrl ?? null,
+      const start: string = json.booking?.start ?? slot;
+      const meetingUrl: string | null = json.booking?.meetingUrl ?? null;
+      onBooked();
+      toast.update(toastId, {
+        title: "Horário agendado",
+        type: "success",
+        description: `${whenLabel(start, timeZone)}. O convite chega no seu e-mail.`,
+        duration: 6000,
+        action: meetingUrl
+          ? {
+              label: "Abrir reunião",
+              onAction: () => {
+                window.open(meetingUrl, "_blank", "noopener,noreferrer");
+              },
+            }
+          : undefined,
       });
-      setStep("done");
     } catch {
-      setFormError("Sem conexão. Tente de novo.");
+      fail("Sem conexão. Tente de novo.");
     } finally {
       setSubmitting(false);
     }
-  }
-
-  if (step === "done" && result) {
-    const when = result.start.slice(0, 10);
-    return (
-      <div className="flex flex-col gap-4 p-8">
-        <span className="text-xs font-medium uppercase tracking-[0.03em]">
-          Agendado
-        </span>
-        <h2 className="text-xl font-medium">Combinado. Te vejo lá.</h2>
-        <p className="text-muted-foreground">
-          {dayLabel(when)}, às {timeOf(result.start)} ({timeZone}). O convite
-          com o link da reunião chega no seu e-mail.
-        </p>
-        {result.meetingUrl ? (
-          <a
-            href={result.meetingUrl}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="w-fit underline underline-offset-4"
-          >
-            Abrir link da reunião
-          </a>
-        ) : null}
-      </div>
-    );
   }
 
   return (
@@ -212,17 +215,20 @@ function Booking() {
       <div className="flex flex-col gap-4 p-6 md:p-8">
         {step === "form" && slot && day ? (
           <form
-            action={submit}
+            onSubmit={(event) => {
+              event.preventDefault();
+              submit(new FormData(event.currentTarget));
+            }}
             className="flex flex-col gap-4"
             aria-label="Dados para o agendamento"
           >
-            <button
+            <Button
               type="button"
               onClick={() => setStep("pick")}
-              className="flex w-fit items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+              className="w-fit gap-1 font-normal"
             >
               <ChevronLeft className="size-4" /> Trocar horário
-            </button>
+            </Button>
             <div>
               <span className="text-xs font-medium uppercase tracking-[0.03em]">
                 Conversa de 15 min
@@ -283,74 +289,40 @@ function Booking() {
           </form>
         ) : (
           <>
-            <div className="flex items-center justify-between">
-              <span className="font-medium">{monthLabel(month)}</span>
-              <div className="flex gap-1">
-                <button
-                  type="button"
-                  aria-label="Mês anterior"
-                  disabled={isCurrentMonth}
-                  onClick={() =>
-                    setMonth(
-                      new Date(month.getFullYear(), month.getMonth() - 1, 1),
-                    )
-                  }
-                  className="grid size-8 place-items-center rounded-md hover:bg-muted disabled:opacity-30"
-                >
-                  <ChevronLeft className="size-4" />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Próximo mês"
-                  onClick={() =>
-                    setMonth(
-                      new Date(month.getFullYear(), month.getMonth() + 1, 1),
-                    )
-                  }
-                  className="grid size-8 place-items-center rounded-md hover:bg-muted"
-                >
-                  <ChevronRight className="size-4" />
-                </button>
-              </div>
-            </div>
-            <div className="grid grid-cols-7 gap-1 text-center text-xs text-muted-foreground">
-              {WEEKDAYS.map((w, i) => (
-                // biome-ignore lint/suspicious/noArrayIndexKey: dias da semana são fixos
-                <span key={i}>{w}</span>
-              ))}
-            </div>
-            <div className="grid grid-cols-7 gap-1" aria-busy={loading}>
-              {cells.map((date, i) => {
-                if (!date) {
-                  // biome-ignore lint/suspicious/noArrayIndexKey: células vazias de alinhamento
-                  return <span key={`empty-${i}`} />;
-                }
-                const key = dayKey(date);
-                const available = (slots[key]?.length ?? 0) > 0;
-                const selected = key === day;
-                return (
-                  <button
-                    key={key}
-                    type="button"
-                    disabled={!available}
-                    aria-pressed={selected}
-                    onClick={() => {
-                      setDay(key);
-                      setSlot(null);
-                    }}
-                    className={`aspect-square rounded-md text-sm tabular-nums transition-colors ${
-                      selected
-                        ? "bg-foreground text-background"
-                        : available
-                          ? "bg-muted hover:bg-muted/70"
-                          : "text-muted-foreground/40"
-                    }`}
-                  >
-                    {date.getDate()}
-                  </button>
-                );
-              })}
-            </div>
+            <Calendar
+              className="grid w-full border-0 p-0"
+              locale="pt-BR"
+              showOutsideDays={false}
+              min={dayKey(new Date())}
+              month={dayKey(month).slice(0, 7)}
+              onMonthChange={(next) => {
+                const [y, m] = next.split("-").map(Number);
+                setMonth(new Date(y, m - 1, 1));
+              }}
+              value={day}
+              onValueChange={(next) => {
+                setDay(next as string | null);
+                setSlot(null);
+              }}
+              unavailable={(date) => !slots[date]?.length}
+              aria-busy={loading}
+            >
+              <CalendarPrevious aria-label="Mês anterior" />
+              <CalendarHeading className="first-letter:uppercase" />
+              <CalendarNext aria-label="Próximo mês" />
+              <CalendarGrid className="w-full table-fixed">
+                <CalendarWeekdays>
+                  {(index) => (
+                    <CalendarWeekday index={index} className="w-auto" />
+                  )}
+                </CalendarWeekdays>
+                <CalendarWeeks>
+                  {(cell) => (
+                    <CalendarDay value={cell.date} className="w-auto" />
+                  )}
+                </CalendarWeeks>
+              </CalendarGrid>
+            </Calendar>
             <p className="text-xs text-muted-foreground" aria-live="polite">
               {loadError
                 ? "Não consegui carregar a agenda. Feche e abra de novo."
@@ -369,7 +341,7 @@ function Booking() {
         {day ? (
           <div className="flex max-h-72 flex-col gap-2 overflow-y-auto">
             {(slots[day] ?? []).map((s) => (
-              <button
+              <Button
                 key={s.start}
                 type="button"
                 aria-pressed={slot === s.start}
@@ -377,12 +349,11 @@ function Booking() {
                   setSlot(s.start);
                   setStep("form");
                 }}
-                className={`rounded-md border px-3 py-2 text-sm tabular-nums transition-colors hover:border-foreground ${
-                  slot === s.start ? "border-foreground" : ""
-                }`}
+                data-variant={slot === s.start ? "solid" : undefined}
+                className="shrink-0 font-normal tabular-nums"
               >
                 {timeOf(s.start)}
-              </button>
+              </Button>
             ))}
           </div>
         ) : (
