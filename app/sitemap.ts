@@ -1,33 +1,31 @@
 import type { MetadataRoute } from "next";
+import { getPosts } from "@/lib/blog";
 import { SITE_URL } from "@/lib/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    { url: SITE_URL, changeFrequency: "monthly", priority: 1 },
-    {
-      url: `${SITE_URL}/works/stratus`,
-      changeFrequency: "yearly",
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/works/adaptworks`,
-      changeFrequency: "yearly",
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/projects/lpa2v-appsec`,
-      changeFrequency: "yearly",
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/projects/nexo`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/projects/ghp`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-  ];
+// Data da última mudança de conteúdo de cada página: atualize junto com o texto.
+const PAGES = [
+  { path: "", lastModified: "2026-12-28" },
+  { path: "/works/stratus", lastModified: "2026-12-28" },
+  { path: "/works/adaptworks", lastModified: "2026-12-28" },
+  { path: "/projects/nexo", lastModified: "2026-12-28" },
+  { path: "/projects/lpa2v-appsec", lastModified: "2026-12-28" },
+  { path: "/projects/ghp", lastModified: "2026-12-28" },
+];
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const posts = await getPosts();
+  const blog = posts.length
+    ? [
+        { path: "/blog", lastModified: posts[0].date },
+        ...posts.map(({ slug, date }) => ({
+          path: `/blog/${slug}`,
+          lastModified: date,
+        })),
+      ]
+    : [];
+
+  return [...PAGES, ...blog].map(({ path, lastModified }) => ({
+    url: `${SITE_URL}${path}`,
+    lastModified,
+  }));
 }
