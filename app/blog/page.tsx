@@ -4,8 +4,16 @@ import {
   ArrowRight02Icon,
 } from "@hugeicons-pro/core-stroke-sharp";
 import { Avatar, AvatarFallback, AvatarImage } from "@ui-sdk/react/avatar";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getPosts, monthOf } from "@/lib/blog";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Blog",
+  description: "Textos de Gusttavo Castro, engenheiro backend.",
+  path: "/blog",
+});
 
 export default async function BlogPage() {
   const posts = await getPosts();

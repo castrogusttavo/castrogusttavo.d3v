@@ -26,13 +26,14 @@ import {
   StepList,
 } from "@/components/project-page";
 import { getRepoCommits } from "@/lib/get-repo-commits";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "LPA2v-AppSec",
   description:
     "Um cluster de neurônios paraconsistentes para triar achados de SAST, SCA e DAST: de 559 achados reais, o limiar simples tratou todos como alerta e 382 eram falsos.",
-  alternates: { canonical: "/projects/lpa2v-appsec" },
-};
+  path: "/projects/lpa2v-appsec",
+});
 
 const REPO = "castrogusttavo/lpa2v-appsec";
 

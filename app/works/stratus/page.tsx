@@ -24,13 +24,14 @@ import {
   StepList,
 } from "@/components/project-page";
 import { getRepoCommits } from "@/lib/get-repo-commits";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Stratus",
   description:
     "Steel: plataforma multi-tenant de ServiceDesk, CRM, WhatsApp Business e IA.",
-  alternates: { canonical: "/works/stratus" },
-};
+  path: "/works/stratus",
+});
 
 const REPO = "steel-so/steel";
 

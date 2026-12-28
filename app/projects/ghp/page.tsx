@@ -25,13 +25,14 @@ import {
   StepList,
 } from "@/components/project-page";
 import { getRepoCommits } from "@/lib/get-repo-commits";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "GHP",
   description:
     "Framework em Go que compila templates no estilo PHP em handlers HTTP.",
-  alternates: { canonical: "/projects/ghp" },
-};
+  path: "/projects/ghp",
+});
 
 const REPO = "GHP-GoLang-Framework/ghp";
 

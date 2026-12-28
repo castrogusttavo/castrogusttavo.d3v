@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPost, getPosts, longDateOf } from "@/lib/blog";
+import { pageMetadata } from "@/lib/metadata";
 
 export const instant = false;
 
@@ -17,7 +18,12 @@ export async function generateMetadata({
 }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const post = await getPost((await params).slug);
   if (!post) return {};
-  return { title: post.title, description: post.description };
+  return pageMetadata({
+    title: post.title,
+    description: post.description,
+    path: `/blog/${post.slug}`,
+    type: "article",
+  });
 }
 
 export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {

@@ -23,13 +23,14 @@ import {
   Step,
   StepList,
 } from "@/components/project-page";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Adaptworks",
   description:
     "Plataforma de uma consultoria de treinamentos Lean-Agile (SAFe) com 7.000+ usuários diários, durante o rebranding e a transformação digital da empresa.",
-  alternates: { canonical: "/works/adaptworks" },
-};
+  path: "/works/adaptworks",
+});
 
 // O antes x depois aparece sozinho quando este arquivo existir.
 const BEFORE = "/works/adaptworks/antes.webp";

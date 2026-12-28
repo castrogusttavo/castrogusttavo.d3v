@@ -25,13 +25,14 @@ import {
   StepList,
 } from "@/components/project-page";
 import { getRepoCommits } from "@/lib/get-repo-commits";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Nexo",
   description:
     "Gestão de projetos e conhecimento para times e agentes de IA, construída e operada por uma pessoa só. Cinco incidentes reais de produção e o que cada um virou em teste, alarme e decisão.",
-  alternates: { canonical: "/projects/nexo" },
-};
+  path: "/projects/nexo",
+});
 
 const REPO = "castrogusttavo/nexo";
 
