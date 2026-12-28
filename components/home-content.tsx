@@ -1,12 +1,16 @@
 "use client";
 
+import { HugeiconsIcon } from "@hugeicons/react";
+import { CommandIcon } from "@hugeicons-pro/core-solid-sharp";
+import { Avatar, AvatarFallback, AvatarImage } from "@ui-sdk/react/avatar";
 import { Button } from "@ui-sdk/react/button";
+import { DialogTrigger } from "@ui-sdk/react/dialog";
 import { ArrowRight } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { type ReactNode, useEffect, useState } from "react";
 import { CalDialog } from "@/components/cal-dialog";
 import { ContactDialog } from "@/components/contact-dialog";
+import { commandMenu } from "@/lib/command-menu";
 
 const formatHour = () =>
   new Date().toLocaleString("pt-BR", {
@@ -15,29 +19,6 @@ const formatHour = () =>
     minute: "2-digit",
     hour12: true,
   });
-
-const STACK = [
-  "TypeScript",
-  "Node.js",
-  "Next.js",
-  "Elysia.js",
-  "BullMQ",
-  "PostgreSQL",
-  "pgvector",
-  "Redis",
-  "AWS S3",
-  "Docker",
-  "WebSockets",
-  "RAG",
-  "MCP",
-  "OpenAI",
-  "Anthropic",
-];
-
-const STACK_COLUMNS = Array.from(
-  { length: Math.ceil(STACK.length / 5) },
-  (_, index) => STACK.slice(index * 5, index * 5 + 5),
-);
 
 export function HomeContent({ nexoLink }: { nexoLink: ReactNode }) {
   const [formatedHour, setFormatedHour] = useState("");
@@ -49,23 +30,37 @@ export function HomeContent({ nexoLink }: { nexoLink: ReactNode }) {
   }, []);
 
   return (
-    <main className="max-w-120 mx-auto w-full mt-25 pb-4 flex flex-col gap-18 font-sans">
+    <main className="max-w-120 mx-auto w-full mt-25 px-4 md:px-0 flex flex-col gap-12 font-sans">
       <div className="flex flex-col gap-9">
         <div className="flex items-center gap-2">
-          <Image
-            src="/me.webp"
-            alt=""
-            width={384}
-            height={384}
-            quality={100}
-            className="size-12 rounded-full grayscale"
-          />
+          <Avatar className="size-12">
+            <AvatarImage
+              src="/me.webp"
+              alt=""
+              width={384}
+              height={384}
+              className="size-12 scale-125"
+            />
+            <AvatarFallback>
+              <span aria-hidden="true">GC</span>
+              <span data-slot="visually-hidden">castrogusttavo</span>
+            </AvatarFallback>
+          </Avatar>
           <div className="flex flex-col gap-0.5 text-foreground">
             <h1 className="w-fit text-sm font-medium">Gusttavo Castro</h1>
             <span className="text-xs font-normal text-muted-foreground">
               {formatedHour || "\u00A0"}
             </span>
           </div>
+          <DialogTrigger
+            controller={commandMenu}
+            aria-label="Abrir busca"
+            render={
+              <Button className="ml-auto flex size-8 p-0 border-none hover:bg-background" />
+            }
+          >
+            <HugeiconsIcon icon={CommandIcon} size={16} />
+          </DialogTrigger>
         </div>
         <div className="flex flex-col gap-9">
           <div className="flex flex-col gap-5 text-sm font-normal text-balance text-muted-foreground">
@@ -105,20 +100,66 @@ export function HomeContent({ nexoLink }: { nexoLink: ReactNode }) {
       </div>
       <div className="flex flex-col gap-2">
         <span className="text-xs uppercase font-medium tracking-[0.03em] text-foreground">
-          EMPRESAS
+          EXPERIÊNCIA
         </span>
         <div className="flex flex-col gap-2">
           <Button
-            className="hover:px-6 justify-between font-normal"
+            className="justify-between font-normal hover:bg-background"
             render={<Link href="/works/stratus" />}
           >
             Stratus <ArrowRight />
           </Button>
           <Button
-            className="hover:px-6 justify-between font-normal"
+            className="justify-between font-normal hover:bg-background"
             render={<Link href="/works/adaptworks" />}
           >
             Adaptworks <ArrowRight />
+          </Button>
+        </div>
+      </div>
+      <div className="flex flex-col gap-2">
+        <span className="text-xs uppercase tracking-[0.03em] font-medium text-foreground">
+          EXPERIMENTOS
+        </span>
+        <div className="flex flex-col gap-2">
+          <Button
+            className="justify-between font-normal hover:bg-background"
+            render={
+              <Link
+                href="https://github.com/castrogusttavo/busca"
+                target="_blank"
+                rel="noopener noreferrer"
+              />
+            }
+          >
+            Busca
+            <ArrowRight />
+          </Button>
+          <Button
+            className="justify-between font-normal hover:bg-background"
+            render={
+              <Link
+                href="https://github.com/castrogusttavo/hypr-island"
+                target="_blank"
+                rel="noopener noreferrer"
+              />
+            }
+          >
+            Hypr Island
+            <ArrowRight />
+          </Button>
+          <Button
+            className="justify-between font-normal hover:bg-background"
+            render={
+              <Link
+                href="https://github.com/castrogusttavo/hypr-menubar"
+                target="_blank"
+                rel="noopener noreferrer"
+              />
+            }
+          >
+            Hypr Menubar
+            <ArrowRight />
           </Button>
         </div>
       </div>
@@ -128,22 +169,29 @@ export function HomeContent({ nexoLink }: { nexoLink: ReactNode }) {
         </span>
         <div className="flex flex-col gap-2">
           <Button
-            className="hover:px-6 justify-between font-normal"
+            className="justify-between font-normal hover:bg-background"
             render={<Link href="/projects/nexo" />}
           >
             Nexo
             <ArrowRight />
           </Button>
           <Button
-            className="hover:px-6 justify-between font-normal"
+            className="justify-between font-normal hover:bg-background"
             render={<Link href="/projects/lpa2v-appsec" />}
           >
             AppSec - LPA2v
             <ArrowRight />
           </Button>
           <Button
+            className="justify-between font-normal hover:bg-background"
+            render={<Link href="/projects/ghp" />}
+          >
+            GHP
+            <ArrowRight />
+          </Button>
+          <Button
             disabled
-            className="hover:px-6 justify-between font-normal"
+            className="justify-between font-normal hover:bg-background"
             onClick={() => window.open("", "_blank", "noopener,noreferrer")}
           >
             Advent of system design
@@ -151,7 +199,7 @@ export function HomeContent({ nexoLink }: { nexoLink: ReactNode }) {
           </Button>
           <Button
             disabled
-            className="hover:px-6 justify-between font-normal"
+            className="justify-between font-normal hover:bg-background"
             onClick={() => window.open("", "_blank", "noopener,noreferrer")}
           >
             Patagochi
@@ -159,69 +207,13 @@ export function HomeContent({ nexoLink }: { nexoLink: ReactNode }) {
           </Button>
           <Button
             disabled
-            className="hover:px-6 justify-between font-normal"
+            className="justify-between font-normal hover:bg-background"
             onClick={() => window.open("", "_blank", "noopener,noreferrer")}
           >
             Markdown Friendly
             <ArrowRight />
           </Button>
         </div>
-      </div>
-      <div className="flex flex-col gap-2">
-        <span className="text-xs uppercase tracking-[0.03em] font-medium text-foreground">
-          MINHA STACK
-        </span>
-        <div className="grid grid-cols-3 gap-x-6 text-[14px]">
-          {STACK_COLUMNS.map((column) => (
-            <div key={column[0]} className="flex flex-col gap-1">
-              {column.map((item) => (
-                <span key={item} className="text-muted-foreground">
-                  {item}
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="flex flex-col gap-2">
-        <span className="text-xs uppercase tracking-[0.03em] font-medium text-foreground">
-          CONTATO
-        </span>
-        <div className="flex flex-col gap-1 text-[14px]">
-          <ContactDialog
-            label="Email"
-            linkClassName="text-muted-foreground no-underline hover:text-foreground w-fit font-normal"
-          />
-          <Link
-            href="https://x.com/gustad3v"
-            className="text-muted-foreground no-underline hover:text-foreground w-fit"
-          >
-            Twitter
-          </Link>
-          <Link
-            href="https://linkedin.com/in/castrogusttavo"
-            className="text-muted-foreground no-underline hover:text-foreground w-fit"
-          >
-            LinkedIn
-          </Link>
-          <Link
-            href="https://github.com/castrogusttavo"
-            className="text-muted-foreground no-underline hover:text-foreground w-fit"
-          >
-            GitHub
-          </Link>
-        </div>
-      </div>
-      <div className="flex items-center justify-between text-xs font-normal text-muted-foreground">
-        <pre>© 2026 Gusttavo Castro</pre>
-        <Link
-          href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fcastrogusttavo.com.br"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-muted-foreground no-underline hover:text-foreground"
-        >
-          PageSpeed: 100
-        </Link>
       </div>
     </main>
   );
