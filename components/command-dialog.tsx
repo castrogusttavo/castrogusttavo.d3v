@@ -4,6 +4,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Link06Icon,
   Mail02Icon,
+  NewsIcon,
   NotepadTextIcon,
   Search01Icon,
   ZoomIcon,
@@ -79,6 +80,12 @@ export function CommandDialog() {
         }
       },
     },
+    {
+      value: "blog",
+      label: "Blog",
+      icon: NewsIcon,
+      href: "/blog",
+    },
   ];
 
   useShortcut("mod+k", () => commandMenu.open(), {
@@ -110,7 +117,9 @@ export function CommandDialog() {
                   <CommandItem
                     key={item.value}
                     value={item.value}
-                    onSelect={item.action}
+                    onSelect={() =>
+                      item.href ? router.push(item.href) : item.action?.()
+                    }
                   >
                     <CommandItemIcon>
                       <HugeiconsIcon icon={item.icon} strokeWidth={2} />
