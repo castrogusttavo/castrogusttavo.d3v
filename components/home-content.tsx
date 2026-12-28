@@ -92,8 +92,7 @@ export function HomeContent({
             </p>
             <p>
               Se você está contratando para uma vaga de backend e acha que eu me
-              encaixo, estou aberto, inclusive a trabalho remoto. Vamos
-              conversar.
+              encaixo, estou aberto. Vamos conversar.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
