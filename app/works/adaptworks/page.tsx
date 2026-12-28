@@ -1,10 +1,28 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { ContactDialog } from "@/components/contact-dialog";
-import { GraphSpec } from "@/components/graph-spec";
-import { GraphStat } from "@/components/graph-stat";
-import { WorkCarousel } from "@/components/work-carousel";
-import { WorkPage, WorkSection } from "@/components/work-page";
+import { BeforeAfter } from "@/components/before-after";
+import {
+  Detail,
+  DetailList,
+  ExternalLink,
+  Feature,
+  FeatureDescription,
+  FeatureGrid,
+  FeatureTitle,
+  LinkList,
+  ProjectAction,
+  ProjectHeader,
+  ProjectLead,
+  ProjectPage,
+  ProjectSection,
+  ProjectTitle,
+  Prose,
+  Step,
+  StepList,
+} from "@/components/project-page";
 
 export const metadata: Metadata = {
   title: "Adaptworks",
@@ -13,167 +31,139 @@ export const metadata: Metadata = {
   alternates: { canonical: "/works/adaptworks" },
 };
 
+// O antes x depois aparece sozinho quando este arquivo existir.
+const BEFORE = "/works/adaptworks/antes.webp";
+const AFTER = "/works/adaptworks/home.webp";
+const AFTER_ALT =
+  "Página inicial do site da Adaptworks, com o título Pratique SAFe com quem mais entende do assunto no Brasil e os selos de parceiro Government Select e Gold";
+
+const highlights = [
+  {
+    title: "Catálogo de treinamentos",
+    description:
+      "Os treinamentos SAFe num lugar só, com selo, carga horária e o caminho para os detalhes.",
+  },
+  {
+    title: "Página da certificação",
+    description:
+      "Os motivos para fazer, o que se aprende e os tópicos do curso.",
+  },
+  {
+    title: "Checkout",
+    description:
+      "A compra do treinamento, com os descontos aplicados no pagamento.",
+  },
+  {
+    title: "Implementação SAFe",
+    description:
+      "O roadmap e os serviços para levar o framework pra dentro da empresa.",
+  },
+];
+
 export default function AdaptworksPage() {
   return (
-    <WorkPage
-      title="Adaptworks"
-      lead="Na página de detalhes da certificação, o usuário desistia: não achava nem entendia as informações."
-      meta={[
-        { label: "Empresa", value: "Adaptworks" },
-        { label: "Cargo", value: "Programador Frontend" },
-        { label: "Período", value: "Jan 2024 – Dez 2024" },
-        { label: "Escala", value: "7.000+ usuários diários" },
-        {
-          label: "Stack",
-          value: "JavaScript, .NET Framework, ASP.NET Razor",
-        },
-        {
-          label: "Link",
-          value: "adapt.works",
-          href: "https://adapt.works",
-          previewImage: "/adaptworks-preview.webp",
-        },
-      ]}
-    >
-      <WorkCarousel
-        label="Site da Adaptworks"
-        priority
-        slides={[
-          {
-            src: "/works/adaptworks/home.webp",
-            title: "Página inicial",
-            alt: "Página inicial do site da Adaptworks, com o título Pratique SAFe com quem mais entende do assunto no Brasil",
-            width: 1600,
-            height: 1000,
-          },
-          {
-            src: "/works/adaptworks/home-diferenciais.webp",
-            title: "Diferenciais",
-            alt: "Faixa de diferenciais da Adaptworks: pioneira em SAFe no Brasil desde 2013, mais de 8.000 profissionais treinados e único parceiro Government Select",
-            width: 1600,
-            height: 1000,
-          },
-          {
-            src: "/works/adaptworks/sobre-historia.webp",
-            title: "Nossa história",
-            alt: "Linha do tempo da Adaptworks em forma de montanha, de 2009 a 2024",
-            width: 1600,
-            height: 1000,
-          },
-          {
-            src: "/works/adaptworks/treinamentos-catalogo.webp",
-            title: "Catálogo de treinamentos",
-            alt: "Catálogo de treinamentos SAFe do site da Adaptworks, com selos, carga horária e botão Saiba mais",
-            width: 1600,
-            height: 1000,
-          },
-          {
-            src: "/works/adaptworks/curso-leading-safe.webp",
-            title: "Página de curso",
-            alt: "Página do curso Leading SAFe, com os motivos para fazer, o que se aprende e os tópicos",
-            width: 1600,
-            height: 1000,
-          },
-          {
-            src: "/works/adaptworks/implementacao-roadmap.webp",
-            title: "Roadmap de implementação",
-            alt: "Seção de Implementação SAFe com o diagrama do roadmap e a chamada para iniciar a jornada",
-            width: 1600,
-            height: 1000,
-          },
-          {
-            src: "/works/adaptworks/implementacao-resultados.webp",
-            title: "Resultados esperados",
-            alt: "Gráfico de resultados da implementação SAFe: produtividade, qualidade, engajamento e time-to-market",
-            width: 1600,
-            height: 1000,
-          },
-          {
-            src: "/works/adaptworks/implementacao-servicos.webp",
-            title: "Serviços de implementação",
-            alt: "Seis cards de serviços de implementação, como assessment, workshops e centro de excelência",
-            width: 1600,
-            height: 1000,
-          },
-        ]}
-      />
+    <ProjectPage>
+      <ProjectHeader>
+        <div>
+          <ProjectTitle>Adaptworks</ProjectTitle>
+          <ProjectLead>
+            Encontre, entenda e compre o seu treinamento SAFe.
+          </ProjectLead>
+        </div>
+        <ProjectAction href="https://adapt.works">Abrir o site</ProjectAction>
+      </ProjectHeader>
 
-      <WorkSection title="A página onde o usuário desistia">
-        <p>
-          Quem chegava na página de detalhes da certificação desistia ali. As
-          informações eram confusas de achar e de entender.
-        </p>
-        <p>
-          Eu mexi na plataforma inteira: as páginas web, o checkout, o contato e
-          o que mais aparecia no caminho. Junto do QA, mapeamos os erros visuais
-          e de processo.
-        </p>
-        <GraphStat
-          title="O RESULTADO"
-          items={[
-            {
-              value: "+19%",
-              label: "nas vendas",
-              hint: "nos últimos 3 meses, contra o mesmo período do ano anterior",
-              accent: true,
-            },
-          ]}
+      {existsSync(join(process.cwd(), "public", BEFORE)) ? (
+        <BeforeAfter
+          before={{ src: BEFORE, alt: "Site da Adaptworks antes da mudança" }}
+          after={{ src: AFTER, alt: AFTER_ALT }}
         />
-        <p>Contribuí pra esse número.</p>
-      </WorkSection>
-
-      <WorkSection title="O desconto que o pagamento nem sempre aceitava">
-        <p>O pagamento nem sempre aceitava os descontos.</p>
-        <p>
-          Por dentro, o problema era maior que o pagamento. Algumas APIs
-          internas não seguiam um padrão nas respostas e tinham regras de
-          negócio inconsistentes. Elas não se entendiam, e isso virava conflito
-          direto.
-        </p>
-        <GraphSpec
-          title="QUEM CUIDOU DE QUÊ"
-          rows={[
-            { label: "QA", value: "erros visuais e de processo" },
-            { label: "Sênior", value: "erros internos de código" },
-            {
-              label: "Eu",
-              value: "componentes em .NET Framework, Razor e MVVM",
-              accent: true,
-            },
-          ]}
+      ) : (
+        <Image
+          src={AFTER}
+          alt={AFTER_ALT}
+          width={1600}
+          height={1000}
+          preload
+          sizes="(min-width: 960px) 928px, 100vw"
+          className="h-auto w-full border border-(--ui-border)"
         />
-        <p>Reconstruí os componentes e as inconsistências acabaram.</p>
-        <p>
-          Entrei no Adaptworks como frontend, e a migração pro backend começou
-          ali dentro mesmo. Hoje eu cuido do backend inteiro no{" "}
-          <Link
-            href="/works/stratus"
-            className="text-foreground font-medium no-underline hover:underline"
-          >
-            Stratus
-          </Link>
-          .
-        </p>
-      </WorkSection>
+      )}
 
-      <WorkSection title="SEO e performance">
-        <p>
-          No site institucional, usei HTML semântico, ajustes de runtime e
-          otimizações de SEO e performance. O resultado foi mais posicionamento
-          orgânico.
-        </p>
-      </WorkSection>
+      <ProjectSection label="Visão geral">
+        <Prose>
+          <p>
+            A Adaptworks é uma consultoria de treinamentos Lean-Agile, pioneira
+            em SAFe no Brasil e a única parceira Government Select da Scaled
+            Agile no país. A plataforma é onde as pessoas conhecem os cursos,
+            compram e entram em contato.
+          </p>
+          <p>
+            Trabalhei nela durante o rebranding e a transformação digital da
+            empresa. O problema que mais aparecia era na página da certificação:
+            o usuário desistia ali, porque não achava nem entendia as
+            informações.
+          </p>
+          <p>
+            Entrei como frontend, e a migração pro backend começou ali dentro
+            mesmo. Hoje eu cuido do backend inteiro no{" "}
+            <Link
+              href="/works/stratus"
+              className="text-foreground font-medium no-underline hover:underline"
+            >
+              Stratus
+            </Link>
+            .
+          </p>
+        </Prose>
+      </ProjectSection>
 
-      <WorkSection title="Vamos conversar">
-        <p>
-          Se você quer falar sobre como eu penso backend, é só chamar:{" "}
-          <ContactDialog
-            label="contato@castrogusttavo.com.br"
-            linkClassName="text-foreground font-medium no-underline hover:underline"
-          />
-          .
-        </p>
-      </WorkSection>
-    </WorkPage>
+      <ProjectSection label="Destaques">
+        <FeatureGrid>
+          {highlights.map((highlight) => (
+            <Feature key={highlight.title}>
+              <FeatureTitle>{highlight.title}</FeatureTitle>
+              <FeatureDescription>{highlight.description}</FeatureDescription>
+            </Feature>
+          ))}
+        </FeatureGrid>
+      </ProjectSection>
+
+      <ProjectSection label="Feitos">
+        <StepList className="min-w-0 space-y-4 text-base leading-7">
+          <Step>
+            Contribuí para um aumento de 19% nas vendas em três meses, contra o
+            mesmo período do ano anterior, mexendo nas páginas, no checkout e no
+            contato.
+          </Step>
+          <Step>
+            Acabei com as inconsistências que faziam o pagamento recusar
+            descontos, reconstruindo os componentes em .NET Framework, Razor e
+            MVVM.
+          </Step>
+          <Step>
+            Melhorei o posicionamento orgânico do site institucional com HTML
+            semântico, ajustes de runtime e otimizações de SEO e performance.
+          </Step>
+        </StepList>
+      </ProjectSection>
+
+      <ProjectSection label="Ficha">
+        <DetailList>
+          <Detail label="Período">Jan 2024 – Dez 2024</Detail>
+          <Detail label="Cargo">Programador Frontend</Detail>
+          <Detail label="Stack">
+            JavaScript, .NET Framework, ASP.NET Razor
+          </Detail>
+          <Detail label="Escala">7.000+ usuários diários</Detail>
+        </DetailList>
+      </ProjectSection>
+
+      <ProjectSection label="Links">
+        <LinkList className="flex gap-4">
+          <ExternalLink href="https://adapt.works">Site</ExternalLink>
+        </LinkList>
+      </ProjectSection>
+    </ProjectPage>
   );
 }
