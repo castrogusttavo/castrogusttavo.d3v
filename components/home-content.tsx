@@ -71,8 +71,8 @@ export function HomeContent({
         <div className="flex flex-col gap-9">
           <div className="flex flex-col gap-5 text-sm font-normal text-balance text-muted-foreground">
             <p>
-              Sou engenheiro backend e construo produtos SaaS, do banco de dados
-              à camada de IA.
+              Sou engenheiro backend há mais de 3 anos, moro em São Paulo e
+              construo produtos SaaS, do banco de dados à camada de IA.
             </p>
             <p>
               Normalmente eu cuido do backend inteiro: dados, APIs, filas,
@@ -107,12 +107,9 @@ export function HomeContent({
               ) : null}
             </p>
             <p>
-              Trabalho com backend há mais de 3 anos, moro em São Paulo e aceito
-              vaga remota.
-            </p>
-            <p>
               Se você está contratando para uma vaga de backend e acha que eu me
-              encaixo, estou aberto. Vamos conversar.
+              encaixo, estou aberto, inclusive a trabalho remoto. Vamos
+              conversar.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
