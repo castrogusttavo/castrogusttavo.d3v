@@ -33,6 +33,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Gestão de projetos e conhecimento para times e agentes de IA, construída e operada por uma pessoa só. Cinco incidentes reais de produção e o que cada um virou em teste, alarme e decisão.",
   path: "/projects/nexo",
+  ownImage: true,
 });
 
 const REPO = "castrogusttavo/nexo";

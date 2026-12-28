@@ -37,6 +37,14 @@ export async function getPost(slug: string) {
   return (await getPosts()).find((post) => post.slug === slug);
 }
 
+export async function getPostParams() {
+  const posts = await getPosts();
+  // Com cacheComponents a lista não pode ser vazia. Sem posts, o slug abaixo
+  // não existe e a rota responde 404.
+  if (posts.length === 0) return [{ slug: "_vazio" }];
+  return posts.map(({ slug }) => ({ slug }));
+}
+
 /** "2026-12-27" vira "12/2026". */
 export function monthOf(date: string) {
   const [year, month] = date.split("-");

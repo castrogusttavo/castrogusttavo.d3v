@@ -17,13 +17,18 @@ export function pageMetadata({
   description,
   path,
   type = "website",
+  ownImage = false,
 }: {
   title: string;
   description: string;
   path: string;
   type?: "website" | "article";
+  /** A rota tem o próprio `opengraph-image.tsx`, que o Next aplica sozinho. */
+  ownImage?: boolean;
 }): Metadata {
   const fullTitle = `${title} | ${SITE_NAME}`;
+  // `images` aqui passaria por cima da imagem da rota.
+  const images = ownImage ? undefined : [IMAGE];
 
   return {
     title,
@@ -36,14 +41,14 @@ export function pageMetadata({
       locale: "pt_BR",
       title: fullTitle,
       description,
-      images: [IMAGE],
+      ...(images && { images }),
     },
     twitter: {
       card: "summary_large_image",
       creator: "@gustad3v",
       title: fullTitle,
       description,
-      images: [IMAGE],
+      ...(images && { images }),
     },
   };
 }

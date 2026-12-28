@@ -34,6 +34,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Um cluster de neurônios paraconsistentes para triar achados de SAST, SCA e DAST: de 559 achados reais, o limiar simples tratou todos como alerta e 382 eram falsos.",
   path: "/projects/lpa2v-appsec",
+  ownImage: true,
 });
 
 const REPO = "castrogusttavo/lpa2v-appsec";

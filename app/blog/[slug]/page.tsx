@@ -4,18 +4,14 @@ import { Avatar, AvatarFallback, AvatarImage } from "@ui-sdk/react/avatar";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getPost, getPosts, longDateOf } from "@/lib/blog";
+import { getPost, getPostParams, longDateOf } from "@/lib/blog";
 import { pageMetadata } from "@/lib/metadata";
 import { PageJsonLd, PERSON_ID } from "../../json-ld";
 
 export const instant = false;
 
 export async function generateStaticParams() {
-  const posts = await getPosts();
-  // Com cacheComponents a lista não pode ser vazia. Sem posts, o slug abaixo
-  // não existe e a página responde 404.
-  if (posts.length === 0) return [{ slug: "_vazio" }];
-  return posts.map(({ slug }) => ({ slug }));
+  return getPostParams();
 }
 
 export async function generateMetadata({
@@ -28,6 +24,7 @@ export async function generateMetadata({
     description: post.description,
     path: `/blog/${post.slug}`,
     type: "article",
+    ownImage: true,
   });
 }
 

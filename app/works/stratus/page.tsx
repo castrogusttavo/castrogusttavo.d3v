@@ -32,6 +32,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Steel, da Stratus Telecom: chamados, CRM e WhatsApp num só lugar, com IA. Sou o único engenheiro no produto, usado por 1000+ pessoas em 12 empresas.",
   path: "/works/stratus",
+  ownImage: true,
 });
 
 const REPO = "steel-so/steel";

@@ -33,6 +33,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Framework em Go que compila templates no estilo PHP em handlers HTTP.",
   path: "/projects/ghp",
+  ownImage: true,
 });
 
 const REPO = "GHP-GoLang-Framework/ghp";

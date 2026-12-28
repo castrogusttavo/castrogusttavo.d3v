@@ -31,6 +31,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Plataforma de uma consultoria de treinamentos Lean-Agile (SAFe) com 7.000+ usuários diários, durante o rebranding e a transformação digital da empresa.",
   path: "/works/adaptworks",
+  ownImage: true,
 });
 
 // O antes x depois aparece sozinho quando este arquivo existir.
