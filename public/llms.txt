@@ -1,20 +1,21 @@
 # Gusttavo Castro
 
-> Engenheiro backend brasileiro que constrói produtos SaaS, do banco de dados à camada de IA. Cuida do backend inteiro: dados, APIs, filas, deploy e a IA que roda em cima disso. Atualmente na Stratus; antes, Adaptworks. Aberto a vagas de backend.
+> Engenheiro backend brasileiro que constrói produtos SaaS, do banco de dados à camada de IA. Cuida do backend inteiro: dados, APIs, filas, deploy e a IA que roda em cima disso. Atualmente na Stratus; antes, Adaptworks. Mora em São Paulo (SP), trabalha com backend há mais de 3 anos e está aberto a vagas de backend, inclusive remotas.
 
 ## Site
 
 - [Página inicial](https://castrogusttavo.com.br): apresentação, empresas, projetos, stack e contato.
 
-## Empresas
+## Experiência
 
-- [Stratus](https://stratustelecom.com.br): empresa atual.
-- [Adaptworks](https://adapt.works): empresa anterior.
+- [Stratus](https://castrogusttavo.com.br/works/stratus): empresa atual. Único engenheiro no Steel, plataforma de ServiceDesk, CRM e WhatsApp com IA, usada por 1000+ pessoas em 12 empresas. Site: https://stratustelecom.com.br.
+- [Adaptworks](https://castrogusttavo.com.br/works/adaptworks): empresa anterior. Plataforma de uma consultoria de treinamentos SAFe com 7.000+ usuários diários. Site: https://adapt.works.
 
 ## Projetos
 
 - [Nexo](https://castrogusttavo.com.br/projects/nexo): produto SaaS de gestão de projetos e conhecimento, construído e operado por mim. O case conta cinco incidentes reais de produção. Produto em https://nexopm.com e código em https://github.com/castrogusttavo/nexo.
-- [AppSec - LPA2v](https://castrogusttavo.com.br/projects/lpa2v-appsec): cluster de neurônios paraconsistentes para triagem de achados de SAST, SCA e DAST. Código em https://github.com/castrogusttavo/lpa2v-appsec.
+- [LPA2v-AppSec](https://castrogusttavo.com.br/projects/lpa2v-appsec): cluster de neurônios paraconsistentes para triagem de achados de SAST, SCA e DAST. Código em https://github.com/castrogusttavo/lpa2v-appsec.
+- [GHP](https://castrogusttavo.com.br/projects/ghp): framework em Go que compila templates no estilo PHP em handlers HTTP. Projeto open-source feito em equipe. Código em https://github.com/GHP-GoLang-Framework/ghp.
 
 ## Stack
 

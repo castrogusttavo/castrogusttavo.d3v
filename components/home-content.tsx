@@ -107,6 +107,10 @@ export function HomeContent({
               ) : null}
             </p>
             <p>
+              Trabalho com backend há mais de 3 anos, moro em São Paulo e aceito
+              vaga remota.
+            </p>
+            <p>
               Se você está contratando para uma vaga de backend e acha que eu me
               encaixo, estou aberto. Vamos conversar.
             </p>
