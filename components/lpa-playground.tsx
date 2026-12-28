@@ -1,8 +1,19 @@
 "use client";
 
+import {
+  SegmentedControl,
+  SegmentedControlIndicator,
+  SegmentedControlItem,
+} from "@ui-sdk/react/segmented-control";
+import {
+  Slider,
+  SliderControl,
+  SliderIndicator,
+  SliderThumb,
+  SliderTrack,
+} from "@ui-sdk/react/slider";
+import { Switch, SwitchThumb } from "@ui-sdk/react/switch";
 import { useState } from "react";
-
-import { Graph, GraphBody, GraphRule } from "@/components/ui/graph-frame";
 import {
   type Context,
   certainty,
@@ -13,7 +24,6 @@ import {
   type ParaClass,
   PRESETS,
 } from "@/lib/lpa";
-import { cn } from "@/lib/utils";
 
 const CLASS_LABEL: Record<ParaClass, string> = {
   normal: "normal",
@@ -37,56 +47,54 @@ const CONTEXT: { key: keyof Context; label: string }[] = [
 
 const fmt = (value: number) => value.toFixed(2).replace(".", ",");
 
-function Slider({
-  label,
+function EvidenceSlider({
+  name,
+  symbol,
   value,
   onChange,
 }: {
-  label: string;
+  name: string;
+  symbol: string;
   value: number;
   onChange: (value: number) => void;
 }) {
   return (
-    <label className="flex items-center gap-3">
-      <span className="w-4 text-graph-muted">{label}</span>
-      <input
-        aria-label={label}
-        className="h-4 min-w-0 flex-1 accent-graph-accent"
+    <div className="flex items-center gap-3">
+      <span className="w-4 text-muted-foreground">{symbol}</span>
+      <Slider
+        className="min-w-0 flex-1"
         max={1}
         min={0}
-        onChange={(event) => onChange(Number(event.target.value))}
+        onValueChange={(next) => onChange(next as number)}
         step={0.01}
-        type="range"
         value={value}
-      />
+      >
+        <SliderControl>
+          <SliderTrack>
+            <SliderIndicator />
+            <SliderThumb aria-label={`${name} ${symbol}`} />
+          </SliderTrack>
+        </SliderControl>
+      </Slider>
       <span className="w-10 text-right tabular-nums">{fmt(value)}</span>
-    </label>
+    </div>
   );
 }
 
 function Verdict({
   label,
   value,
-  strong,
   note,
 }: {
   label: string;
   value: ParaClass;
-  strong: boolean;
   note?: string;
 }) {
   return (
     <div className="flex flex-col gap-1">
-      <span className="text-graph-muted">{label}</span>
-      <span
-        className={cn(
-          "text-xl",
-          strong ? "text-graph-accent" : "text-foreground",
-        )}
-      >
-        {CLASS_LABEL[value]}
-      </span>
-      {note ? <span className="text-xs text-graph-accent">{note}</span> : null}
+      <span className="text-muted-foreground">{label}</span>
+      <span className="text-xl font-medium">{CLASS_LABEL[value]}</span>
+      {note ? <span className="text-xs">{note}</span> : null}
     </div>
   );
 }
@@ -122,101 +130,90 @@ export function LpaPlayground() {
   }
 
   return (
-    <Graph title="PLAYGROUND · LPA2v">
-      <GraphBody className="flex flex-col gap-6">
-        <div className="flex flex-wrap gap-2">
-          {PRESETS.map((item) => (
-            <button
-              className={cn(
-                "border border-dashed border-graph-frame px-2 py-1 text-xs",
-                item.id === presetId
-                  ? "text-graph-accent"
-                  : "text-graph-muted hover:text-foreground",
-              )}
-              key={item.id}
-              onClick={() => pick(item.id)}
-              type="button"
+    <div className="flex min-w-0 flex-col gap-6 border border-(--ui-border) p-4 text-sm">
+      <SegmentedControl
+        aria-label="Cenário"
+        className="max-w-full flex-wrap"
+        onValueChange={(value) => pick(value as string)}
+        value={presetId}
+      >
+        <SegmentedControlIndicator className="[&:not([data-visible])]:hidden" />
+        {PRESETS.map((item) => (
+          <SegmentedControlItem key={item.id} value={item.id}>
+            {item.label}
+          </SegmentedControlItem>
+        ))}
+      </SegmentedControl>
+      <p className="min-h-10 text-muted-foreground">
+        {preset?.description ?? "Ajuste manual: mexa nos controles abaixo."}
+      </p>
+
+      <div className="flex flex-col gap-5">
+        {DETECTORS.map(({ key, label }) => (
+          <fieldset className="flex flex-col gap-2" key={key}>
+            <legend className="mb-1 font-medium">{label}</legend>
+            <EvidenceSlider
+              name={label}
+              onChange={(value) => setEvidence(key, "mu", value)}
+              symbol="μ"
+              value={detectors[key].mu}
+            />
+            <EvidenceSlider
+              name={label}
+              onChange={(value) => setEvidence(key, "lambda", value)}
+              symbol="λ"
+              value={detectors[key].lambda}
+            />
+          </fieldset>
+        ))}
+      </div>
+
+      <div className="flex flex-wrap gap-x-5 gap-y-2">
+        {CONTEXT.map(({ key, label }) => (
+          // biome-ignore lint/a11y/noLabelWithoutControl: o Switch do ui-sdk é o controle
+          <label className="flex items-center gap-2" key={key}>
+            <Switch
+              checked={context[key]}
+              onCheckedChange={(checked) => {
+                setPresetId("");
+                setContext((current) => ({ ...current, [key]: checked }));
+              }}
             >
-              {item.label}
-            </button>
-          ))}
-        </div>
-        <p className="min-h-10 text-graph-muted">
-          {preset?.description ?? "Ajuste manual: mexa nos controles abaixo."}
-        </p>
+              <SwitchThumb />
+            </Switch>
+            <span className="text-muted-foreground">{label}</span>
+          </label>
+        ))}
+      </div>
 
-        <div className="flex flex-col gap-5">
-          {DETECTORS.map(({ key, label }) => (
-            <fieldset className="flex flex-col gap-2" key={key}>
-              <legend className="mb-1 text-foreground">{label}</legend>
-              <Slider
-                label="μ"
-                onChange={(value) => setEvidence(key, "mu", value)}
-                value={detectors[key].mu}
-              />
-              <Slider
-                label="λ"
-                onChange={(value) => setEvidence(key, "lambda", value)}
-                value={detectors[key].lambda}
-              />
-            </fieldset>
-          ))}
-        </div>
+      <div className="grid grid-cols-2 gap-6 border-t border-(--ui-border) pt-6">
+        <Verdict label="média ponderada de tudo" value={result.naive} />
+        <Verdict
+          label="cluster LPA2v"
+          note={differs ? "a média não viu" : undefined}
+          value={result.cluster}
+        />
+      </div>
 
-        <div className="flex flex-wrap gap-x-5 gap-y-2">
-          {CONTEXT.map(({ key, label }) => (
-            <label className="flex items-center gap-2" key={key}>
-              <input
-                checked={context[key]}
-                className="accent-graph-accent"
-                onChange={(event) => {
-                  setPresetId("");
-                  setContext((current) => ({
-                    ...current,
-                    [key]: event.target.checked,
-                  }));
-                }}
-                type="checkbox"
-              />
-              <span className="text-graph-muted">{label}</span>
-            </label>
-          ))}
-        </div>
+      <dl className="grid grid-cols-[1fr_auto] gap-x-6 gap-y-1 tabular-nums">
+        <dt className="text-muted-foreground">média: certeza (μ − λ)</dt>
+        <dd>{fmt(certainty(mean))}</dd>
+        <dt className="text-muted-foreground">
+          média: contradição (μ + λ − 1)
+        </dt>
+        <dd>{fmt(contradiction(mean))}</dd>
+        <dt className="text-muted-foreground">
+          extremos: contradição (maior μ, maior λ)
+        </dt>
+        <dd className={differs ? "font-medium" : undefined}>
+          {fmt(contradiction(result.extremes))}
+        </dd>
+      </dl>
 
-        <GraphRule />
-
-        <div className="grid grid-cols-2 gap-6">
-          <Verdict
-            label="média ponderada de tudo"
-            strong={result.naive === "inconsistente"}
-            value={result.naive}
-          />
-          <Verdict
-            label="cluster LPA2v"
-            note={differs ? "a média não viu" : undefined}
-            strong={result.cluster === "inconsistente"}
-            value={result.cluster}
-          />
-        </div>
-
-        <dl className="grid grid-cols-[1fr_auto] gap-x-6 gap-y-1 tabular-nums">
-          <dt className="text-graph-muted">média: certeza (μ − λ)</dt>
-          <dd>{fmt(certainty(mean))}</dd>
-          <dt className="text-graph-muted">média: contradição (μ + λ − 1)</dt>
-          <dd>{fmt(contradiction(mean))}</dd>
-          <dt className="text-graph-muted">
-            extremos: contradição (maior μ, maior λ)
-          </dt>
-          <dd className={differs ? "text-graph-accent" : undefined}>
-            {fmt(contradiction(result.extremes))}
-          </dd>
-        </dl>
-
-        <p className="text-xs text-graph-muted">
-          Sem a janela de persistência de 3 scans: os presets aproximam os
-          cenários, não os reproduzem.
-        </p>
-      </GraphBody>
-    </Graph>
+      <p className="text-xs text-muted-foreground">
+        Sem a janela de persistência de 3 scans: os presets aproximam os
+        cenários, não os reproduzem.
+      </p>
+    </div>
   );
 }
