@@ -284,3 +284,44 @@
     transition-property: opacity;
   }
 }
+
+/*
+ * Destaque de texto do blog (`components/highlight.tsx`): fundo branco que cresce.
+ * São três camadas: a letra escura e o fundo crescem juntos sobre a letra clara.
+ */
+mark[data-highlight] {
+  color: transparent;
+  padding-inline: 0.2em;
+  background-color: transparent;
+  background-image:
+    linear-gradient(var(--background), var(--background)),
+    linear-gradient(var(--foreground), var(--foreground)),
+    linear-gradient(var(--muted-foreground), var(--muted-foreground));
+  background-repeat: no-repeat;
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%;
+  background-clip: text, border-box, text;
+}
+
+/* Sem JavaScript ou com movimento reduzido, o destaque já aparece pronto. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  mark[data-highlight] {
+    transition: background-size 700ms ease-out;
+  }
+
+  mark[data-highlight]:not([data-on]) {
+    background-size:
+      0% 100%,
+      0% 100%,
+      100% 100%;
+  }
+}
+
+@media (forced-colors: active) {
+  mark[data-highlight] {
+    color: MarkText;
+    background: Mark;
+  }
+}

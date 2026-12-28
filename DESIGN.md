@@ -43,6 +43,10 @@ Recrutador técnico, engenheiro e banca. pt-BR, frases curtas e diretas. A prosa
 
 - 2026-12-27: sem mdxcn nas páginas de projeto; Destaques e Feitos são texto, no formato XYZ.
 
+- 2026-12-27: posts do blog em MDX (`content/blog`), estilizados em `mdx-components.tsx` sem o plugin typography, com coluna `max-w-160` e avatar fixo que volta para `/blog`.
+
+- 2026-12-27: destaque de texto (`components/highlight.tsx`) com fundo `--foreground` e letra `--background`, cantos retos, crescendo da esquerda, um depois do outro; pronto e parado com movimento reduzido ou sem JavaScript.
+
 ## Open questions
 
 - Em qual página a tabela vai aparecer, e com quais dados?
