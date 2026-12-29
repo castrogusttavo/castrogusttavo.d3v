@@ -31,7 +31,7 @@ const links = [
 
 // O rodapé acompanha a largura da coluna de cada página.
 function widthFor(pathname: string) {
-  if (pathname === "/" || pathname === "/blog") return "max-w-120 md:px-0";
+  if (["/", "/blog", "/skills"].includes(pathname)) return "max-w-120 md:px-0";
   return pathname.startsWith("/blog/") ? "max-w-160" : "max-w-240";
 }
 

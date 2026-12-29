@@ -7,6 +7,7 @@ import {
   NewsIcon,
   NotepadTextIcon,
   Search01Icon,
+  ToolsIcon,
   ZoomIcon,
 } from "@hugeicons-pro/core-stroke-sharp";
 import {
@@ -85,6 +86,12 @@ export function CommandDialog() {
       label: "Blog",
       icon: NewsIcon,
       href: "/blog",
+    },
+    {
+      value: "skills",
+      label: "Skills",
+      icon: ToolsIcon,
+      href: "/skills",
     },
   ];
 
