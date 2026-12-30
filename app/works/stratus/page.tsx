@@ -57,6 +57,16 @@ const highlights = [
       "No modo Build, a Steel AI propõe a mudança e só executa depois que você confirma.",
   },
   {
+    title: "Um agente de IA pra cada pessoa",
+    description:
+      "Cada um cria o seu, com nome, instruções e rotinas. Ele só faz o que você tem permissão pra fazer.",
+  },
+  {
+    title: "Áudio que vira texto",
+    description:
+      "Os áudios do WhatsApp são transcritos, e dá pra ler a conversa sem dar play.",
+  },
+  {
     title: "Busca em tudo",
     description:
       "Com Ctrl+K você procura em todos os módulos, com o mais relevante primeiro.",
@@ -145,6 +155,18 @@ export default function StratusPage() {
             da conversa (os tokens).
           </Step>
           <Step>
+            Os agentes de IA não apagam nada nem mandam mensagem pra cliente sem
+            uma pessoa confirmar. E, nas consultas da IA, o próprio banco só
+            mostra os dados da empresa em que ela está (usuário restrito e RLS
+            no PostgreSQL).
+          </Step>
+          <Step>
+            A IA achava a informação certa, mas só recebia um pedaço dela.
+            Ajustei a busca e passei a mandar o trecho inteiro: as respostas
+            certas foram de 34% pra 94%, num teste com 99 perguntas sobre uma
+            empresa fictícia (busca híbrida com pgvector).
+          </Step>
+          <Step>
             A busca demorava de 5 a 7 segundos. No app novo, responde em cerca
             de 700 ms, uns 88% mais rápido. Redesenhei os índices e usei a busca
             nativa do PostgreSQL (full-text search).
@@ -156,13 +178,14 @@ export default function StratusPage() {
           </Step>
           <Step>
             Mudança aprovada nos testes vira versão nova sozinha, sem ninguém
-            publicar na mão. Foram 133 nas primeiras 14 semanas do Steel (um
+            publicar na mão. Foram 133 nas primeiras 14 semanas do Steel, e o
+            caminho da aprovação até o ar caiu de uns 36 pra 8 minutos (um
             release a cada CI verde na main).
           </Step>
           <Step>
-            Os testes automáticos cobriam 0% do código e hoje cobrem 98%. Se
-            cair abaixo de 95%, a mudança é barrada (unit, integração e e2e no
-            CI).
+            Os testes automáticos cobriam 0% da lógica do sistema e hoje cobrem
+            94%. A maior parte roda antes de cada versão sair, e o resto toda
+            noite (unit e integração no CI, e2e e cobertura à noite).
           </Step>
           <Step>
             As versões novas pararam de sair porque faltava memória no servidor
@@ -200,7 +223,7 @@ export default function StratusPage() {
             BullMQ
           </Detail>
           <Detail label="Escala">
-            1.269 rotas de API, 2.739 arquivos de teste e 74 decisões de
+            1.284 rotas de API, 2.538 arquivos de teste e 107 decisões de
             arquitetura documentadas
           </Detail>
         </DetailList>
