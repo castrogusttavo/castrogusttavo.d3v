@@ -108,18 +108,6 @@ export default function NexoPage() {
         className="h-auto w-full border border-(--ui-border)"
       />
 
-      <ProjectSection label="Atividade">
-        <div className="min-w-0">
-          <Suspense fallback={<GitHubContributionsFallback />}>
-            <GitHubContributions
-              contributions={getRepoCommits(REPO)}
-              githubUrl={`https://github.com/${REPO}/commits`}
-              className="mx-0 py-0"
-            />
-          </Suspense>
-        </div>
-      </ProjectSection>
-
       <ProjectSection label="Visão geral">
         <Prose>
           <p>
@@ -183,6 +171,18 @@ export default function NexoPage() {
             </Feature>
           ))}
         </FeatureGrid>
+      </ProjectSection>
+
+      <ProjectSection label="Atividade">
+        <div className="min-w-0">
+          <Suspense fallback={<GitHubContributionsFallback />}>
+            <GitHubContributions
+              contributions={getRepoCommits(REPO)}
+              githubUrl={`https://github.com/${REPO}/commits`}
+              className="mx-0 py-0"
+            />
+          </Suspense>
+        </div>
       </ProjectSection>
 
       <ProjectSection label="Ficha">

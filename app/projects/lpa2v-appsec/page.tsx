@@ -105,18 +105,6 @@ export default function Lpa2vAppsecPage() {
         </ProjectAction>
       </ProjectHeader>
 
-      <ProjectSection label="Atividade">
-        <div className="min-w-0">
-          <Suspense fallback={<GitHubContributionsFallback />}>
-            <GitHubContributions
-              contributions={getRepoCommits(REPO)}
-              githubUrl={`https://github.com/${REPO}/commits`}
-              className="mx-0 py-0"
-            />
-          </Suspense>
-        </div>
-      </ProjectSection>
-
       <ProjectSection label="Visão geral">
         <Prose>
           <p>
@@ -134,6 +122,10 @@ export default function Lpa2vAppsecPage() {
             normal, atenção, degradação, crítico ou inconsistente.
           </p>
         </Prose>
+      </ProjectSection>
+
+      <ProjectSection label="Playground">
+        <LpaPlayground />
       </ProjectSection>
 
       <ProjectSection label="Feitos">
@@ -166,12 +158,20 @@ export default function Lpa2vAppsecPage() {
         </FeatureGrid>
       </ProjectSection>
 
-      <ProjectSection label="Playground">
-        <LpaPlayground />
-      </ProjectSection>
-
       <ProjectSection label="Rodar local">
         <CodeBlock code={setup} />
+      </ProjectSection>
+
+      <ProjectSection label="Atividade">
+        <div className="min-w-0">
+          <Suspense fallback={<GitHubContributionsFallback />}>
+            <GitHubContributions
+              contributions={getRepoCommits(REPO)}
+              githubUrl={`https://github.com/${REPO}/commits`}
+              className="mx-0 py-0"
+            />
+          </Suspense>
+        </div>
       </ProjectSection>
 
       <ProjectSection label="Ficha">

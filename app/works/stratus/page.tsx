@@ -114,17 +114,6 @@ export default function StratusPage() {
         </ProjectAction>
       </ProjectHeader>
 
-      <ProjectSection label="Atividade">
-        <div className="min-w-0">
-          <Suspense fallback={<GitHubContributionsFallback />}>
-            <GitHubContributions
-              contributions={getRepoCommits(REPO)}
-              className="mx-0 py-0"
-            />
-          </Suspense>
-        </div>
-      </ProjectSection>
-
       <ProjectSection label="Visão geral">
         <Prose>
           <p>
@@ -209,6 +198,17 @@ export default function StratusPage() {
             </Feature>
           ))}
         </FeatureGrid>
+      </ProjectSection>
+
+      <ProjectSection label="Atividade">
+        <div className="min-w-0">
+          <Suspense fallback={<GitHubContributionsFallback />}>
+            <GitHubContributions
+              contributions={getRepoCommits(REPO)}
+              className="mx-0 py-0"
+            />
+          </Suspense>
+        </div>
       </ProjectSection>
 
       <ProjectSection label="Ficha">
