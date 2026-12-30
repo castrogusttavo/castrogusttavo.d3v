@@ -119,7 +119,7 @@ export default function AdaptworksPage() {
             O time de Marketing pesquisou por alguns meses, mediu e mostrou pra
             gente: as pessoas desistiam na página da certificação. No começo,
             parecia só visual ruim. Mas também faltava informação, e alguns
-            processos eram lentos e cheios de fricção.
+            processos eram lentos e tinham fricção.
           </p>
           <p>
             A Adaptworks é uma consultoria de treinamentos Lean-Agile, pioneira

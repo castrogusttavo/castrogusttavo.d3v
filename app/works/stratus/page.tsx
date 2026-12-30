@@ -135,8 +135,8 @@ export default function StratusPage() {
           <p>
             Na Adaptworks, eu era parte de uma equipe de 8 pessoas. Aqui, lidero
             um software completo sozinho, usado por 1000+ pessoas em 12
-            empresas. É intrigante, e o meu maior medo é causar dano financeiro
-            aos clientes.
+            empresas. É intrigante, e o meu medo é causar dano financeiro aos
+            clientes.
           </p>
         </Prose>
       </ProjectSection>
