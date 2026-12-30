@@ -177,7 +177,6 @@ export default function Lpa2vAppsecPage() {
       <ProjectSection label="Ficha">
         <DetailList>
           <Detail label="Período">2026</Detail>
-          <Detail label="Cargo">Projeto próprio</Detail>
           <Detail label="Stack">TypeScript e Python</Detail>
           <Detail label="Escala">
             559 achados reais, 5 aplicações e 12 cenários

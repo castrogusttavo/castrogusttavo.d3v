@@ -175,7 +175,6 @@ export default function GhpPage() {
       <ProjectSection label="Ficha">
         <DetailList>
           <Detail label="Período">Ago 2026 – atual</Detail>
-          <Detail label="Cargo">Contribuidor</Detail>
           <Detail label="Stack">Go e net/http</Detail>
           <Detail label="Licença">MIT</Detail>
         </DetailList>

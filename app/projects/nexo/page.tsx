@@ -188,7 +188,6 @@ export default function NexoPage() {
       <ProjectSection label="Ficha">
         <DetailList>
           <Detail label="Período">2026</Detail>
-          <Detail label="Cargo">Projeto próprio</Detail>
           <Detail label="Stack">
             Next.js, React, TypeScript, Prisma, PostgreSQL, Redis e BullMQ
           </Detail>
