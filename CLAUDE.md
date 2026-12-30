@@ -13,8 +13,8 @@ Guia para escrever e montar os cases (`app/works/*`), o sobre mim e qualquer out
 - Origem dos outros números do Stratus, conferidos em 2026-12-30 na `origin/main` do Steel (refaça a conta antes de atualizar a página):
   - Ficha: `route.ts` dentro de `app/api`, arquivos `.test.*` e ADRs numeradas em `docs/adr`.
   - Cobertura de 94%: job "Coverage Report" do `nightly.yml`. Os antigos 98% e o piso de 95% não valem mais: o piso é 70% e roda à noite (ADR 0088). Não escreva "de 0%": o repositório do Steel já nasceu com 113 arquivos de teste, herdados do Nexo.
-  - Busca de 5–7 s pra ~700 ms: compara o painel antigo em PHP e MariaDB com o app novo. Vem do Gusttavo, não há medição nos documentos do Steel.
-  - De 36 pra 8 minutos: mediana entre o início do CI na `main` e o fim do `cd.yml`, só entregas com sucesso, antes (127) e depois (14) de 2026-12-29 12:10. A queda veio da reorganização dos quality gates no CI/CD (ADR 0088, confirmado pelo Gusttavo). A ADR cita 55 min de mediana antes, sem dizer o período; a página usa a nossa conta, que é menor e dá pra refazer. A amostra do depois é pequena: meça de novo.
+  - Busca de 5–7 s pra ~700 ms: compara o painel antigo em PHP e MariaDB com o app novo. Medido pelo Gusttavo (confirmado em 2026-12-30); a medição não está nos documentos do Steel.
+  - De 55 pra 8 minutos, do push na `main` até a homologação: os 55 são a mediana da ADR 0088, por decisão do Gusttavo (a nossa conta, em 127 entregas desde 2026-11-14, deu 36). Os 8 são a mediana entre o início do CI na `main` e o fim do `cd.yml`, em 14 entregas com sucesso depois de 2026-12-29 12:10. A amostra do depois é pequena: meça de novo. A queda veio da reorganização dos quality gates no CI/CD.
   - 1000+ pessoas em 12 empresas: vem do Gusttavo, confirmado em 2026-12-30. Não dá pra conferir pelo código.
   - De 34% pra 94% de respostas certas: ADR 0105, com base fictícia. A página precisa dizer que o teste é fictício.
 

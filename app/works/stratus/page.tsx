@@ -182,7 +182,7 @@ export default function StratusPage() {
             release a cada CI verde na main).
           </Step>
           <Step>
-            Uma mudança aprovada levava uns 36 minutos pra chegar no ar, porque
+            Uma mudança aprovada levava uns 55 minutos pra chegar no ar, porque
             as mesmas checagens se repetiam no caminho. Reorganizei pra cada uma
             rodar uma vez só, e caiu pra 8 minutos (quality gates em estágios no
             CI/CD).
