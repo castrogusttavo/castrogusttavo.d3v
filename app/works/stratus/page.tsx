@@ -178,20 +178,19 @@ export default function StratusPage() {
           </Step>
           <Step>
             Mudança aprovada nos testes vira versão nova sozinha, sem ninguém
-            publicar na mão. Foram 133 nas primeiras 14 semanas do Steel, e o
-            caminho da aprovação até o ar caiu de uns 36 pra 8 minutos (um
+            publicar na mão. Foram 133 nas primeiras 14 semanas do Steel (um
             release a cada CI verde na main).
+          </Step>
+          <Step>
+            Uma mudança aprovada levava uns 36 minutos pra chegar no ar, porque
+            as mesmas checagens se repetiam no caminho. Reorganizei pra cada uma
+            rodar uma vez só, e caiu pra 8 minutos (quality gates em estágios no
+            CI/CD).
           </Step>
           <Step>
             Os testes automáticos cobriam 0% da lógica do sistema e hoje cobrem
             94%. A maior parte roda antes de cada versão sair, e o resto toda
             noite (unit e integração no CI, e2e e cobertura à noite).
-          </Step>
-          <Step>
-            As versões novas pararam de sair porque faltava memória no servidor
-            pra montar cada uma. Destravei levando essa etapa pra outra máquina,
-            e o servidor só baixa o resultado pronto (build da imagem num runner
-            de 16 GB).
           </Step>
           <Step>
             Documentei o produto em 150 páginas públicas, pra quem usa e pra

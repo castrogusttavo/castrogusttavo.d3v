@@ -13,7 +13,8 @@ Guia para escrever e montar os cases (`app/works/*`), o sobre mim e qualquer out
 - Origem dos outros números do Stratus, conferidos em 2026-12-30 na `origin/main` do Steel (refaça a conta antes de atualizar a página):
   - Ficha: `route.ts` dentro de `app/api`, arquivos `.test.*` e ADRs numeradas em `docs/adr`.
   - Cobertura de 94%: job "Coverage Report" do `nightly.yml`. Os antigos 98% e o piso de 95% não valem mais: o piso é 70% e roda à noite (ADR 0088).
-  - De 36 pra 8 minutos: mediana entre o início do CI na `main` e o fim do `cd.yml`, só entregas com sucesso, antes (127) e depois (14) de 2026-12-29 12:10. A amostra do depois é pequena: meça de novo.
+  - De 36 pra 8 minutos: mediana entre o início do CI na `main` e o fim do `cd.yml`, só entregas com sucesso, antes (127) e depois (14) de 2026-12-29 12:10. A queda veio da reorganização dos quality gates no CI/CD (ADR 0088, confirmado pelo Gusttavo). A amostra do depois é pequena: meça de novo.
+  - 1000+ pessoas em 12 empresas: vem do Gusttavo, confirmado em 2026-12-30. Não dá pra conferir pelo código.
   - De 34% pra 94% de respostas certas: ADR 0105, com base fictícia. A página precisa dizer que o teste é fictício.
 
 ## Estrutura de um case
