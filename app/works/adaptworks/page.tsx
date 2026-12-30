@@ -23,6 +23,7 @@ import {
   Step,
   StepList,
 } from "@/components/project-page";
+import { type Period, WorkPeriod, WorkTenure } from "@/components/work-period";
 import { pageMetadata } from "@/lib/metadata";
 import { PageJsonLd, PERSON_ID } from "../../json-ld";
 
@@ -33,6 +34,8 @@ export const metadata: Metadata = pageMetadata({
   path: "/works/adaptworks",
   ownImage: true,
 });
+
+const PERIOD: Period = { start: "2024-01", end: "2024-12" };
 
 // O antes x depois aparece sozinho quando este arquivo existir.
 const BEFORE = "/works/adaptworks/antes.webp";
@@ -82,7 +85,10 @@ export default function AdaptworksPage() {
       />
       <ProjectHeader>
         <div>
-          <ProjectTitle>Adaptworks</ProjectTitle>
+          <div className="flex flex-wrap items-baseline gap-x-2">
+            <ProjectTitle>Adaptworks</ProjectTitle>
+            <WorkTenure {...PERIOD} />
+          </div>
           <ProjectLead>
             Encontre, entenda e compre o seu treinamento SAFe.
           </ProjectLead>
@@ -167,7 +173,9 @@ export default function AdaptworksPage() {
 
       <ProjectSection label="Ficha">
         <DetailList>
-          <Detail label="Período">Jan 2024 – Dez 2024</Detail>
+          <Detail label="Período">
+            <WorkPeriod {...PERIOD} />
+          </Detail>
           <Detail label="Cargo">Programador Frontend</Detail>
           <Detail label="Stack">
             JavaScript, .NET Framework, ASP.NET Razor

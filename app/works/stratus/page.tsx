@@ -23,6 +23,7 @@ import {
   Step,
   StepList,
 } from "@/components/project-page";
+import { type Period, WorkPeriod, WorkTenure } from "@/components/work-period";
 import { getRepoCommits } from "@/lib/get-repo-commits";
 import { pageMetadata } from "@/lib/metadata";
 import { PageJsonLd, PERSON_ID } from "../../json-ld";
@@ -34,6 +35,8 @@ export const metadata: Metadata = pageMetadata({
   path: "/works/stratus",
   ownImage: true,
 });
+
+const PERIOD: Period = { start: "2025-02" };
 
 const REPO = "steel-so/steel";
 
@@ -88,7 +91,10 @@ export default function StratusPage() {
       />
       <ProjectHeader>
         <div>
-          <ProjectTitle>Stratus - Steel</ProjectTitle>
+          <div className="flex flex-wrap items-baseline gap-x-2">
+            <ProjectTitle>Stratus - Steel</ProjectTitle>
+            <WorkTenure {...PERIOD} />
+          </div>
           <ProjectLead>
             Atenda, venda e converse com o cliente num lugar só, com IA.
           </ProjectLead>
@@ -178,7 +184,9 @@ export default function StratusPage() {
 
       <ProjectSection label="Ficha">
         <DetailList>
-          <Detail label="Período">Fev 2025 – atual</Detail>
+          <Detail label="Período">
+            <WorkPeriod {...PERIOD} />
+          </Detail>
           <Detail label="Cargo">Engenheiro Backend</Detail>
           <Detail label="Stack">
             Next.js 16, React 19, TypeScript, PostgreSQL 17, Prisma 7, Redis e
