@@ -143,26 +143,33 @@ export default function NexoPage() {
       <ProjectSection label="Feitos">
         <StepList className="min-w-0 space-y-4 text-base leading-7">
           <Step>
-            Voltei a excluir contas de quem já tinha criado conteúdo, corrigindo
-            12 relações sem onDelete e criando um alarme no Slack para o job que
-            desiste.
+            A exclusão de conta falhava em silêncio quando a conta já tinha
+            conteúdo criado. Corrigi, e agora chega um alerta no Slack se uma
+            exclusão desistir (eram 12 relações sem onDelete no banco).
           </Step>
           <Step>
-            Religuei a CSP e o HSTS, fora do ar por cerca de 6 meses, tirando o
-            proxy.ts do .dockerignore e criando um teste que falha se isso se
-            repetir.
+            Duas proteções de segurança do site ficaram fora do ar por cerca de
+            6 meses, sem nenhum aviso. Religuei as duas e criei um teste que
+            falha se isso se repetir (CSP e HSTS, com o proxy.ts barrado no
+            .dockerignore).
           </Step>
           <Step>
-            Fechei um vazamento de ids de workspace e de usuário no payload da
-            página, levando a checagem de acesso para onde o dado é lido.
+            Uma página podia entregar códigos internos antes de conferir se a
+            pessoa tinha acesso. Fechei isso conferindo no ponto em que o dado é
+            lido, e não só na entrada da página (ids de workspace e de usuário
+            no payload).
           </Step>
           <Step>
-            Impedi o cliente de escolher o próprio IP nos limites de login e nos
-            registros de consentimento, lendo o X-Forwarded-For pela direita.
+            Dava pra escolher o endereço de IP que o sistema usava no limite de
+            tentativas de login e nos registros de consentimento. Hoje ele vem
+            de uma parte que o visitante não controla (X-Forwarded-For lido pela
+            direita).
           </Step>
           <Step>
-            Protegi a produção de uma imagem retirada do ar, trocando a MinIO
-            por um fork mantido e fixado numa versão.
+            O programa que guarda os arquivos do Nexo foi tirado do ar por quem
+            publicava, e a produção rodava uma cópia que não dava mais pra
+            baixar. Troquei por uma alternativa mantida, presa numa versão (da
+            MinIO pro Silo).
           </Step>
         </StepList>
       </ProjectSection>

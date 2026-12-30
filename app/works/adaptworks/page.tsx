@@ -149,9 +149,9 @@ export default function AdaptworksPage() {
             contato.
           </Step>
           <Step>
-            Acabei com as inconsistências que faziam o pagamento recusar
-            descontos, reconstruindo os componentes em .NET Framework, Razor e
-            MVVM.
+            Na hora de pagar, alguns descontos eram recusados por
+            inconsistências no site. Acabei com elas reconstruindo os
+            componentes (.NET Framework, Razor e MVVM).
           </Step>
           <Step>
             Melhorei o posicionamento orgânico do site institucional com HTML

@@ -139,34 +139,41 @@ export default function StratusPage() {
       <ProjectSection label="Feitos">
         <StepList className="min-w-0 space-y-4 text-base leading-7">
           <Step>
-            Acabei com o bloqueio da IA depois de uma ou duas perguntas, cada
-            uma cobrada de US$ 49 a 94 numa cota de US$ 50 por mês, cortando até
-            92% dos tokens e cobrando o preço real do modelo.
+            A IA travava depois de uma ou duas perguntas: cada uma era cobrada
+            de US$ 49 a 94, numa cota de US$ 50 por mês. Resolvi cobrando o
+            preço real do modelo e cortando até 92% do que ia pra IA no começo
+            da conversa (os tokens).
           </Step>
           <Step>
-            Levei a cobertura de testes de 0% para 98%, separando a suíte em
-            unit, integração e e2e e reprovando o CI abaixo de 95%.
+            A busca demorava de 5 a 7 segundos. No app novo, responde em cerca
+            de 700 ms, uns 88% mais rápido. Redesenhei os índices e usei a busca
+            nativa do PostgreSQL (full-text search).
           </Step>
           <Step>
-            Publiquei 133 releases nas primeiras 14 semanas do Steel, gerando
-            uma versão a cada CI verde na main.
+            Se a OpenAI ou a Anthropic cai, as respostas automáticas continuam:
+            o sistema passa sozinho pra outro modelo habilitado (failover com
+            circuit breaker em Redis).
           </Step>
           <Step>
-            No app novo, reduzi em cerca de 88% o tempo médio de busca, de 5–7 s
-            para ~700 ms, com PostgreSQL, índices redesenhados e full-text
-            search nativo.
+            Mudança aprovada nos testes vira versão nova sozinha, sem ninguém
+            publicar na mão. Foram 133 nas primeiras 14 semanas do Steel (um
+            release a cada CI verde na main).
           </Step>
           <Step>
-            Mantive as respostas automáticas funcionando quando um provedor cai,
-            com failover entre OpenAI e Anthropic e um circuit breaker em Redis.
+            Os testes automáticos cobriam 0% do código e hoje cobrem 98%. Se
+            cair abaixo de 95%, a mudança é barrada (unit, integração e e2e no
+            CI).
           </Step>
           <Step>
-            Destravei a publicação, parada porque o build estourava a memória do
-            servidor, movendo o build da imagem para um runner de 16 GB.
+            As versões novas pararam de sair porque faltava memória no servidor
+            pra montar cada uma. Destravei levando essa etapa pra outra máquina,
+            e o servidor só baixa o resultado pronto (build da imagem num runner
+            de 16 GB).
           </Step>
           <Step>
-            Documentei o produto em 150 páginas públicas, para usuários e
-            desenvolvedores, cobrindo API, CLI, SDK, webhooks e MCP.
+            Documentei o produto em 150 páginas públicas, pra quem usa e pra
+            quem quer ligar outros sistemas nele (API, CLI, SDK, webhooks e
+            MCP).
           </Step>
         </StepList>
       </ProjectSection>

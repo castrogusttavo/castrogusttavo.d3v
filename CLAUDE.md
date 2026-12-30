@@ -2,7 +2,7 @@
 
 # Cases e textos do site
 
-Guia para escrever e montar os cases (`app/works/*`), o sobre mim e qualquer outro texto do site. O leitor é quem avalia o Gusttavo: recrutador técnico, engenheiro, banca. A ideia central: se uma IA escreveu, ninguém lê. Por isso a prosa é dele.
+Guia para escrever e montar os cases (`app/works/*`), o sobre mim e qualquer outro texto do site. O leitor é quem avalia o Gusttavo: recrutador de RH, recrutador técnico, engenheiro, banca. O RH costuma ler primeiro e não programa. A ideia central: se uma IA escreveu, ninguém lê. Por isso a prosa é dele.
 
 ## Quem faz o quê
 
@@ -45,6 +45,7 @@ Os exemplos acima são ilustrativos. Na página só entra o que aconteceu de ver
 - Frases curtas e diretas. "Você" e "eu". Perguntas retóricas.
 - Opinião, não neutralidade. Diga o que acha, inclusive do que deu errado.
 - O mínimo de jargão. Se o termo não é necessário, troque.
+- Nos **Feitos** de Stratus, Nexo e Adaptworks, primeiro o problema e o que melhorou, em português comum; a técnica vem no fim, de preferência entre parênteses. LPA2v e GHP continuam técnicos, porque quem abre já é da área.
 - Escreva como se fala em pt-BR: "pra", "a gente", "tava". Referência: "lembra do login que sempre caía? resolvi de vez", e não "refatorei o login com strategy". Nada mais solto que isso ("tá", "né", "cê") sem ele pedir.
 - Parágrafos de 2 a 4 frases, no máximo 5.
 
