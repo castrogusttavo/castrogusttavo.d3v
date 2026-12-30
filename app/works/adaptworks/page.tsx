@@ -116,20 +116,23 @@ export default function AdaptworksPage() {
       <ProjectSection label="Visão geral">
         <Prose>
           <p>
+            O time de Marketing pesquisou por alguns meses, mediu e mostrou pra
+            gente: as pessoas desistiam na página da certificação. No começo,
+            parecia só visual ruim. Mas também faltava informação, e alguns
+            processos eram lentos e cheios de fricção.
+          </p>
+          <p>
             A Adaptworks é uma consultoria de treinamentos Lean-Agile, pioneira
             em SAFe no Brasil e a única parceira Government Select da Scaled
-            Agile no país. A plataforma é onde as pessoas conhecem os cursos,
-            compram e entram em contato.
+            Agile no país. Trabalhei na plataforma, onde as pessoas conhecem e
+            compram os cursos, durante o rebranding e a transformação digital da
+            empresa.
           </p>
           <p>
-            Trabalhei nela durante o rebranding e a transformação digital da
-            empresa. O problema que mais aparecia era na página da certificação:
-            o usuário desistia ali, porque não achava nem entendia as
-            informações.
-          </p>
-          <p>
-            Entrei como frontend, e a migração pro backend começou ali dentro
-            mesmo. Hoje eu cuido do backend inteiro no{" "}
+            Entrei como frontend, numa equipe de 8 pessoas. Quem me abriu o
+            caminho pro backend foi um dev sênior, que me mostrou os fluxos e me
+            deixou observar e aprender com ele. Hoje eu cuido do backend inteiro
+            no{" "}
             <Link
               href="/works/stratus"
               className="text-foreground font-medium no-underline hover:underline"

@@ -117,26 +117,37 @@ export default function StratusPage() {
       <ProjectSection label="Visão geral">
         <Prose>
           <p>
-            O Steel é a plataforma da Stratus Telecom que junta chamados, CRM e
-            WhatsApp num só lugar, com uma IA que conhece os três. É pra empresa
-            que quer atender, vender e conversar com o cliente sem espalhar isso
-            em vários sistemas.
+            No painel antigo, em PHP, uma busca levava de 5 a 7 segundos e
+            travava a sessão. O usuário não ficava esperando: ele saía da
+            plataforma.
           </p>
           <p>
-            O dia a dia fica num workspace só. A caixa de entrada reúne o que
-            chega de todos os módulos, e a busca acha um chamado, uma
-            oportunidade ou uma conversa sem você precisar lembrar onde estava.
+            Inúmeros clientes reclamavam. Mas a gente tem cliente 24/7, e uma
+            mudança grande no banco e na plataforma era complicada. Então
+            resolvi migrar pra algo moderno e performático, em TypeScript.
           </p>
           <p>
-            Cada workspace liga os módulos que usa e, se quiser, guarda os dados
-            de cada um no próprio Postgres. Hoje eu sou o único engenheiro no
-            produto, usado por 1000+ pessoas em 12 empresas.
+            Esse app novo é o Steel. Ele junta chamados, CRM e WhatsApp num só
+            lugar, com uma IA que conhece os três. Cada workspace liga os
+            módulos que usa e, se quiser, guarda os dados de cada um no próprio
+            Postgres.
+          </p>
+          <p>
+            Na Adaptworks, eu era parte de uma equipe de 8 pessoas. Aqui, lidero
+            um software completo sozinho, usado por 1000+ pessoas em 12
+            empresas. É intrigante, e o meu maior medo é causar dano financeiro
+            aos clientes.
           </p>
         </Prose>
       </ProjectSection>
 
       <ProjectSection label="Feitos">
         <StepList className="min-w-0 space-y-4 text-base leading-7">
+          <Step>
+            A busca que levava de 5 a 7 segundos responde em cerca de 700 ms no
+            app novo, uns 88% mais rápido. Redesenhei os índices e usei a busca
+            nativa do PostgreSQL (full-text search).
+          </Step>
           <Step>
             A IA travava depois de uma ou duas perguntas: cada uma era cobrada
             de US$ 49 a 94, numa cota de US$ 50 por mês. Resolvi cobrando o
@@ -154,11 +165,6 @@ export default function StratusPage() {
             Ajustei a busca e passei a mandar o trecho inteiro: as respostas
             certas foram de 34% pra 94%, num teste com 99 perguntas sobre uma
             empresa fictícia (busca híbrida com pgvector).
-          </Step>
-          <Step>
-            No painel antigo, a busca demorava de 5 a 7 segundos. No app novo,
-            responde em cerca de 700 ms, uns 88% mais rápido. Redesenhei os
-            índices e usei a busca nativa do PostgreSQL (full-text search).
           </Step>
           <Step>
             Se a OpenAI ou a Anthropic cai, as respostas automáticas continuam:

@@ -111,19 +111,20 @@ export default function NexoPage() {
       <ProjectSection label="Visão geral">
         <Prose>
           <p>
-            O Nexo é uma plataforma de gestão de projetos e conhecimento para
-            times e agentes de IA: issues, ciclos, wiki e documentação no mesmo
-            lugar.
+            Por cerca de 6 meses, duas proteções de segurança do Nexo ficaram
+            fora do ar, sem nenhum aviso. Num software feito pra empresas, foi o
+            incidente que mais me deu frio na barriga.
           </p>
           <p>
-            Eu construo e opero tudo sozinho, do banco ao deploy. É o projeto em
-            que mais estou aprendendo backend, infraestrutura, observabilidade e
-            arquitetura.
+            O Nexo é uma plataforma de gestão de projetos e conhecimento para
+            times e agentes de IA: issues, ciclos, wiki e documentação no mesmo
+            lugar. Eu construo e opero tudo sozinho, do banco ao deploy.
           </p>
           <p>
             Ainda não tem cliente, então os incidentes daqui não afetaram
-            ninguém de verdade. Mas todos aconteceram, quase todos em produção,
-            e cada um virou um teste, um alarme ou uma decisão.
+            ninguém de verdade. Mesmo assim, escrevi um postmortem de cada um:
+            pra aprender e pra começar uma cultura que vai facilitar os
+            processos no futuro.
           </p>
         </Prose>
       </ProjectSection>
@@ -131,15 +132,14 @@ export default function NexoPage() {
       <ProjectSection label="Feitos">
         <StepList className="min-w-0 space-y-4 text-base leading-7">
           <Step>
+            Religuei as duas proteções de segurança que tinham ficado fora do ar
+            e criei um teste que falha se isso se repetir (CSP e HSTS, com o
+            proxy.ts barrado no .dockerignore).
+          </Step>
+          <Step>
             A exclusão de conta falhava em silêncio quando a conta já tinha
             conteúdo criado. Corrigi, e agora chega um alerta no Slack se uma
             exclusão desistir (eram 12 relações sem onDelete no banco).
-          </Step>
-          <Step>
-            Duas proteções de segurança do site ficaram fora do ar por cerca de
-            6 meses, sem nenhum aviso. Religuei as duas e criei um teste que
-            falha se isso se repetir (CSP e HSTS, com o proxy.ts barrado no
-            .dockerignore).
           </Step>
           <Step>
             Uma página podia entregar códigos internos antes de conferir se a
