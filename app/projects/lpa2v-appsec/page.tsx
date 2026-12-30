@@ -136,25 +136,6 @@ export default function Lpa2vAppsecPage() {
         </Prose>
       </ProjectSection>
 
-      <ProjectSection label="Destaques">
-        <FeatureGrid>
-          {highlights.map((highlight) => (
-            <Feature key={highlight.title}>
-              <FeatureTitle>{highlight.title}</FeatureTitle>
-              <FeatureDescription>{highlight.description}</FeatureDescription>
-            </Feature>
-          ))}
-        </FeatureGrid>
-      </ProjectSection>
-
-      <ProjectSection label="Playground">
-        <LpaPlayground />
-      </ProjectSection>
-
-      <ProjectSection label="Rodar local">
-        <CodeBlock code={setup} />
-      </ProjectSection>
-
       <ProjectSection label="Feitos">
         <StepList className="min-w-0 space-y-4 text-base leading-7">
           <Step>
@@ -172,6 +153,25 @@ export default function Lpa2vAppsecPage() {
             olhando os extremos dos scanners em vez de só a média.
           </Step>
         </StepList>
+      </ProjectSection>
+
+      <ProjectSection label="Destaques">
+        <FeatureGrid>
+          {highlights.map((highlight) => (
+            <Feature key={highlight.title}>
+              <FeatureTitle>{highlight.title}</FeatureTitle>
+              <FeatureDescription>{highlight.description}</FeatureDescription>
+            </Feature>
+          ))}
+        </FeatureGrid>
+      </ProjectSection>
+
+      <ProjectSection label="Playground">
+        <LpaPlayground />
+      </ProjectSection>
+
+      <ProjectSection label="Rodar local">
+        <CodeBlock code={setup} />
       </ProjectSection>
 
       <ProjectSection label="Ficha">

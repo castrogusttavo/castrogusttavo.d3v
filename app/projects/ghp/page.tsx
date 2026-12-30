@@ -134,21 +134,6 @@ export default function GhpPage() {
         </Prose>
       </ProjectSection>
 
-      <ProjectSection label="Destaques">
-        <FeatureGrid>
-          {highlights.map((highlight) => (
-            <Feature key={highlight.title}>
-              <FeatureTitle>{highlight.title}</FeatureTitle>
-              <FeatureDescription>{highlight.description}</FeatureDescription>
-            </Feature>
-          ))}
-        </FeatureGrid>
-      </ProjectSection>
-
-      <ProjectSection label="Rodar local">
-        <CodeBlock code={setup} />
-      </ProjectSection>
-
       <ProjectSection label="Feitos">
         <StepList className="min-w-0 space-y-4 text-base leading-7">
           <Step>
@@ -170,6 +155,21 @@ export default function GhpPage() {
             snippets e testes de escopo.
           </Step>
         </StepList>
+      </ProjectSection>
+
+      <ProjectSection label="Destaques">
+        <FeatureGrid>
+          {highlights.map((highlight) => (
+            <Feature key={highlight.title}>
+              <FeatureTitle>{highlight.title}</FeatureTitle>
+              <FeatureDescription>{highlight.description}</FeatureDescription>
+            </Feature>
+          ))}
+        </FeatureGrid>
+      </ProjectSection>
+
+      <ProjectSection label="Rodar local">
+        <CodeBlock code={setup} />
       </ProjectSection>
 
       <ProjectSection label="Ficha">

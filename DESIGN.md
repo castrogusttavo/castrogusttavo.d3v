@@ -48,6 +48,7 @@ Recrutador técnico, engenheiro e banca. pt-BR, frases curtas e diretas. A prosa
 - 2026-12-27: destaque de texto (`components/highlight.tsx`) com fundo `--foreground` e letra `--background`, cantos retos, crescendo da esquerda, um depois do outro; pronto e parado com movimento reduzido ou sem JavaScript.
 - 2026-12-29: `/skills` (`app/skills/page.tsx`) é uma lista única, sem seções nem descrições, com nome e autor de cada skill no `Button` da home, na coluna `max-w-120`; entra pela busca de comandos.
 - 2026-12-29: em `/skills`, cada kit (`craft`, `cloudflare`, `devroot`, `principle`) é um item do `Accordion` do ui-sdk, no contorno do botão da home; skill única segue como linha com link. Escolhido no lugar de seções abertas e de cartões.
+- 2026-12-30: nas páginas de `/works` e `/projects`, Feitos vem antes de Destaques: o resultado aparece antes das funções do produto.
 
 ## Open questions
 

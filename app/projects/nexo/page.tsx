@@ -140,17 +140,6 @@ export default function NexoPage() {
         </Prose>
       </ProjectSection>
 
-      <ProjectSection label="Destaques">
-        <FeatureGrid>
-          {highlights.map((highlight) => (
-            <Feature key={highlight.title}>
-              <FeatureTitle>{highlight.title}</FeatureTitle>
-              <FeatureDescription>{highlight.description}</FeatureDescription>
-            </Feature>
-          ))}
-        </FeatureGrid>
-      </ProjectSection>
-
       <ProjectSection label="Feitos">
         <StepList className="min-w-0 space-y-4 text-base leading-7">
           <Step>
@@ -176,6 +165,17 @@ export default function NexoPage() {
             por um fork mantido e fixado numa versão.
           </Step>
         </StepList>
+      </ProjectSection>
+
+      <ProjectSection label="Destaques">
+        <FeatureGrid>
+          {highlights.map((highlight) => (
+            <Feature key={highlight.title}>
+              <FeatureTitle>{highlight.title}</FeatureTitle>
+              <FeatureDescription>{highlight.description}</FeatureDescription>
+            </Feature>
+          ))}
+        </FeatureGrid>
       </ProjectSection>
 
       <ProjectSection label="Ficha">

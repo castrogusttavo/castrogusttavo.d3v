@@ -141,17 +141,6 @@ export default function AdaptworksPage() {
         </Prose>
       </ProjectSection>
 
-      <ProjectSection label="Destaques">
-        <FeatureGrid>
-          {highlights.map((highlight) => (
-            <Feature key={highlight.title}>
-              <FeatureTitle>{highlight.title}</FeatureTitle>
-              <FeatureDescription>{highlight.description}</FeatureDescription>
-            </Feature>
-          ))}
-        </FeatureGrid>
-      </ProjectSection>
-
       <ProjectSection label="Feitos">
         <StepList className="min-w-0 space-y-4 text-base leading-7">
           <Step>
@@ -169,6 +158,17 @@ export default function AdaptworksPage() {
             semântico, ajustes de runtime e otimizações de SEO e performance.
           </Step>
         </StepList>
+      </ProjectSection>
+
+      <ProjectSection label="Destaques">
+        <FeatureGrid>
+          {highlights.map((highlight) => (
+            <Feature key={highlight.title}>
+              <FeatureTitle>{highlight.title}</FeatureTitle>
+              <FeatureDescription>{highlight.description}</FeatureDescription>
+            </Feature>
+          ))}
+        </FeatureGrid>
       </ProjectSection>
 
       <ProjectSection label="Ficha">
