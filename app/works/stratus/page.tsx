@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { ContactDialog } from "@/components/contact-dialog";
 import {
   GitHubContributions,
   GitHubContributionsFallback,
@@ -135,8 +136,8 @@ export default function StratusPage() {
           <p>
             Na Adaptworks, eu era parte de uma equipe de 8 pessoas. Aqui, lidero
             um software completo sozinho, usado por 1000+ pessoas em 12
-            empresas. É intrigante, e o meu medo é causar dano financeiro aos
-            clientes.
+            empresas. É intrigante, e dá medo: um erro meu pode virar prejuízo
+            pra um cliente.
           </p>
         </Prose>
       </ProjectSection>
@@ -252,6 +253,18 @@ export default function StratusPage() {
             Para desenvolvedores
           </ExternalLink>
         </LinkList>
+      </ProjectSection>
+
+      <ProjectSection label="Contato">
+        <Prose>
+          <p>
+            Um engenheiro, e 1000+ pessoas usando o que ele faz. Se você precisa
+            de alguém que pega o problema do começo ao fim, me chama.
+          </p>
+          <div>
+            <ContactDialog />
+          </div>
+        </Prose>
       </ProjectSection>
     </ProjectPage>
   );

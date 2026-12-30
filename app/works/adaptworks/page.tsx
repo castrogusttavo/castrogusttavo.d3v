@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { BeforeAfter } from "@/components/before-after";
+import { ContactDialog } from "@/components/contact-dialog";
 import {
   Detail,
   DetailList,
@@ -191,6 +192,19 @@ export default function AdaptworksPage() {
         <LinkList className="flex gap-4">
           <ExternalLink href="https://adapt.works">Site</ExternalLink>
         </LinkList>
+      </ProjectSection>
+
+      <ProjectSection label="Contato">
+        <Prose>
+          <p>
+            Entrei pela tela e, observando quem sabia mais do que eu, fui parar
+            no backend. Se o seu time tem gente boa pra ensinar e problema bom
+            pra resolver, me chama.
+          </p>
+          <div>
+            <ContactDialog />
+          </div>
+        </Prose>
       </ProjectSection>
     </ProjectPage>
   );

@@ -91,7 +91,7 @@ Os três cases estão reorganizados em histórias (gancho com fato, três histó
 
 Pendências que dependem dele:
 
-- A Visão geral de Stratus, Adaptworks e Nexo foi montada em 2026-12-30 com as respostas do Gusttavo (busca que travava a sessão, clientes 24/7, equipe de 8 na Adaptworks, medo de dano financeiro, pesquisa do Marketing, dev sênior, postmortem como cultura). Os Feitos ainda são rascunho do agente, só com fatos. Falta o fechamento de cada página, que depende dele.
+- A Visão geral de Stratus, Adaptworks e Nexo foi montada em 2026-12-30 com as respostas do Gusttavo (busca que travava a sessão, clientes 24/7, equipe de 8 na Adaptworks, medo de dano financeiro, pesquisa do Marketing, dev sênior, postmortem como cultura). Os Feitos ainda são rascunho do agente, só com fatos. O fechamento (seção Contato) saiu de exemplos do agente que ele aprovou em 2026-12-30.
 - Adaptworks: não há antes e depois (o print e o Lighthouse antigos não foram achados; o Internet Archive tem cópias de 06/12/2023 e 12/12/2024, mas o Gusttavo não conseguiu usá-las). A página só afirma o que ele sustenta. Não reconstrua um "antes" de memória.
 - Stratus: os pontos menores (camadas, permissões, backup, MCP) ainda têm o tom técnico antigo.
 - LPA2v: quando o artigo sair, entra o link e, se ele quiser, as figuras (hoje fora do site de propósito).

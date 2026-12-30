@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Suspense } from "react";
+import { ContactDialog } from "@/components/contact-dialog";
 import {
   GitHubContributions,
   GitHubContributionsFallback,
@@ -204,6 +205,18 @@ export default function NexoPage() {
             GitHub
           </ExternalLink>
         </LinkList>
+      </ProjectSection>
+
+      <ProjectSection label="Contato">
+        <Prose>
+          <p>
+            O Nexo ainda não tem cliente, mas eu cuido dele como se tivesse. Se
+            é esse cuidado que falta no seu produto, me chama.
+          </p>
+          <div>
+            <ContactDialog />
+          </div>
+        </Prose>
       </ProjectSection>
     </ProjectPage>
   );
