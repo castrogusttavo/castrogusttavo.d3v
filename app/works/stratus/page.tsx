@@ -64,7 +64,7 @@ const highlights = [
   {
     title: "Áudio que vira texto",
     description:
-      "Os áudios do WhatsApp são transcritos, e dá pra ler a conversa sem dar play.",
+      "Os áudios do WhatsApp são transcritos, inclusive no chamado, e dá pra ler a conversa sem dar play.",
   },
   {
     title: "Busca em tudo",
@@ -155,10 +155,10 @@ export default function StratusPage() {
             da conversa (os tokens).
           </Step>
           <Step>
-            Os agentes de IA não apagam nada nem mandam mensagem pra cliente sem
-            uma pessoa confirmar. E, nas consultas da IA, o próprio banco só
-            mostra os dados da empresa em que ela está (usuário restrito e RLS
-            no PostgreSQL).
+            Fora da resposta automática do WhatsApp, a IA não apaga nada nem
+            fala com cliente sem uma pessoa confirmar. E, nas consultas dela, o
+            próprio banco só mostra os dados da empresa em que ela está (usuário
+            restrito e RLS no PostgreSQL).
           </Step>
           <Step>
             A IA achava a informação certa, mas só recebia um pedaço dela.
@@ -167,9 +167,9 @@ export default function StratusPage() {
             empresa fictícia (busca híbrida com pgvector).
           </Step>
           <Step>
-            A busca demorava de 5 a 7 segundos. No app novo, responde em cerca
-            de 700 ms, uns 88% mais rápido. Redesenhei os índices e usei a busca
-            nativa do PostgreSQL (full-text search).
+            No painel antigo, a busca demorava de 5 a 7 segundos. No app novo,
+            responde em cerca de 700 ms, uns 88% mais rápido. Redesenhei os
+            índices e usei a busca nativa do PostgreSQL (full-text search).
           </Step>
           <Step>
             Se a OpenAI ou a Anthropic cai, as respostas automáticas continuam:
@@ -188,9 +188,9 @@ export default function StratusPage() {
             CI/CD).
           </Step>
           <Step>
-            Os testes automáticos cobriam 0% da lógica do sistema e hoje cobrem
-            94%. A maior parte roda antes de cada versão sair, e o resto toda
-            noite (unit e integração no CI, e2e e cobertura à noite).
+            Os testes automáticos cobrem 94% da lógica do sistema. A maior parte
+            roda antes de cada versão sair, e o resto toda noite (unit e
+            integração no CI, e2e e cobertura à noite).
           </Step>
           <Step>
             Documentei o produto em 150 páginas públicas, pra quem usa e pra

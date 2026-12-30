@@ -31,7 +31,7 @@ import { PageJsonLd, PERSON_ID } from "../../json-ld";
 export const metadata: Metadata = pageMetadata({
   title: "Nexo: gestão de projetos para times e agentes de IA",
   description:
-    "Gestão de projetos e conhecimento para times e agentes de IA, construída e operada por uma pessoa só. Cinco incidentes reais de produção e o que cada um virou em teste, alarme e decisão.",
+    "Gestão de projetos e conhecimento para times e agentes de IA, construída e operada por uma pessoa só. Cinco incidentes reais e o que cada um virou em teste, alarme e decisão.",
   path: "/projects/nexo",
   ownImage: true,
 });
@@ -134,8 +134,8 @@ export default function NexoPage() {
           </p>
           <p>
             Ainda não tem cliente, então os incidentes daqui não afetaram
-            ninguém de verdade. Mas todos aconteceram em produção, e cada um
-            virou um teste, um alarme ou uma decisão.
+            ninguém de verdade. Mas todos aconteceram, quase todos em produção,
+            e cada um virou um teste, um alarme ou uma decisão.
           </p>
         </Prose>
       </ProjectSection>
@@ -155,9 +155,9 @@ export default function NexoPage() {
           </Step>
           <Step>
             Uma página podia entregar códigos internos antes de conferir se a
-            pessoa tinha acesso. Fechei isso conferindo no ponto em que o dado é
-            lido, e não só na entrada da página (ids de workspace e de usuário
-            no payload).
+            pessoa tinha aceitado os termos. Fechei isso conferindo no ponto em
+            que o dado é lido, e não só na entrada da página (ids de workspace e
+            de usuário no payload).
           </Step>
           <Step>
             Dava pra escolher o endereço de IP que o sistema usava no limite de
@@ -193,7 +193,7 @@ export default function NexoPage() {
             Next.js, React, TypeScript, Prisma, PostgreSQL, Redis e BullMQ
           </Detail>
           <Detail label="Escala">
-            1.614 commits, 132 releases, 8 ADRs e 5 postmortems
+            1.614 commits, 134 releases, 8 ADRs e 5 postmortems
           </Detail>
         </DetailList>
       </ProjectSection>

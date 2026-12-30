@@ -12,8 +12,9 @@ Guia para escrever e montar os cases (`app/works/*`), o sobre mim e qualquer out
 - Todo número da página precisa de origem. Exemplo: os 133 releases do Stratus saem das tags CalVer de `steel-so/steel` (`projects/steel/steel`), nas 14 primeiras semanas a partir de 2026-07-13, contando cada tag como um release, inclusive as de sufixo.
 - Origem dos outros números do Stratus, conferidos em 2026-12-30 na `origin/main` do Steel (refaça a conta antes de atualizar a página):
   - Ficha: `route.ts` dentro de `app/api`, arquivos `.test.*` e ADRs numeradas em `docs/adr`.
-  - Cobertura de 94%: job "Coverage Report" do `nightly.yml`. Os antigos 98% e o piso de 95% não valem mais: o piso é 70% e roda à noite (ADR 0088).
-  - De 36 pra 8 minutos: mediana entre o início do CI na `main` e o fim do `cd.yml`, só entregas com sucesso, antes (127) e depois (14) de 2026-12-29 12:10. A queda veio da reorganização dos quality gates no CI/CD (ADR 0088, confirmado pelo Gusttavo). A amostra do depois é pequena: meça de novo.
+  - Cobertura de 94%: job "Coverage Report" do `nightly.yml`. Os antigos 98% e o piso de 95% não valem mais: o piso é 70% e roda à noite (ADR 0088). Não escreva "de 0%": o repositório do Steel já nasceu com 113 arquivos de teste, herdados do Nexo.
+  - Busca de 5–7 s pra ~700 ms: compara o painel antigo em PHP e MariaDB com o app novo. Vem do Gusttavo, não há medição nos documentos do Steel.
+  - De 36 pra 8 minutos: mediana entre o início do CI na `main` e o fim do `cd.yml`, só entregas com sucesso, antes (127) e depois (14) de 2026-12-29 12:10. A queda veio da reorganização dos quality gates no CI/CD (ADR 0088, confirmado pelo Gusttavo). A ADR cita 55 min de mediana antes, sem dizer o período; a página usa a nossa conta, que é menor e dá pra refazer. A amostra do depois é pequena: meça de novo.
   - 1000+ pessoas em 12 empresas: vem do Gusttavo, confirmado em 2026-12-30. Não dá pra conferir pelo código.
   - De 34% pra 94% de respostas certas: ADR 0105, com base fictícia. A página precisa dizer que o teste é fictício.
 
@@ -85,7 +86,7 @@ Os três cases estão reorganizados em histórias (gancho com fato, três histó
 
 - `app/works/stratus/page.tsx`: IA que custava mais que a cota, soltar versão sem revisão, painel PHP que travava 15 s. Dados vêm das ADRs e das tags de `projects/steel/steel`.
 - `app/works/adaptworks/page.tsx`: usuário que desistia na página da certificação, desconto que o pagamento nem sempre aceitava, a migração de frontend pra backend. Não há repositório (é privado, nos servidores da empresa): os fatos vêm do Gusttavo.
-- `app/projects/nexo/page.tsx`: cinco incidentes dos postmortems de `projects/nexo/docs/postmortems` (exclusão de conta, CSP e proxy ausente, STR-61, X-Forwarded-For, MinIO). Índice em `components/work-toc.tsx` (`WorkSection` aceita `id`). O Nexo não tem clientes: nunca diga que afetou usuários. Capturas em `public/projects/nexo/`; a da página de status foi tirada de propósito.
+- `app/projects/nexo/page.tsx`: cinco incidentes dos postmortems de `projects/nexo/docs/postmortems` (exclusão de conta, CSP e proxy ausente, STR-61, X-Forwarded-For, MinIO). Índice em `components/work-toc.tsx` (`WorkSection` aceita `id`). O Nexo não tem clientes: nunca diga que afetou usuários. O da MinIO parou o CI e o ambiente local, não a produção. Capturas em `public/projects/nexo/`; a da página de status foi tirada de propósito.
 - `app/projects/lpa2v-appsec/page.tsx`: projetos ficam em `/projects/`, empregos em `/works/`. Tem o playground interativo (`components/lpa-playground.tsx`, lógica em `lib/lpa.ts`, cópia fiel de `src/core/paraconsistent.ts` e `src/cluster/masterNeuron.ts` do repo). Se a lógica do repo mudar, atualize `lib/lpa.ts` junto.
 
 Pendências que dependem dele:
