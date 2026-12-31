@@ -151,19 +151,6 @@ export function HomeContent({
             Hypr Island
             <ArrowRight />
           </Button>
-          <Button
-            className="justify-between font-normal hover:bg-background"
-            render={
-              <Link
-                href="https://github.com/castrogusttavo/hypr-menubar"
-                target="_blank"
-                rel="noopener noreferrer"
-              />
-            }
-          >
-            Hypr Menubar
-            <ArrowRight />
-          </Button>
         </div>
       </div>
       <div className="flex flex-col gap-2">
