@@ -193,26 +193,10 @@ export function HomeContent({
             <ArrowRight />
           </Button>
           <Button
-            disabled
-            className="justify-between font-normal hover:bg-background"
-            onClick={() => window.open("", "_blank", "noopener,noreferrer")}
-          >
-            Advent of system design
-            <ArrowRight />
-          </Button>
-          <Button
             className="justify-between font-normal hover:bg-background"
             render={<Link href="/projects/patagochi" />}
           >
             Patagochi
-            <ArrowRight />
-          </Button>
-          <Button
-            disabled
-            className="justify-between font-normal hover:bg-background"
-            onClick={() => window.open("", "_blank", "noopener,noreferrer")}
-          >
-            Markdown Friendly
             <ArrowRight />
           </Button>
         </div>
