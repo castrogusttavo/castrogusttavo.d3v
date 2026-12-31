@@ -51,6 +51,8 @@ Recrutador de RH, recrutador técnico, engenheiro e banca. pt-BR, frases curtas 
 - 2026-12-30: nas páginas de `/works` e `/projects`, Feitos vem antes de Destaques: o resultado aparece antes das funções do produto.
 - 2026-12-30: Feitos de Stratus, Nexo e Adaptworks abrem com o problema e o resultado em português comum, com a técnica no fim, para o RH também entender.
 - 2026-12-30: ordem das páginas de projeto: Visão geral, Feitos, Destaques, Atividade, Ficha, Links e, em Stratus, Adaptworks e Nexo, Contato (uma frase de fechamento e o `ContactDialog`). A história vem antes da prova, o cargo fica só na Ficha dos empregos em `/works` (projeto não tem cargo), e no LPA2v o Playground vem logo depois da Visão geral.
+- 2026-12-31: página do Patagochi (`/projects/patagochi`) no molde dos outros projetos, com o vídeo no lugar da imagem larga do Nexo. Toca sozinho, com som e sem controles à vista, por escolha do Gusttavo (`components/autoplay-video.tsx`): uma vez só, e clicar no vídeo pausa ou retoma. Quem abre a página direto ouve a partir da primeira interação, porque o navegador barra o som antes disso. Com movimento reduzido fica a capa até o clique.
+- 2026-12-31: a página do Patagochi não tem Atividade, link pro GitHub nem licença, só o site: o código dele vai ser fechado.
 
 ## Open questions
 

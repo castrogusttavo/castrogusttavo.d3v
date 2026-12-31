@@ -201,9 +201,8 @@ export function HomeContent({
             <ArrowRight />
           </Button>
           <Button
-            disabled
             className="justify-between font-normal hover:bg-background"
-            onClick={() => window.open("", "_blank", "noopener,noreferrer")}
+            render={<Link href="/projects/patagochi" />}
           >
             Patagochi
             <ArrowRight />

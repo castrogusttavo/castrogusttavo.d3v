@@ -16,6 +16,7 @@
 - [Nexo](https://castrogusttavo.com.br/projects/nexo): produto SaaS de gestão de projetos e conhecimento, construído e operado por mim. O case conta cinco incidentes reais de produção. Produto em https://nexopm.com e código em https://github.com/castrogusttavo/nexo.
 - [LPA2v-AppSec](https://castrogusttavo.com.br/projects/lpa2v-appsec): cluster de neurônios paraconsistentes para triagem de achados de SAST, SCA e DAST. Código em https://github.com/castrogusttavo/lpa2v-appsec.
 - [GHP](https://castrogusttavo.com.br/projects/ghp): framework em Go que compila templates no estilo PHP em handlers HTTP. Projeto open-source feito em equipe. Código em https://github.com/GHP-GoLang-Framework/ghp.
+- [Patagochi](https://castrogusttavo.com.br/projects/patagochi): pato de borracha com IA para quem programa, em Rust. Você conta o bug em voz alta e ele devolve uma pergunta por vez. Roda no Linux e no Windows. Site: https://patagochi.castrogusttavo.com.br.
 
 ## Stack
 

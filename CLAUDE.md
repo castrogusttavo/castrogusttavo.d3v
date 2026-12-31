@@ -88,6 +88,7 @@ Os três cases estão reorganizados em histórias (gancho com fato, três histó
 - `app/works/adaptworks/page.tsx`: usuário que desistia na página da certificação, desconto que o pagamento nem sempre aceitava, a migração de frontend pra backend. Não há repositório (é privado, nos servidores da empresa): os fatos vêm do Gusttavo.
 - `app/projects/nexo/page.tsx`: cinco incidentes dos postmortems de `projects/nexo/docs/postmortems` (exclusão de conta, CSP e proxy ausente, STR-61, X-Forwarded-For, MinIO). Índice em `components/work-toc.tsx` (`WorkSection` aceita `id`). O Nexo não tem clientes: nunca diga que afetou usuários. O da MinIO parou o CI e o ambiente local, não a produção. Capturas em `public/projects/nexo/`; a da página de status foi tirada de propósito.
 - `app/projects/lpa2v-appsec/page.tsx`: projetos ficam em `/projects/`, empregos em `/works/`. Tem o playground interativo (`components/lpa-playground.tsx`, lógica em `lib/lpa.ts`, cópia fiel de `src/core/paraconsistent.ts` e `src/cluster/masterNeuron.ts` do repo). Se a lógica do repo mudar, atualize `lib/lpa.ts` junto.
+- `app/projects/patagochi/page.tsx`: vídeo de apresentação, sem Atividade e sem GitHub (só o site, por decisão do Gusttavo). O vídeo é o `1-patagochi-deitado.mp4` em `public/projects/patagochi/`, comprimido (720p, 30 quadros, cor `yuv420p`), com legendas em `legendas.vtt`: se trocar o vídeo, refaça a capa e as legendas. Os fatos vêm do `DESIGN.md` e do código do repo `patagochi`, na `main`.
 
 Pendências que dependem dele:
 
@@ -95,3 +96,4 @@ Pendências que dependem dele:
 - Adaptworks: não há antes e depois (o print e o Lighthouse antigos não foram achados; o Internet Archive tem cópias de 06/12/2023 e 12/12/2024, mas o Gusttavo não conseguiu usá-las). A página só afirma o que ele sustenta. Não reconstrua um "antes" de memória.
 - Stratus: os pontos menores (camadas, permissões, backup, MCP) ainda têm o tom técnico antigo.
 - LPA2v: quando o artigo sair, entra o link e, se ele quiser, as figuras (hoje fora do site de propósito).
+- Patagochi: Visão geral e Feitos são rascunho do agente, só com fatos. A troca do modelo de escuta (erro de 20,3% pra 6,5% em 12 frases técnicas) ficou de fora porque em 2026-12-31 ainda estava só no branch `installers`; entra quando for publicada, dizendo o tamanho do teste.

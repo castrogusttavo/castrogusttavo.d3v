@@ -4,12 +4,13 @@ import { SITE_URL } from "@/lib/site";
 
 // Data da última mudança de conteúdo de cada página: atualize junto com o texto.
 const PAGES = [
-  { path: "", lastModified: "2026-12-28" },
+  { path: "", lastModified: "2026-12-31" },
   { path: "/works/stratus", lastModified: "2026-12-28" },
   { path: "/works/adaptworks", lastModified: "2026-12-28" },
   { path: "/projects/nexo", lastModified: "2026-12-28" },
   { path: "/projects/lpa2v-appsec", lastModified: "2026-12-28" },
   { path: "/projects/ghp", lastModified: "2026-12-28" },
+  { path: "/projects/patagochi", lastModified: "2026-12-31" },
   { path: "/skills", lastModified: "2026-12-29" },
 ];
 
